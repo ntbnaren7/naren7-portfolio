@@ -15,8 +15,8 @@ const dateParts = (date: Date) => ({
 
 /**
  * Book a call: a little desk calendar showing today in Madurai, after the
- * first iCal icon. The key itself presses like a key. In the lid design
- * (design lab) its face hinges open to show where the key leads.
+ * first iCal icon. Its face is a lid that hinges open to show where the key
+ * leads, and the key presses like a key.
  */
 export function BookCallButton({ now }: { now: Date }) {
   const { month, day } = dateParts(now);

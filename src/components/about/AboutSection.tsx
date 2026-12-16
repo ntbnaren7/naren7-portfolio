@@ -449,8 +449,8 @@ export function AboutSection({
           product from zero to one.
         </p>
         <p className="me-bio">
-          I travel a lot for <span className="me-key">hackathons</span>, the
-          official kind, mostly to meet people and build something together.
+          I travel a lot to hackathons and meetups, to meet crazy builders and
+          build together.
         </p>
         <p className="me-bio">
           A few friends and I started{" "}

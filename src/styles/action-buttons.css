@@ -128,7 +128,7 @@
     0 0 1px rgb(0 0 0 / 14%);
 }
 
-/* ---------- Lid design (design lab, `data-book="lid"`) ---------- */
+/* ---------- Book a call: the lid ---------- */
 /* The key's face is a lid hinged along its bottom edge. On hover it swings
    open on a slow, slightly overshooting curve and lies forward; under it is
    a dark well with where the key leads, and the lid's own underside says
@@ -140,7 +140,7 @@
 .me-book-back {
   display: none;
 }
-:root[data-book="lid"] .me-book {
+.me-book {
   padding: 0;
   perspective: 320px;
   background: #060607;
@@ -151,10 +151,10 @@
     inset 0 3px 10px rgb(0 0 0 / 60%),
     0 -1px 2px rgb(255 255 255 / 9%);
 }
-:root[data-book="lid"] .me-book:hover {
+.me-book:hover {
   background-color: #0b0b0d;
 }
-:root[data-book="lid"] .me-book-lid {
+.me-book-lid {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -179,7 +179,7 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1.1);
 }
 /* The underside, a screen with a line of type that reads as it lies open. */
-:root[data-book="lid"] .me-book-back {
+.me-book-back {
   position: absolute;
   inset: 0;
   display: flex;
@@ -194,11 +194,11 @@
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-:root[data-book="lid"] .me-book:hover .me-book-lid,
-:root[data-book="lid"] .me-book:focus-visible .me-book-lid {
+.me-book:hover .me-book-lid,
+.me-book:focus-visible .me-book-lid {
   transform: rotateX(-118deg);
 }
-:root[data-book="lid"] .me-book-inside {
+.me-book-inside {
   position: absolute;
   inset: 0;
   display: flex;
@@ -209,38 +209,38 @@
   opacity: 0;
   transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.1, 1.1);
 }
-:root[data-book="lid"] .me-book:hover .me-book-inside,
-:root[data-book="lid"] .me-book:focus-visible .me-book-inside {
+.me-book:hover .me-book-inside,
+.me-book:focus-visible .me-book-inside {
   opacity: 1;
 }
-:root[data-theme="light"][data-book="lid"] .me-book {
+:root[data-theme="light"] .me-book {
   background: #b9bdc6;
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 28%),
     inset 0 3px 10px rgb(0 0 0 / 14%),
     0 -1px 2px #fff;
 }
-:root[data-theme="light"][data-book="lid"] .me-book:hover {
+:root[data-theme="light"] .me-book:hover {
   background-color: #ebeff2;
 }
-:root[data-theme="light"][data-book="lid"] .me-book-lid {
+:root[data-theme="light"] .me-book-lid {
   background: linear-gradient(to bottom, #fff, #f5f5f7);
   box-shadow:
     inset 0 1px 0 #fff,
     inset 0 0 0 0.5px rgb(0 0 0 / 14%),
     0 1px 2px rgb(0 0 0 / 12%);
 }
-:root[data-theme="light"][data-book="lid"] .me-book-back {
+:root[data-theme="light"] .me-book-back {
   background: linear-gradient(to bottom, #e4e6eb, #f3f4f7);
   box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 10%);
   color: #1d1d1f;
 }
-:root[data-theme="light"][data-book="lid"] .me-book-inside {
+:root[data-theme="light"] .me-book-inside {
   color: #1d1d1f;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-book="lid"] .me-book-lid,
-  :root[data-book="lid"] .me-book-inside {
+  .me-book-lid,
+  .me-book-inside {
     transition: none;
   }
 }
