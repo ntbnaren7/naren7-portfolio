@@ -3,6 +3,31 @@ import { profile, sections, socials } from "../data/portfolio";
 import { Icon } from "./ui/Icon";
 import { pinActiveSection } from "../hooks/useActiveSection";
 
+// What each command says. Casual, a bit cheeky, never "Go to". The search
+// still finds each by its plain name and a few keywords.
+const sectionLines: Record<string, string> = {
+  experience: "Nosey about where I’ve worked?",
+  projects: "Poke around the things I’ve built",
+  hackathons: "See me hack with strangers",
+  skills: "Rummage through my toolbox",
+  blogs: "Read my late-night thoughts",
+  highlights: "The greatest hits, in one place",
+};
+const sectionKeywords: Record<string, string> = {
+  experience: "work jobs career history teams",
+  projects: "built apps side projects portfolio",
+  hackathons: "hacks buildathon competitions wins",
+  skills: "tech stack tools languages",
+  blogs: "writing posts articles essays",
+  highlights: "best top news",
+};
+const socialLines: Record<string, string> = {
+  github: "Snoop through my code on GitHub",
+  twitter: "Catch my hot takes on X",
+  linkedin: "Be very professional with me on LinkedIn",
+  discord: "Slide into my Discord",
+};
+
 export function CommandMenu({
   open,
   onClose,
@@ -21,38 +46,62 @@ export function CommandMenu({
   const [selected, setSelected] = useState(0);
   const commands = [
     ...sections.map((section) => ({
-      label: `Go to ${section.label}`,
+      label: sectionLines[section.id] ?? section.label,
+      keywords: `${section.label} ${sectionKeywords[section.id] ?? ""}`,
       href: `${sectionBase}#${section.id}`,
       icon: "arrow-right",
       action: undefined as (() => void) | undefined,
     })),
     ...socials.map((social) => ({
-      label: `Visit ${social.name}`,
+      label: socialLines[social.icon] ?? social.name,
+      keywords: `${social.name} ${social.handle}`,
       href: social.url,
       icon: social.icon,
       action: undefined,
     })),
     {
-      label: "Book an intro call",
+      label: "Grab a call with me, I don’t bite",
+      keywords: "book call meeting calendar schedule intro talk",
       href: profile.bookingUrl,
       icon: "calendar",
       action: undefined,
     },
     {
-      label: "Send an email",
+      label: "Drop me a message",
+      keywords: "email mail contact write send",
       href: profile.contactUrl,
       icon: "mail",
       action: undefined,
     },
+    ...(profile.madlyUrl
+      ? [
+          {
+            label: "Come build with us at madly.",
+            keywords: "madly community server discord build space friends",
+            href: profile.madlyUrl,
+            icon: "arrow-right",
+            action: undefined,
+          },
+        ]
+      : []),
     {
-      label: "View resume",
+      label: "Peek at my resume",
+      keywords: "resume cv pdf hire",
       href: "",
       icon: "file-text",
       action: onOpenResume,
     },
-    { label: "Toggle theme", href: "", icon: "sun", action: onToggleTheme },
+    {
+      label: "Flip the lights, light or dark",
+      keywords: "theme dark light mode toggle switch",
+      href: "",
+      icon: "sun",
+      action: onToggleTheme,
+    },
   ].filter((command) =>
-    command.label.toLowerCase().includes(query.toLowerCase()),
+    `${command.label} ${command.keywords}`
+      .toLowerCase()
+      .includes(query.toLowerCase()),
   );
   useEffect(() => {
     if (open) {
@@ -116,7 +165,7 @@ export function CommandMenu({
         <input
           aria-label="Search commands"
           autoFocus
-          placeholder="Search for a command to run..."
+          placeholder="What are you after? Try “projects” or “resume”"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -154,10 +203,14 @@ export function CommandMenu({
             <span className="command-return">↵</span>
           </button>
         ))}
-        {!commands.length && <p className="empty-state">No commands found.</p>}
+        {!commands.length && (
+          <p className="empty-state">
+            Nothing here, but I like the curiosity. Try “projects”.
+          </p>
+        )}
       </div>
       <div className="command-hint">
-        ↑ ↓ to navigate <span>↵ to select</span>
+        ↑ ↓ to wander <span>↵ to go</span>
       </div>
     </dialog>
   );

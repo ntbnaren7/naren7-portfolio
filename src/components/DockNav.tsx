@@ -1,44 +1,43 @@
 import {
-  BookIcon,
   BriefcaseIcon,
-  FolderIcon,
+  DocumentIcon,
   HomeIcon,
   MoonIcon,
   SearchIcon,
   SparkleIcon,
-  StarIcon,
   SunIcon,
   TrophyIcon,
 } from "./DockIcons";
 import type { ReactNode } from "react";
-import { sections } from "../data/portfolio";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
 import { playSound } from "../lib/sounds";
 import "../styles/dock-nav.css";
 
-// One icon for each section, in the same order as the menu bar.
-const icons: Record<string, () => ReactNode> = {
-  experience: BriefcaseIcon,
-  projects: FolderIcon,
-  hackathons: TrophyIcon,
-  skills: SparkleIcon,
-  blogs: BookIcon,
-  highlights: StarIcon,
-};
+// The dock keeps only what a recruiter, founder or CTO goes looking for:
+// the work history, the things built, the proof of shipping, and the resume.
+// Everything else (skills, blogs, highlights) is still on the page and in
+// the search.
+const sections: { id: string; label: string; Icon: () => ReactNode }[] = [
+  { id: "experience", label: "Experience", Icon: BriefcaseIcon },
+  { id: "projects", label: "Projects", Icon: SparkleIcon },
+  { id: "hackathons", label: "Hackathons", Icon: TrophyIcon },
+];
 
 /**
- * The bottom dock: the same navigation as the menu bar as a floating pill of
- * icons, with the six-colour outline. Shown in place of the menu bar when the
+ * The bottom dock: the few sections that matter most, the resume, search and
+ * the theme toggle, as a floating row of icons with the six-colour outline. Shown in place of the menu bar when the
  * design lab sets `data-nav="dock"` (see dock-nav.css).
  */
 export function DockNav({
   light,
   onToggleTheme,
   onOpenCommands,
+  onOpenResume,
 }: {
   light: boolean;
   onToggleTheme: () => void;
   onOpenCommands: () => void;
+  onOpenResume: () => void;
 }) {
   const active = useActiveSection();
   return (
@@ -51,8 +50,7 @@ export function DockNav({
       >
         <HomeIcon />
       </a>
-      {sections.map(({ id, label }) => {
-        const Icon = icons[id] ?? StarIcon;
+      {sections.map(({ id, label, Icon }) => {
         return (
           <a
             key={id}
@@ -69,6 +67,19 @@ export function DockNav({
           </a>
         );
       })}
+      <button
+        type="button"
+        data-label="Resume"
+        aria-label="View resume"
+        aria-haspopup="dialog"
+        aria-controls="resume-preview"
+        onClick={() => {
+          playSound("click");
+          onOpenResume();
+        }}
+      >
+        <DocumentIcon />
+      </button>
       <span className="dock-nav-divider" aria-hidden="true" />
       <button
         type="button"

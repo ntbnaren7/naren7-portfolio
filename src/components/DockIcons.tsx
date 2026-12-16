@@ -47,14 +47,6 @@ export const BriefcaseIcon = () => (
   </Glyph>
 );
 
-/** An open folder, its front flap slanting forward. */
-export const FolderIcon = () => (
-  <Glyph>
-    <path d="M3.4 18V6.8a1.4 1.4 0 0 1 1.4-1.4h3.7l1.9 2.1h6.9a1.4 1.4 0 0 1 1.4 1.4v1.1" />
-    <path d="M3.4 18 5.2 11.2a1.2 1.2 0 0 1 1.2-.9h14.3a.9.9 0 0 1 .9 1.1l-1.7 6.1a1.5 1.5 0 0 1-1.4 1.1H4.8a1.4 1.4 0 0 1-1.4-.7z" />
-  </Glyph>
-);
-
 /** A trophy: cup, two handles, stem and base. */
 export const TrophyIcon = () => (
   <Glyph>
@@ -64,17 +56,12 @@ export const TrophyIcon = () => (
   </Glyph>
 );
 
-/** An open book, its pages curving down to the spine. */
-export const BookIcon = () => (
+/** A document: a sheet with a folded corner and three lines of text. */
+export const DocumentIcon = () => (
   <Glyph>
-    <path d="M12 7.3C10.3 5.9 8.1 5.3 4.8 5.4a.8.8 0 0 0-.8.8v11.3a.8.8 0 0 0 .8.8c3.3-.1 5.4.5 7.2 1.9 1.8-1.4 3.9-2 7.2-1.9a.8.8 0 0 0 .8-.8V6.2a.8.8 0 0 0-.8-.8c-3.3-.1-5.5.5-7.2 1.9zM12 7.3v12.1" />
-  </Glyph>
-);
-
-/** A star with softly rounded points. */
-export const StarIcon = () => (
-  <Glyph nudge="0 0.2">
-    <path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" />
+    <path d="M6.4 3.6h6.7l5.3 5.3v10.5a1 1 0 0 1-1 1H6.4a1 1 0 0 1-1-1V4.6a1 1 0 0 1 1-1z" />
+    <path d="M13 3.9v4.4a.6.6 0 0 0 .6.6H18" />
+    <path d="M8.6 12.9h6.8M8.6 16h4.4" />
   </Glyph>
 );
 

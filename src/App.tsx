@@ -116,6 +116,7 @@ export function App() {
           light={light}
           onToggleTheme={toggleTheme}
           onOpenCommands={() => setCommandsOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
         />
       )}
       <main id="top" className="portfolio-column">
