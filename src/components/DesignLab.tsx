@@ -51,7 +51,6 @@ const groups = [
     label: "Background",
     options: [
       ["pinstripe", "Pinstripe"],
-      ["crt", "CRT"],
       ["leak", "Light leak"],
     ],
   },
@@ -95,7 +94,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
     leak: read("leak", "5"),
-    desk: read("desk", "leak"),
+    desk: read("desk", "pinstripe"),
   }));
 
   useEffect(() => {
