@@ -31,14 +31,6 @@ const groups = [
     ],
   },
   {
-    key: "dates",
-    label: "Experience dates",
-    options: [
-      ["long", "Jun 2026"],
-      ["short", "Jun ’26"],
-    ],
-  },
-  {
     key: "sticker",
     label: "Hello sticker",
     options: [
@@ -58,9 +50,6 @@ const groups = [
     key: "desk",
     label: "Background",
     options: [
-      ["plain", "Plain"],
-      ["grain", "Film grain"],
-      ["aurora", "Aurora"],
       ["pinstripe", "Pinstripe"],
       ["crt", "CRT"],
       ["leak", "Light leak"],
@@ -101,13 +90,12 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
-    dates: read("dates", "long"),
     arrow: read("arrow", "retro"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
     leak: read("leak", "5"),
-    desk: read("desk", "plain"),
+    desk: read("desk", "leak"),
   }));
 
   useEffect(() => {

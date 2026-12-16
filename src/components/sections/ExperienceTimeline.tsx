@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { experiences } from "../../data/portfolio";
-import { useRootData } from "../../hooks/useRootData";
 import { playSound } from "../../lib/sounds";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -73,19 +72,14 @@ const impact: Record<string, Impact> = {
 };
 
 /**
- * Dates as the design lab asks (`data-dates`): "Jun 2026 - Present" as given,
- * or short, with a two-digit year: "Jun ’26 - Present".
+ * Dates in the short form: a three-letter month and a two-digit year with an
+ * apostrophe, "Jun ’26 - Present", in place of "Jun 2026 - Present".
  */
-function useDateText() {
-  const style = useRootData("dates");
-  return (range: string) =>
-    style === "short"
-      ? range.replace(
-          /([A-Za-z]{3}) (\d{4})/g,
-          (_, month: string, year: string) =>
-            `${month.charAt(0).toUpperCase()}${month.slice(1).toLowerCase()} ’${year.slice(2)}`,
-        )
-      : range;
+function shortDates(range: string) {
+  return range.replace(
+    /([A-Za-z]{3}) (\d{4})/g,
+    (_, month: string, year: string) => `${month} ’${year.slice(2)}`,
+  );
 }
 
 /**
@@ -210,7 +204,6 @@ function DetailsArrow({ onClick }: { onClick: () => void }) {
 /** Desktop's career timeline: roles down a spine of framed logos, newest first. */
 export function ExperienceTimeline() {
   const [active, setActive] = useState<number | null>(null);
-  const dates = useDateText();
   return (
     <section
       id="experience"
@@ -236,7 +229,7 @@ export function ExperienceTimeline() {
                   <p>{role.role}</p>
                 </div>
                 <div className="xp-when">
-                  <time>{dates(role.date)}</time>
+                  <time>{shortDates(role.date)}</time>
                   <span>{role.location}</span>
                 </div>
               </header>
@@ -280,7 +273,6 @@ function RoleWindow({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const dates = useDateText();
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
@@ -329,7 +321,7 @@ function RoleWindow({
               <h3>{role.title}</h3>
               <p>{role.role}</p>
               <p className="xp-win-meta">
-                {dates(role.date)} · {role.location}
+                {shortDates(role.date)} · {role.location}
               </p>
             </div>
           </header>
