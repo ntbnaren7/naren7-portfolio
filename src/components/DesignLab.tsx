@@ -22,6 +22,16 @@ const groups = [
     ],
   },
   {
+    key: "frame",
+    label: "Avatar frame",
+    options: [
+      ["1", "1px"],
+      ["2", "2px"],
+      ["3", "3px"],
+      ["4", "4px"],
+    ],
+  },
+  {
     key: "icons",
     label: "Icons",
     options: [
@@ -39,6 +49,17 @@ const groups = [
       ["pinstripe", "Pinstripe"],
       ["crt", "CRT"],
       ["leak", "Light leak"],
+    ],
+  },
+  {
+    key: "leak",
+    label: "Light leak width",
+    options: [
+      ["1", "1px"],
+      ["2", "2px"],
+      ["3", "3px"],
+      ["4", "4px"],
+      ["5", "5px"],
     ],
   },
 ] as const;
@@ -63,6 +84,8 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "megacity"),
     fit: read("fit", "inset"),
+    frame: read("frame", "3"),
+    leak: read("leak", "5"),
     icons: read("icons", "glass"),
     desk: read("desk", "plain"),
   }));

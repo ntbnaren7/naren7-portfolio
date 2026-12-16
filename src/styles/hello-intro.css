@@ -57,22 +57,68 @@
     both;
 }
 
-.hello-intro-word:lang(ta) {
-  font-family:
-    "Tamil Sangam MN", "InaiMathi", "Nirmala UI", "Noto Sans Tamil",
-    sans-serif;
-  font-size: clamp(32px, 6.8vw, 74px);
-  font-weight: 700;
+/* Every script in the face Apple sets it in: Tamil Sangam MN, Kohinoor
+   Devanagari, Hiragino Sans, Apple SD Gothic Neo, PingFang SC, SF Arabic,
+   Thonburi. Other platforms fall back to their own system faces. Sizes are
+   trimmed per script so each looks as large as the Latin word. */
+.hello-intro-word:lang(ta),
+.hello-intro-word:lang(hi),
+.hello-intro-word:lang(ja),
+.hello-intro-word:lang(ko),
+.hello-intro-word:lang(zh),
+.hello-intro-word:lang(ar),
+.hello-intro-word:lang(th) {
   letter-spacing: 0;
 }
-
+.hello-intro-word:lang(ta) {
+  font-family:
+    "Tamil Sangam MN", "InaiMathi", "Nirmala UI", "Noto Sans Tamil", sans-serif;
+  font-size: clamp(32px, 6.8vw, 74px);
+  font-weight: 700;
+}
 .hello-intro-word:lang(hi) {
   font-family:
     "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI",
     "Noto Sans Devanagari", sans-serif;
   font-size: clamp(34px, 7.2vw, 76px);
   font-weight: 600;
-  letter-spacing: 0;
+}
+.hello-intro-word:lang(ja) {
+  font-family:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo",
+    "Noto Sans JP", sans-serif;
+  font-size: clamp(32px, 6.8vw, 72px);
+  font-weight: 600;
+}
+.hello-intro-word:lang(ko) {
+  font-family:
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: clamp(32px, 6.8vw, 72px);
+  font-weight: 700;
+}
+.hello-intro-word:lang(zh) {
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+  font-size: clamp(38px, 8vw, 84px);
+  font-weight: 600;
+}
+.hello-intro-word:lang(ar) {
+  font-family:
+    "SF Arabic", "SF Arabic Rounded", "Geeza Pro", "Segoe UI",
+    "Noto Sans Arabic", sans-serif;
+  font-size: clamp(40px, 8.4vw, 88px);
+  font-weight: 700;
+  /* Written from the right, so it is revealed from the right. */
+  -webkit-mask-image: linear-gradient(270deg, #000 33.3%, transparent 66.6%);
+  mask-image: linear-gradient(270deg, #000 33.3%, transparent 66.6%);
+  animation-name: hello-intro-reveal-rtl;
+}
+.hello-intro-word:lang(th) {
+  font-family:
+    "Thonburi", "Sukhumvit Set", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+  font-size: clamp(36px, 7.6vw, 80px);
+  font-weight: 700;
 }
 
 .hello-intro-word[data-out] {
@@ -117,6 +163,21 @@
   to {
     -webkit-mask-position: 0 0;
     mask-position: 0 0;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes hello-intro-reveal-rtl {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    filter: blur(12px);
+    transform: translateY(0.06em) scale(0.985);
+  }
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
     filter: blur(0);
     transform: none;
   }

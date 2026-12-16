@@ -1,18 +1,32 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import "../../styles/hello-intro.css";
 
 // Each greeting is set in its own script, spelled with its own marks (the
-// Portuguese olá carries its acute accent). `reveal` is how long a word
-// takes to write itself in from its first letter and `hold` how long it
-// rests (milliseconds): hello is slow and every word after it is quicker.
-// Each new word writes in while the last one is still dissolving, so one
-// greeting flows into the next instead of blinking out first.
+// Portuguese olá carries its acute accent) and in the face Apple ships for
+// that script (see hello-intro.css). `reveal` is how long a word takes to
+// write itself in from its first letter and `hold` how long it rests
+// (milliseconds). hello is slow, and every word after it arrives a little
+// quicker than the one before, so the whole thing accelerates. Each new word
+// writes in while the last one is still dissolving, so one greeting flows
+// into the next instead of blinking out first.
 const greetings = [
   { text: "hello", lang: "en", reveal: 1400, hold: 520 },
-  { text: "bonjour", lang: "fr", reveal: 950, hold: 280 },
-  { text: "வணக்கம்", lang: "ta", reveal: 760, hold: 220 },
-  { text: "नमस्ते", lang: "hi", reveal: 620, hold: 190 },
-  { text: "olá", lang: "pt", reveal: 540, hold: 700 },
+  { text: "bonjour", lang: "fr", reveal: 1000, hold: 300 },
+  { text: "வணக்கம்", lang: "ta", reveal: 800, hold: 220 },
+  { text: "नमस्ते", lang: "hi", reveal: 660, hold: 170 },
+  { text: "こんにちは", lang: "ja", reveal: 540, hold: 130 },
+  { text: "안녕하세요", lang: "ko", reveal: 450, hold: 100 },
+  { text: "你好", lang: "zh-Hans", reveal: 370, hold: 80 },
+  { text: "مرحبا", lang: "ar", reveal: 300, hold: 60 },
+  { text: "привет", lang: "ru", reveal: 250, hold: 40 },
+  { text: "สวัสดี", lang: "th", reveal: 210, hold: 30 },
+  { text: "olá", lang: "pt", reveal: 190, hold: 700 },
 ];
 const leaveMs = 700;
 const skipMs = 360;
@@ -101,6 +115,7 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
             key={word.text}
             className="hello-intro-word"
             lang={word.lang}
+            dir={word.lang === "ar" ? "rtl" : undefined}
             data-out={at < index || undefined}
             style={
               {

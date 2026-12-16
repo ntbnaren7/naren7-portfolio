@@ -107,12 +107,29 @@
 .menu-bar-menus a {
   color: color-mix(in srgb, var(--menu-bar-ink) 72%, transparent);
 }
+/* Metro style: the section under the pointer (or the one you are in) fills
+   its whole slot of the bar with a solid, square block and flips its ink. */
+.menu-bar-menus {
+  align-self: stretch;
+  /* The blocks stop above the bar's bottom hairline and the colour line, so
+     neither is covered. */
+  margin-bottom: 1px;
+  gap: 0;
+}
+.menu-bar-menus a {
+  height: auto;
+  padding-inline: 14px;
+  border-radius: 0;
+  transition: none;
+}
 .menu-bar-menus a:hover,
 .menu-bar-menus a[aria-current="location"] {
-  color: var(--menu-bar-ink);
+  background: var(--menu-bar-ink);
+  color: var(--background);
 }
-.menu-bar-menus a[aria-current="location"] {
-  background: var(--menu-bar-current);
+.menu-bar-menus a:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--background);
 }
 .menu-bar-extras {
   display: flex;
@@ -136,7 +153,7 @@
 }
 @media (max-width: 959px) {
   .menu-bar-menus a {
-    padding-inline: 7px;
+    padding-inline: 10px;
   }
   /* Narrow windows keep the time and drop the date. */
   .menu-bar-clock > :first-child {

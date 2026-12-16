@@ -586,9 +586,26 @@
     background-attachment: fixed;
   }
 
+  /* Width of the light leak's sliver; the design lab picks 1 to 5px. */
+  :root {
+    --leak: 5px;
+  }
+  :root[data-leak="1"] {
+    --leak: 1px;
+  }
+  :root[data-leak="2"] {
+    --leak: 2px;
+  }
+  :root[data-leak="3"] {
+    --leak: 3px;
+  }
+  :root[data-leak="4"] {
+    --leak: 4px;
+  }
+
   /* Light leak: tight one-pixel scan lines in the six colours of the old
      Apple badge, glowing only along the very edges of the screen (a
-     12px sliver), fading out inward over the
+     5px sliver), fading out inward over the
      pinstripe desk. Sits behind the column. */
   :root[data-desk="leak"] body {
     background:
@@ -608,8 +625,6 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    /* Just a sliver at each edge of the screen. */
-    --leak: 12px;
     background:
       var(--grain),
       linear-gradient(
