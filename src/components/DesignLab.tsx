@@ -15,19 +15,9 @@ const groups = [
     ],
   },
   {
-    key: "fit",
-    label: "Banner fit",
-    options: [
-      ["full", "Full width"],
-      ["inset", "Inset"],
-    ],
-  },
-  {
     key: "frame",
     label: "Avatar frame",
     options: [
-      ["1", "1px"],
-      ["2", "2px"],
       ["3", "3px"],
       ["4", "4px"],
     ],
@@ -67,10 +57,10 @@ const groups = [
 
 type Key = (typeof groups)[number]["key"];
 
-// Banner and fit changed their defaults (random, full width), so they use
-// fresh keys and an old saved pick does not hold them back.
+// The banner changed its default (random), so it uses a fresh key and an old
+// saved pick does not hold it back.
 const storageKey = (key: Key) =>
-  `portfolio-lab-${key === "banner" || key === "fit" ? `${key}2` : key}`;
+  `portfolio-lab-${key === "banner" ? `${key}2` : key}`;
 
 function read(key: Key, fallback: string) {
   const options: readonly (readonly string[])[] =
@@ -87,7 +77,6 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
-    fit: read("fit", "full"),
     frame: read("frame", "3"),
     leak: read("leak", "5"),
     icons: read("icons", "glass"),

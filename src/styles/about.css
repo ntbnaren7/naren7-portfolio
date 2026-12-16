@@ -54,16 +54,15 @@
   background: #000;
 }
 /* On desktop the banner runs full width: no inset, square corners, from the
-   menu bar's edge to the column's two sides. The design lab can switch back
-   to the inset strip (`data-fit="inset"`). */
+   menu bar's edge to the column's two sides. */
 @media (min-width: 768px) {
-  :root:not([data-fit="inset"]) .me {
+  .me {
     padding-top: 0;
   }
-  :root:not([data-fit="inset"]) .me-top {
+  .me-top {
     margin-inline: calc(-1 * var(--column-padding));
   }
-  :root:not([data-fit="inset"]) .me-banner {
+  .me-banner {
     border-radius: 0;
   }
 }
@@ -86,15 +85,9 @@
    silver frame: a chrome ring whose bands of light run round it, with a
    faint iridescent tint like the clear plastic of old disc cases, a dark
    groove where it meets the picture, and a star glint on its corner. */
-/* Thickness of the silver frame; the design lab picks 1 to 4px for now. */
+/* Thickness of the silver frame; the design lab picks 3 or 4px for now. */
 :root {
   --frame: 3px;
-}
-:root[data-frame="1"] {
-  --frame: 1px;
-}
-:root[data-frame="2"] {
-  --frame: 2px;
 }
 :root[data-frame="4"] {
   --frame: 4px;
