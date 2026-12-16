@@ -7,6 +7,7 @@ import { MenuBar } from "./components/MenuBar";
 import { MobileNav } from "./components/MobileNav";
 import { BlogSection } from "./components/sections/BlogSection";
 import { ExperienceSection } from "./components/sections/ExperienceSection";
+import { ExperienceTimeline } from "./components/sections/ExperienceTimeline";
 import { HighlightsSection } from "./components/sections/HighlightsSection";
 import { GitHubActivitySection } from "./components/sections/GitHubActivitySection";
 import { HackathonsSection } from "./components/sections/HackathonsSection";
@@ -133,7 +134,7 @@ export function App() {
         ) : (
           <ProfileHeader onOpenResume={() => setResumeOpen(true)} />
         )}
-        <ExperienceSection />
+        {desktop ? <ExperienceTimeline /> : <ExperienceSection />}
         <ProjectsSection />
         <HackathonsSection />
         <GitHubActivitySection />

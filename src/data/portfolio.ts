@@ -50,7 +50,7 @@ export const experiences: typeof reference.experiences = [
   {
     id: "hyle-global",
     title: "Hyle Global",
-    role: "AI Engineer Intern",
+    role: "Founding Engineer",
     date: "Jun 2026 - Aug 2026",
     location: "Remote · Chennai",
     image: "/images/experience/hyle-global-logo.png",

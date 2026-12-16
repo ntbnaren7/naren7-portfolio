@@ -435,7 +435,7 @@ export function AboutSection({
           />
           , just someone who loves creating things.
         </p>
-        <p className="me-bio-label">a little about me.</p>
+        <p className="me-bio-label">a little about me / bio.</p>
         <p className="me-bio">
           I build AI products end to end, mixing tech, design and business to
           bring ideas to life.

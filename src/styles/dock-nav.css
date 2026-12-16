@@ -20,7 +20,7 @@
 
   /* One source of light. Dark by default, a light set for the light theme. */
   .dock-nav {
-    --dock-surface: #18181a;
+    --dock-surface: #101012;
     --dock-outline: rgb(0 0 0 / 55%);
     --dock-edge: rgb(255 255 255 / 7%);
     --dock-top-light: rgb(255 255 255 / 9%);
@@ -84,35 +84,34 @@
     transform: translateX(-50%);
   }
 
-  /* The six colours of the old badge, drawn as a one-pixel ring around the
-     whole capsule. */
-  .dock-nav::before {
+  /* One single horizontal line of the retro Apple rainbow along the dock's
+     foot only: brightest in the middle and dimming evenly towards both ends
+     until it fades into the dark, with a soft bloom spreading below it. The
+     rest of the dock stays plain black. */
+  .dock-nav::before,
+  .dock-nav::after {
     content: "";
     position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(
-      to right,
-      #61bb46 0 16.66%,
-      #fdb827 16.66% 33.33%,
-      #f5821f 33.33% 50%,
-      #e03a3e 50% 66.66%,
-      #963d97 66.66% 83.33%,
-      #009cdf 83.33%
-    );
-    opacity: 0.8;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
+    left: 6px;
+    right: 6px;
+    background: var(--crt-line);
+    -webkit-mask-image: var(--crt-peak);
+    mask-image: var(--crt-peak);
     pointer-events: none;
   }
-  :root[data-theme="light"] .dock-nav::before {
-    opacity: 0.7;
+  .dock-nav::before {
+    bottom: -1px;
+    height: 2px;
+  }
+  .dock-nav::after {
+    bottom: -3px;
+    height: 6px;
+    filter: blur(6px);
+    opacity: 0.8;
+    z-index: -1;
+  }
+  :root[data-theme="light"] .dock-nav::after {
+    opacity: 0.5;
   }
 
   /* The round, raised buttons. */

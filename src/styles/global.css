@@ -27,6 +27,29 @@
 }
 
 :root {
+  /* The glowing rainbow of a retro Apple screen, shared by the menu bar and
+     the dock as one single horizontal line: lime and yellow through orange
+     and hot pink to violet and cyan, blended smoothly, with a mask that peaks
+     in the middle and dims evenly to both sides. */
+  --crt-line: linear-gradient(
+    to right,
+    #b6e83c 0%,
+    #ffd60a 20%,
+    #ff9f0a 38%,
+    #ff375f 58%,
+    #d63bf0 78%,
+    #22d3ff 100%
+  );
+  --crt-peak: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 22%) 14%,
+    rgb(0 0 0 / 62%) 34%,
+    #000 50%,
+    rgb(0 0 0 / 62%) 66%,
+    rgb(0 0 0 / 22%) 86%,
+    transparent
+  );
   color-scheme: dark;
   --background: #000;
   --foreground: #f4f4f5;

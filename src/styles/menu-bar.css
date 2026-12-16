@@ -42,32 +42,30 @@
     inset 0 -1px 0 var(--menu-bar-hairline),
     0 10px 24px -18px rgb(0 0 0 / 22%);
 }
-/* The old badge's six colours as a hairline, strongest under the middle. */
-.menu-bar::after {
+/* The same single line of the retro Apple rainbow as the dock: smooth colour
+   along its length, brightest under the middle and dimming to both sides,
+   with a soft bloom below. */
+.menu-bar::after,
+.menu-bar::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    #61bb46 0 16.66%,
-    #fdb827 16.66% 33.33%,
-    #f5821f 33.33% 50%,
-    #e03a3e 50% 66.66%,
-    #963d97 66.66% 83.33%,
-    #009ddc 83.33%
-  );
-  opacity: var(--menu-bar-spectrum-opacity);
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 22%,
-    #000 78%,
-    transparent
-  );
+  background: var(--crt-line);
+  -webkit-mask-image: var(--crt-peak);
+  mask-image: var(--crt-peak);
   pointer-events: none;
+}
+.menu-bar::after {
+  bottom: -1px;
+  height: 2px;
+  opacity: var(--menu-bar-spectrum-opacity);
+}
+.menu-bar::before {
+  bottom: -3px;
+  height: 6px;
+  filter: blur(6px);
+  opacity: calc(var(--menu-bar-spectrum-opacity) * 0.55);
 }
 .menu-bar a,
 .menu-bar button {
