@@ -46,25 +46,6 @@ const groups = [
       ["4", "4px"],
     ],
   },
-  {
-    key: "desk",
-    label: "Background",
-    options: [
-      ["pinstripe", "Pinstripe"],
-      ["leak", "Light leak"],
-    ],
-  },
-  {
-    key: "leak",
-    label: "Light leak width",
-    options: [
-      ["1", "1px"],
-      ["2", "2px"],
-      ["3", "3px"],
-      ["4", "4px"],
-      ["5", "5px"],
-    ],
-  },
 ] as const;
 
 type Key = (typeof groups)[number]["key"];
@@ -93,8 +74,6 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
-    leak: read("leak", "5"),
-    desk: read("desk", "pinstripe"),
   }));
 
   useEffect(() => {

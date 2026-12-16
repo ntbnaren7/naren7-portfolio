@@ -487,112 +487,19 @@
   }
 }
 
-/* ---------- Desk finishes under review (design lab, `data-desk`) ---------- */
-/* Pinstripe is the default. Each finish covers only the sides: the column stays
-   solid black (white in light), and the finish melts into it under the
-   panel's soft fade. Finishes stay put while the page scrolls. */
+/* ---------- The desk ---------- */
+/* The fine pinstripe of the first Mac OS X, on the sides only: the column
+   stays solid black (white in light), and the stripes melt into it under the
+   panel's soft fade. It stays put while the page scrolls. */
 @media (min-width: 768px) {
-  :root {
-    /* Fine film grain: fractal noise turned into faint white specks. */
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.34 0 0 0 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  }
-  :root[data-theme="light"] {
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.34 0 0 0 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  }
-
-  /* Width of the light leak's sliver; the design lab picks 1 to 5px. */
-  :root {
-    --leak: 5px;
-  }
-  :root[data-leak="1"] {
-    --leak: 1px;
-  }
-  :root[data-leak="2"] {
-    --leak: 2px;
-  }
-  :root[data-leak="3"] {
-    --leak: 3px;
-  }
-  :root[data-leak="4"] {
-    --leak: 4px;
-  }
-
-  /* Light leak: tight one-pixel scan lines in the colours of the retro Apple
-     screens, glowing only along the very edges of the screen (a sliver),
-     fading out inward over the pinstripe desk. Sits behind the column. */
-  :root[data-desk="leak"] body {
-    background:
-      var(--panel-fade),
-      repeating-linear-gradient(to bottom, #111114 0 2px, #050506 2px 4px);
-    background-attachment: fixed;
-  }
-  :root[data-theme="light"][data-desk="leak"] body {
-    background:
-      var(--panel-fade),
-      repeating-linear-gradient(to bottom, #f7f7f9 0 2px, #e7e7eb 2px 4px);
-    background-attachment: fixed;
-  }
-  :root[data-desk="leak"] body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      var(--grain),
-      linear-gradient(
-        to bottom,
-        #b6e83c 0%,
-        #ffd60a 17%,
-        #ff9f0a 34%,
-        #ff375f 52%,
-        #d63bf0 70%,
-        #22d3ff 86%,
-        #b6e83c 100%
-      );
-    background-size:
-      140px 140px,
-      100% 100%;
-    /* Stripes x an edge-only fade, intersected. */
-    -webkit-mask-image:
-      repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
-      linear-gradient(
-        to right,
-        #000,
-        rgb(0 0 0 / 50%) calc(var(--leak) * 0.45),
-        transparent var(--leak),
-        transparent calc(100% - var(--leak)),
-        rgb(0 0 0 / 50%) calc(100% - var(--leak) * 0.45),
-        #000
-      );
-    -webkit-mask-composite: source-in;
-    mask-image:
-      repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
-      linear-gradient(
-        to right,
-        #000,
-        rgb(0 0 0 / 50%) calc(var(--leak) * 0.45),
-        transparent var(--leak),
-        transparent calc(100% - var(--leak)),
-        rgb(0 0 0 / 50%) calc(100% - var(--leak) * 0.45),
-        #000
-      );
-    mask-composite: intersect;
-    opacity: 1;
-    filter: saturate(1.25) brightness(1.1);
-  }
-  :root[data-theme="light"][data-desk="leak"] body::before {
-    opacity: 0.6;
-  }
-
   /* Pinstripe: the fine horizontal stripes of the first Mac OS X. */
-  :root[data-desk="pinstripe"] body {
+  :root body {
     background:
       var(--panel-fade),
       repeating-linear-gradient(to bottom, #111114 0 2px, #050506 2px 4px);
     background-attachment: fixed;
   }
-  :root[data-theme="light"][data-desk="pinstripe"] body {
+  :root[data-theme="light"] body {
     background:
       var(--panel-fade),
       repeating-linear-gradient(to bottom, #f7f7f9 0 2px, #e7e7eb 2px 4px);
