@@ -1,6 +1,8 @@
-/* The bottom dock (design lab: `data-nav="dock"`). A floating, rounded pill
-   of icons in the menu bar's frosted glass, outlined in the same six colours
-   as the menu bar's foot. In dock mode the menu bar is hidden. */
+/* The bottom dock (design lab: `data-nav="dock"`): a low, wide capsule of
+   charcoal with a ring of the old badge's six colours, holding round raised
+   buttons. The finish comes from small differences in brightness: every
+   surface takes its light from the variables below, so the dock, the buttons
+   and the divider always agree. In dock mode the menu bar is hidden. */
 .dock-nav {
   display: none;
 }
@@ -16,6 +18,47 @@
     display: none;
   }
 
+  /* One source of light. Dark by default, a light set for the light theme. */
+  .dock-nav {
+    --dock-surface: #18181a;
+    --dock-outline: rgb(0 0 0 / 55%);
+    --dock-edge: rgb(255 255 255 / 7%);
+    --dock-top-light: rgb(255 255 255 / 9%);
+    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 75%);
+    --btn-top: #303034;
+    --btn-bottom: #232326;
+    --btn-light: rgb(255 255 255 / 7%);
+    --btn-shadow: 0 5px 10px -4px rgb(0 0 0 / 70%);
+    --btn-hover-top: #3a3a3f;
+    --btn-hover-bottom: #2b2b2f;
+    --icon: #e8e5df;
+    --icon-hover: #fffdf8;
+    --dock-stroke: 1.9;
+    --dock-star-fill: #0d0d0f;
+    --dock-size: 42px;
+    --dock-gap: 8px;
+    /* Less round: a rounded rectangle, with the dock's corners concentric
+       to the buttons' (button radius + the 8px padding). */
+    --btn-radius: 13px;
+    --dock-radius: 21px;
+  }
+  :root[data-theme="light"] .dock-nav {
+    --dock-surface: #f1f1f3;
+    --dock-outline: rgb(0 0 0 / 10%);
+    --dock-edge: rgb(0 0 0 / 8%);
+    --dock-top-light: rgb(255 255 255 / 80%);
+    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
+    --btn-top: #ffffff;
+    --btn-bottom: #e9e9ed;
+    --btn-light: rgb(255 255 255 / 90%);
+    --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
+    --btn-hover-top: #ffffff;
+    --btn-hover-bottom: #f1f1f4;
+    --icon: #3a3a3f;
+    --icon-hover: #111113;
+    --dock-star-fill: #f7f7f9;
+  }
+
   :root[data-nav="dock"] .dock-nav {
     position: fixed;
     z-index: 40;
@@ -23,29 +66,26 @@
     bottom: 20px;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--dock-gap);
     padding: 8px;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--background) 72%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
-    backdrop-filter: saturate(180%) blur(24px);
+    border-radius: var(--dock-radius);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 3%), transparent 45%),
+      var(--dock-surface);
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 8%),
-      0 16px 36px -14px rgb(0 0 0 / 65%);
-    color: var(--foreground);
+      0 0 0 1px var(--dock-outline),
+      inset 0 0 0 1px var(--dock-edge),
+      inset 0 1px 0 var(--dock-top-light),
+      var(--dock-shadow);
+    color: var(--icon);
     font-family:
       -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
       sans-serif;
     transform: translateX(-50%);
   }
-  :root[data-theme="light"][data-nav="dock"] .dock-nav {
-    box-shadow:
-      inset 0 0 0 1px rgb(0 0 0 / 8%),
-      0 16px 36px -14px rgb(0 0 0 / 28%);
-  }
 
   /* The six colours of the old badge, drawn as a one-pixel ring around the
-     whole pill. */
+     whole capsule. */
   .dock-nav::before {
     content: "";
     position: absolute;
@@ -59,9 +99,9 @@
       #f5821f 33.33% 50%,
       #e03a3e 50% 66.66%,
       #963d97 66.66% 83.33%,
-      #009ddc 83.33%
+      #009cdf 83.33%
     );
-    opacity: 0.85;
+    opacity: 0.8;
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
@@ -72,65 +112,114 @@
     pointer-events: none;
   }
   :root[data-theme="light"] .dock-nav::before {
-    opacity: 0.75;
+    opacity: 0.7;
   }
 
+  /* The round, raised buttons. */
   .dock-nav a,
   .dock-nav button {
     position: relative;
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: var(--dock-size);
+    height: var(--dock-size);
     padding: 0;
     border: 0;
-    border-radius: 11px;
-    /* Each icon sits on its own tile, a shade above the dock's glass. */
-    background: rgb(255 255 255 / 6%);
+    border-radius: var(--btn-radius);
+    background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 7%),
-      inset 0 0 0 1px rgb(255 255 255 / 4%);
-    color: color-mix(in srgb, var(--foreground) 78%, transparent);
+      inset 0 1px 0 var(--btn-light),
+      inset 0 -1px 0 rgb(0 0 0 / 28%),
+      inset 0 0 0 1px var(--dock-edge),
+      var(--btn-shadow);
+    color: var(--icon);
     cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      background 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
   }
-  :root[data-theme="light"] .dock-nav a,
-  :root[data-theme="light"] .dock-nav button {
-    background: rgb(0 0 0 / 4%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 60%),
-      inset 0 0 0 1px rgb(0 0 0 / 4%);
+  .dock-nav .dock-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
   }
 
-  /* The same blue pinstripe highlight as the menu bar's links. */
+  /* Hover: a touch brighter and a hair higher. The current section is held
+     one step brighter, so you can see where you are. */
   .dock-nav a:hover,
   .dock-nav button:hover,
   .dock-nav a[aria-current="location"] {
-    background:
-      repeating-linear-gradient(
-        to bottom,
-        rgb(255 255 255 / 6%) 0 1px,
-        transparent 1px 2px
-      ),
-      linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+    background: linear-gradient(
+      180deg,
+      var(--btn-hover-top),
+      var(--btn-hover-bottom)
+    );
+    color: var(--icon-hover);
+  }
+  .dock-nav a:hover,
+  .dock-nav button:hover {
+    transform: translateY(-1px);
+  }
+  .dock-nav a[aria-current="location"] {
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 30%),
-      inset 0 -1px 0 rgb(0 40 120 / 22%);
-    color: #fff;
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      inset 0 0 0 1px rgb(255 255 255 / 16%),
+      var(--btn-shadow);
+  }
+  :root[data-theme="light"] .dock-nav a[aria-current="location"] {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgb(0 0 0 / 22%),
+      var(--btn-shadow);
+  }
+  .dock-nav a:active,
+  .dock-nav button:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
   }
   .dock-nav a:focus-visible,
   .dock-nav button:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--foreground) 60%, transparent);
-    outline-offset: 1px;
+    outline: 2px solid var(--icon-hover);
+    outline-offset: 2px;
   }
 
+  /* The little sparkle twinkles once when the star is touched. The big star
+     never moves. */
+  .dock-nav a:hover .dock-sparkle-small,
+  .dock-nav a:focus-visible .dock-sparkle-small {
+    animation: dock-twinkle 0.38s ease-out;
+    transform-origin: 19.7px 4.6px;
+  }
+  @keyframes dock-twinkle {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(1.5) rotate(20deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* The divider before the utilities, fading out towards both ends. */
   .dock-nav-divider {
     width: 1px;
-    height: 22px;
-    margin: 0 4px;
-    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+    height: 26px;
+    margin: 0 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--icon) 38%, transparent) 30% 70%,
+      transparent
+    );
   }
 
-  /* A name floats above whichever icon is under the pointer. */
+  /* A name floats above whichever button is under the pointer. */
   .dock-nav [data-label]:hover::after {
     content: attr(data-label);
     position: absolute;
@@ -138,16 +227,33 @@
     left: 50%;
     padding: 5px 10px;
     border-radius: 8px;
-    background: var(--peek-bg, rgb(30 30 32 / 85%));
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
-    color: var(--foreground);
+    background: var(--dock-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--dock-edge),
+      0 8px 18px -8px rgb(0 0 0 / 60%);
+    color: var(--icon-hover);
     font-size: 12px;
     font-weight: 560;
     line-height: 1;
     white-space: nowrap;
     transform: translateX(-50%);
     pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dock-nav a,
+    .dock-nav button {
+      transition: none;
+    }
+    .dock-nav a:hover,
+    .dock-nav button:hover,
+    .dock-nav a:active,
+    .dock-nav button:active {
+      transform: none;
+    }
+    .dock-nav a:hover .dock-sparkle-small,
+    .dock-nav a:focus-visible .dock-sparkle-small {
+      animation: none;
+    }
   }
 }

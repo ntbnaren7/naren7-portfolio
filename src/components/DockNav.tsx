@@ -5,7 +5,7 @@ import {
   HomeIcon,
   MoonIcon,
   SearchIcon,
-  SparklesIcon,
+  SparkleIcon,
   StarIcon,
   SunIcon,
   TrophyIcon,
@@ -21,7 +21,7 @@ const icons: Record<string, () => ReactNode> = {
   experience: BriefcaseIcon,
   projects: FolderIcon,
   hackathons: TrophyIcon,
-  skills: SparklesIcon,
+  skills: SparkleIcon,
   blogs: BookIcon,
   highlights: StarIcon,
 };

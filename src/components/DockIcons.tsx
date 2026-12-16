@@ -1,166 +1,141 @@
 import type { ReactNode } from "react";
 
-// The dock's icons, each drawn by hand on a 24px grid rather than taken from
-// a set: a 1.7px round-capped outline for the form and a faint fill of the
-// same colour for the body, so each reads as an object, not a pictogram.
-// They follow `currentColor`, so the dock's hover and current colours apply.
+// The dock's icons, drawn by hand on a 24 × 24 grid as one family: a 1.9
+// round-capped outline, equal gaps and corner radii, no fills. Each is
+// nudged by eye so it looks centred in its button, not just boxed in it.
+// They follow `currentColor`; the dock sets the warm off-white.
 function Glyph({
-  size = 22,
   children,
+  nudge = "0 0",
 }: {
-  size?: number;
   children: ReactNode;
+  /** Optical centring: an x y offset in SVG units. */
+  nudge?: string;
 }) {
   return (
     <svg
       className="dock-icon"
-      width={size}
-      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.7}
+      strokeWidth="var(--dock-stroke, 1.9)"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {children}
+      <g transform={`translate(${nudge})`}>{children}</g>
     </svg>
   );
 }
 
-const body = { fill: "currentColor", fillOpacity: 0.16 } as const;
-
-/** A house: pitched roof, a body with a chimney, an arched door. */
+/** A house: a pitched roof over straight walls, with a door in the middle. */
 export const HomeIcon = () => (
-  <Glyph>
-    <path
-      d="M5.2 10.6V19a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1v-8.4L12 4.2z"
-      {...body}
-      stroke="none"
-    />
-    <path d="M3.4 11.4 11.2 4.6a1.2 1.2 0 0 1 1.6 0l7.8 6.8" />
-    <path d="M5.2 10v9a1 1 0 0 0 1 1h11.6a1 1 0 0 0 1-1v-9" />
-    <path d="M16 6.2V4.4h2.1v3.5" />
-    <path d="M9.9 20v-4.2a2.1 2.1 0 0 1 4.2 0V20" />
+  <Glyph nudge="0 0.2">
+    <path d="M3.6 11.2 11.2 4.5a1.2 1.2 0 0 1 1.6 0l7.6 6.7" />
+    <path d="M5.8 9.7v9.3a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.7" />
+    <path d="M10 20v-4.3a2 2 0 0 1 4 0V20" />
   </Glyph>
 );
 
 /** A briefcase: handle, body, a clasp across the strap. */
 export const BriefcaseIcon = () => (
   <Glyph>
-    <rect
-      x="3"
-      y="7.8"
-      width="18"
-      height="12"
-      rx="2.2"
-      {...body}
-      stroke="none"
-    />
-    <rect x="3" y="7.8" width="18" height="12" rx="2.2" />
-    <path d="M8.8 7.8V6.4a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v1.4" />
-    <path d="M3 13.2h6.2M14.8 13.2H21" />
-    <rect x="9.2" y="11.7" width="5.6" height="3" rx="1" />
+    <rect x="3.2" y="7.6" width="17.6" height="12" rx="2.4" />
+    <path d="M8.8 7.6V6.3a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v1.3" />
+    <path d="M3.2 12.8h5.6M15.2 12.8h5.6" />
+    <rect x="9.6" y="11.2" width="4.8" height="3.2" rx="1" />
   </Glyph>
 );
 
-/** An open folder with a sheet showing behind it. */
+/** An open folder, its front flap slanting forward. */
 export const FolderIcon = () => (
   <Glyph>
-    <path d="M3.4 9.2V6.6a1.4 1.4 0 0 1 1.4-1.4h4.1l1.9 2.1h6.6a1.4 1.4 0 0 1 1.4 1.4v1" />
-    <path
-      d="M2.9 18.2 4.4 11a1.3 1.3 0 0 1 1.3-1h14.9a1 1 0 0 1 1 1.2l-1.6 7.2a1.4 1.4 0 0 1-1.4 1.1H4.2a1.1 1.1 0 0 1-1.3-1.3z"
-      {...body}
-    />
-    <path d="M2.9 18.2 4.4 11a1.3 1.3 0 0 1 1.3-1h14.9a1 1 0 0 1 1 1.2l-1.6 7.2a1.4 1.4 0 0 1-1.4 1.1H4.2a1.1 1.1 0 0 1-1.3-1.3z" />
+    <path d="M3.4 18V6.8a1.4 1.4 0 0 1 1.4-1.4h3.7l1.9 2.1h6.9a1.4 1.4 0 0 1 1.4 1.4v1.1" />
+    <path d="M3.4 18 5.2 11.2a1.2 1.2 0 0 1 1.2-.9h14.3a.9.9 0 0 1 .9 1.1l-1.7 6.1a1.5 1.5 0 0 1-1.4 1.1H4.8a1.4 1.4 0 0 1-1.4-.7z" />
   </Glyph>
 );
 
-/** A trophy: cup with a star, handles, stem, base. */
+/** A trophy: cup, two handles, stem and base. */
 export const TrophyIcon = () => (
   <Glyph>
-    <path d="M7.4 3.8h9.2v5.6a4.6 4.6 0 0 1-9.2 0z" {...body} stroke="none" />
-    <path d="M7.4 3.8h9.2v5.6a4.6 4.6 0 0 1-9.2 0z" />
-    <path d="M7.4 5.6H5.1a.9.9 0 0 0-.9.9v.4a3.2 3.2 0 0 0 3.3 3.2M16.6 5.6h2.3a.9.9 0 0 1 .9.9v.4a3.2 3.2 0 0 1-3.3 3.2" />
-    <path d="M12 14v3.3M8.6 20.2h6.8M9.6 17.3h4.8" />
-    <path
-      d="m12 6.2.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"
-      strokeWidth={1.2}
-    />
+    <path d="M7.4 4h9.2v5.4a4.6 4.6 0 0 1-9.2 0z" />
+    <path d="M7.4 5.8H5.2a.9.9 0 0 0-.9.9v.4a3.1 3.1 0 0 0 3.1 3.1M16.6 5.8h2.2a.9.9 0 0 1 .9.9v.4a3.1 3.1 0 0 1-3.1 3.1" />
+    <path d="M12 14v3.5M8.7 20.2h6.6M9.7 17.5h4.6" />
   </Glyph>
 );
 
-/** Sparkles: one large four-point star and two small ones. */
-export const SparklesIcon = () => (
-  <Glyph>
-    <path
-      d="M10.4 4.2c.6 3.9 2.4 5.7 6.3 6.3-3.9.6-5.7 2.4-6.3 6.3-.6-3.9-2.4-5.7-6.3-6.3 3.9-.6 5.7-2.4 6.3-6.3z"
-      {...body}
-    />
-    <path d="M10.4 4.2c.6 3.9 2.4 5.7 6.3 6.3-3.9.6-5.7 2.4-6.3 6.3-.6-3.9-2.4-5.7-6.3-6.3 3.9-.6 5.7-2.4 6.3-6.3z" />
-    <path
-      d="M18.2 15.4c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"
-      strokeWidth={1.4}
-    />
-    <path d="M18.4 3.4v2.4M17.2 4.6h2.4" strokeWidth={1.4} />
-  </Glyph>
-);
-
-/** An open book, pages curving in to the spine. */
+/** An open book, its pages curving down to the spine. */
 export const BookIcon = () => (
   <Glyph>
-    <path
-      d="M12 7.3C10.3 5.9 8.1 5.3 4.8 5.4a.8.8 0 0 0-.8.8v11.3a.8.8 0 0 0 .8.8c3.3-.1 5.4.5 7.2 1.9z"
-      {...body}
-    />
-    <path
-      d="M12 7.3C13.7 5.9 15.9 5.3 19.2 5.4a.8.8 0 0 1 .8.8v11.3a.8.8 0 0 1-.8.8c-3.3-.1-5.4.5-7.2 1.9z"
-      {...body}
-      fillOpacity={0.07}
-    />
     <path d="M12 7.3C10.3 5.9 8.1 5.3 4.8 5.4a.8.8 0 0 0-.8.8v11.3a.8.8 0 0 0 .8.8c3.3-.1 5.4.5 7.2 1.9 1.8-1.4 3.9-2 7.2-1.9a.8.8 0 0 0 .8-.8V6.2a.8.8 0 0 0-.8-.8c-3.3-.1-5.5.5-7.2 1.9zM12 7.3v12.1" />
   </Glyph>
 );
 
 /** A star with softly rounded points. */
 export const StarIcon = () => (
-  <Glyph>
-    <path
-      d="m12 3.9 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.2l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z"
-      {...body}
-    />
-    <path d="m12 3.9 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.2l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" />
+  <Glyph nudge="0 0.2">
+    <path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" />
   </Glyph>
 );
 
-/** A magnifier with a glint on the glass. */
+/** A magnifier. */
 export const SearchIcon = () => (
-  <Glyph>
-    <circle cx="10.6" cy="10.6" r="6.4" {...body} stroke="none" />
-    <circle cx="10.6" cy="10.6" r="6.4" />
+  <Glyph nudge="-0.3 -0.3">
+    <circle cx="10.7" cy="10.7" r="6.3" />
     <path d="m15.4 15.4 4.6 4.6" />
-    <path d="M7.6 9.6a3.3 3.3 0 0 1 2.2-2.2" strokeWidth={1.4} />
   </Glyph>
 );
 
-/** A sun with eight rays (shown in light mode's toggle). */
+/** A sun: a disc with eight rays. */
 export const SunIcon = () => (
   <Glyph>
-    <circle cx="12" cy="12" r="4" {...body} stroke="none" />
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4" />
+    <circle cx="12" cy="12" r="3.9" />
+    <path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2M5.9 5.9l1.4 1.4M16.7 16.7l1.4 1.4M18.1 5.9l-1.4 1.4M7.3 16.7l-1.4 1.4" />
   </Glyph>
 );
 
-/** A crescent moon with a small star. */
+/** A crescent moon. */
 export const MoonIcon = () => (
-  <Glyph>
-    <path
-      d="M19.8 14.3A8.1 8.1 0 0 1 9.7 4.2a8.1 8.1 0 1 0 10.1 10.1z"
-      {...body}
-    />
-    <path d="M19.8 14.3A8.1 8.1 0 0 1 9.7 4.2a8.1 8.1 0 1 0 10.1 10.1z" />
-    <path d="M17 4.4v2.2M15.9 5.5h2.2" strokeWidth={1.4} />
+  <Glyph nudge="0.1 0.1">
+    <path d="M19.8 14.4A8.1 8.1 0 0 1 9.6 4.2a8.1 8.1 0 1 0 10.2 10.2z" />
   </Glyph>
+);
+
+/**
+ * The signature sparkle: a four-point star with long sharp tips joined by
+ * concave curves to a narrow waist, a little lopsided on purpose (the top
+ * tip is longest, the left shortest). A dark interior, a dark contour that
+ * lifts it off the button, and a clean off-white outline with sharp joins,
+ * then a much smaller sparkle up and to the right, with a gap between. Both
+ * are paths, with no font glyph.
+ */
+const star =
+  "M11.6 3 Q12.3 11.5 19.4 12.2 Q12.1 13.7 10.8 21.2 Q10.1 13.6 3.2 12.9 Q10.2 11.6 11.6 3Z";
+export const SparkleIcon = () => (
+  <svg
+    className="dock-icon dock-sparkle"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      d={star}
+      fill="var(--dock-star-fill, #0b0b0d)"
+      stroke="var(--dock-star-fill, #0b0b0d)"
+      strokeWidth="3.6"
+      strokeLinejoin="round"
+    />
+    <path
+      d={star}
+      fill="var(--dock-star-fill, #0b0b0d)"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinejoin="miter"
+      strokeMiterlimit="8"
+    />
+    <path
+      className="dock-sparkle-small"
+      d="M19.7 1.9Q19.9 4.4 22.4 4.6Q19.9 4.8 19.7 7.3Q19.5 4.8 17 4.6Q19.5 4.4 19.7 1.9Z"
+      fill="currentColor"
+    />
+  </svg>
 );
