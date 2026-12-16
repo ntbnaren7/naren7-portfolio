@@ -15,6 +15,14 @@ const groups = [
     ],
   },
   {
+    key: "nav",
+    label: "Navigation",
+    options: [
+      ["top", "Top bar"],
+      ["dock", "Bottom dock"],
+    ],
+  },
+  {
     key: "sticker",
     label: "Hello sticker",
     options: [
@@ -85,6 +93,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
+    nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
     leak: read("leak", "5"),

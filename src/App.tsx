@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CommandMenu } from "./components/CommandMenu";
 import { DesignLab } from "./components/DesignLab";
+import { DockNav } from "./components/DockNav";
 import { MenuBar } from "./components/MenuBar";
 import { MobileNav } from "./components/MobileNav";
 import { BlogSection } from "./components/sections/BlogSection";
@@ -110,6 +111,13 @@ export function App() {
       </a>
       <MobileNav light={light} onToggleTheme={toggleTheme} />
       {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
+      {desktop && (
+        <DockNav
+          light={light}
+          onToggleTheme={toggleTheme}
+          onOpenCommands={() => setCommandsOpen(true)}
+        />
+      )}
       <main id="top" className="portfolio-column">
         <MenuBar
           light={light}

@@ -3,7 +3,6 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type CSSProperties,
   type SyntheticEvent,
 } from "react";
 import type { IconType } from "react-icons";
@@ -249,15 +248,25 @@ function SpeakerIcon({ on }: { on: boolean }) {
   );
 }
 
+function Poster({ lines }: { lines: string[] }) {
+  return (
+    <p className="me-card-text">
+      {lines.map((line) => (
+        <span key={line}>{line}</span>
+      ))}
+    </p>
+  );
+}
+
 // A missing image shows nothing rather than the browser's broken-image icon.
-// What the little screen types out; each time the lightning boots it, it
-// shows the next set. Lines stay short enough for a 112px screen.
+// What the little poster says; each time the lightning boots it, it
+// shows the next set. Lines stay short enough to fit a 112px poster.
 const screenLines = [
-  ["dream.", "design.", "ship."],
-  ["made to", "make things."],
-  ["curious", "by design."],
-  ["wired to", "wonder."],
-  ["less talk,", "more ship."],
+  ["i turn", "“what if”", "into “live.”"],
+  ["i build the", "thing that", "wasn’t there."],
+  ["born in", "Madurai.", "built for", "the world."],
+  ["a kid with", "a laptop and", "no plan b."],
+  ["ideas find", "me. i give", "them a home."],
 ];
 
 const banners = ["megacity", "liquid-sunset", "taillight"];
@@ -288,10 +297,9 @@ export function AboutSection({
   const pinned = useRootData("banner");
   const banner = pinned && pinned !== "random" ? pinned : drawn;
 
-  // The lightning button shocks the profile picture: it collapses like a
-  // tube switching off and a tiny green screen boots in its place; pressed
-  // again, the photo returns. The banner is never touched. `zapping` runs the
-  // effect and the picture swaps at the moment the tube is a single dot.
+  // The lightning button flips the profile picture to a quiet abstract poster and
+  // back. The banner is never touched. `zapping` runs the effect, and the
+  // picture swaps at 120ms, mid-glitch (all done by 350ms).
   const [crt, setCrt] = useState(false);
   const [phrase, setPhrase] = useState(-1);
   const [zapping, setZapping] = useState(false);
@@ -301,13 +309,13 @@ export function AboutSection({
   const zap = () => {
     if (zapping) return;
     setZapping(true);
-    playSound("zap");
+    playSound(crt ? "unzap" : "zap");
     timers.current.push(
       window.setTimeout(() => {
         setCrt((on) => !on);
         if (!crt) setPhrase((n) => (n + 1) % screenLines.length);
-      }, 575),
-      window.setTimeout(() => setZapping(false), 1180),
+      }, 120),
+      window.setTimeout(() => setZapping(false), 350),
     );
   };
 
@@ -384,18 +392,6 @@ export function AboutSection({
           >
             <path d="M5 0C5.4 3.4 6.6 4.6 10 5 6.6 5.4 5.4 6.6 5 10 4.6 6.6 3.4 5.4 0 5 3.4 4.6 4.6 3.4 5 0Z" />
           </svg>
-          <svg
-            className="me-avatar-arcs"
-            viewBox="0 0 112 112"
-            aria-hidden="true"
-          >
-            <path d="M-10 10 -2 16 -9 24 1 29" />
-            <path d="M44 -10 50 -2 43 4 51 9" />
-            <path d="M122 18 114 24 121 32 111 37" />
-            <path d="M121 102 111 96 117 88 107 84" />
-            <path d="M68 122 62 114 69 108 61 103" />
-            <path d="M-9 96 1 91 -5 83 5 79" />
-          </svg>
           <div className="me-avatar-face">
             <img
               src={profile.avatar}
@@ -405,21 +401,18 @@ export function AboutSection({
               fetchPriority="high"
               onError={hideBroken}
             />
-            <div className="me-avatar-screen" key={phrase} aria-hidden="true">
-              {(screenLines[phrase] ?? []).map((line, at, all) => (
-                <span
-                  key={line}
-                  style={
-                    {
-                      "--n": line.length + (at === all.length - 1 ? 1 : 0),
-                      "--at": `${0.45 + at * 0.5}s`,
-                    } as CSSProperties
-                  }
-                >
-                  {line}
-                </span>
-              ))}
+            <div className="me-avatar-card" aria-hidden="true">
+              <Poster lines={screenLines[phrase] ?? []} />
             </div>
+            {[0, 1].map((ghost) => (
+              <div key={ghost} className="me-avatar-ghost" aria-hidden="true">
+                <img src={profile.avatar} alt="" />
+                <div className="me-avatar-card">
+                  <Poster lines={screenLines[phrase] ?? []} />
+                </div>
+              </div>
+            ))}
+            <span className="me-avatar-ring" aria-hidden="true" />
           </div>
         </div>
 
@@ -442,9 +435,41 @@ export function AboutSection({
           />
           , just someone who loves creating things.
         </p>
+        <p className="me-bio-label">a little about me.</p>
         <p className="me-bio">
           I build AI products end to end, mixing tech, design and business to
           bring ideas to life.
+        </p>
+        <p className="me-bio">
+          I co-founded <span className="me-key">echo</span>, a
+          hearing-intelligence startup recognised by T-Hub and WSAudiology, and
+          led its five-person founding team. Since then I&rsquo;ve led
+          engineering as a tech lead at{" "}
+          <span className="me-key">Hyle Global</span>, taking an AI-native
+          product from zero to one.
+        </p>
+        <p className="me-bio">
+          I build fast at <span className="me-key">hackathons</span> too: first
+          place at SaaSathoN&rsquo;26 and Auristra&rsquo;26, and a top 1% finish
+          at the Amazon ML Challenge 2025.
+        </p>
+        <p className="me-bio">
+          Now I&rsquo;m building{" "}
+          {profile.madlyUrl ? (
+            <a
+              className="me-key me-key-hot"
+              href={profile.madlyUrl}
+              target="_blank"
+              rel="noreferrer"
+              title="Join the madly server"
+              onClick={() => playSound("click")}
+            >
+              madly.
+            </a>
+          ) : (
+            <span className="me-key me-key-hot">madly.</span>
+          )}{" "}
+          A build space for people who make things.
         </p>
 
         <div className="me-actions">

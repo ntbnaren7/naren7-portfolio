@@ -1,0 +1,142 @@
+/* The bottom dock (design lab: `data-nav="dock"`). A floating, rounded pill
+   of icons in the menu bar's frosted glass, outlined in the same six colours
+   as the menu bar's foot. In dock mode the menu bar is hidden. */
+.dock-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  /* With the dock the page is a little narrower: 824px, halfway between the
+     production site's 768px and the top bar's 880px column. */
+  :root[data-nav="dock"] {
+    --column-width: min(824px, 100% - 64px);
+  }
+
+  :root[data-nav="dock"] .menu-bar {
+    display: none;
+  }
+
+  :root[data-nav="dock"] .dock-nav {
+    position: fixed;
+    z-index: 40;
+    left: 50%;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 8%),
+      0 16px 36px -14px rgb(0 0 0 / 65%);
+    color: var(--foreground);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+      sans-serif;
+    transform: translateX(-50%);
+  }
+  :root[data-theme="light"][data-nav="dock"] .dock-nav {
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 8%),
+      0 16px 36px -14px rgb(0 0 0 / 28%);
+  }
+
+  /* The six colours of the old badge, drawn as a one-pixel ring around the
+     whole pill. */
+  .dock-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      #61bb46 0 16.66%,
+      #fdb827 16.66% 33.33%,
+      #f5821f 33.33% 50%,
+      #e03a3e 50% 66.66%,
+      #963d97 66.66% 83.33%,
+      #009ddc 83.33%
+    );
+    opacity: 0.85;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  :root[data-theme="light"] .dock-nav::before {
+    opacity: 0.75;
+  }
+
+  .dock-nav a,
+  .dock-nav button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: color-mix(in srgb, var(--foreground) 72%, transparent);
+    cursor: pointer;
+  }
+
+  /* The same blue pinstripe highlight as the menu bar's links. */
+  .dock-nav a:hover,
+  .dock-nav button:hover,
+  .dock-nav a[aria-current="location"] {
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgb(255 255 255 / 6%) 0 1px,
+        transparent 1px 2px
+      ),
+      linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 30%),
+      inset 0 -1px 0 rgb(0 40 120 / 22%);
+    color: #fff;
+  }
+  .dock-nav a:focus-visible,
+  .dock-nav button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    outline-offset: 1px;
+  }
+
+  .dock-nav-divider {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: color-mix(in srgb, var(--foreground) 16%, transparent);
+  }
+
+  /* A name floats above whichever icon is under the pointer. */
+  .dock-nav [data-label]:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--peek-bg, rgb(30 30 32 / 85%));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+    color: var(--foreground);
+    font-size: 12px;
+    font-weight: 560;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
