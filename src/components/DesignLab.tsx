@@ -39,11 +39,20 @@ const groups = [
     ],
   },
   {
+    key: "book",
+    label: "Book a call",
+    options: [
+      ["press", "Press"],
+      ["lid", "Lid"],
+    ],
+  },
+  {
     key: "icons",
     label: "Icons",
     options: [
       ["glass", "Glass"],
       ["dock", "Dock"],
+      ["tiles", "App tiles"],
     ],
   },
   {
@@ -93,6 +102,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
+    book: read("book", "press"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),

@@ -84,10 +84,21 @@
     height: 42px;
     padding: 0;
     border: 0;
-    border-radius: 9px;
-    background: none;
-    color: color-mix(in srgb, var(--foreground) 72%, transparent);
+    border-radius: 11px;
+    /* Each icon sits on its own tile, a shade above the dock's glass. */
+    background: rgb(255 255 255 / 6%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 7%),
+      inset 0 0 0 1px rgb(255 255 255 / 4%);
+    color: color-mix(in srgb, var(--foreground) 78%, transparent);
     cursor: pointer;
+  }
+  :root[data-theme="light"] .dock-nav a,
+  :root[data-theme="light"] .dock-nav button {
+    background: rgb(0 0 0 / 4%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 60%),
+      inset 0 0 0 1px rgb(0 0 0 / 4%);
   }
 
   /* The same blue pinstripe highlight as the menu bar's links. */

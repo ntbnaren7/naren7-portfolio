@@ -181,10 +181,16 @@ export function score(b: Out, name: SoundName, pitch = 1) {
     //   0.20s+ two bright notes, rising, as it settles
     case "zap":
     case "unzap": {
+      // Turned down to sit with the other sounds: the notes below were
+      // written at full strength, and this scales the whole thing.
+      const level = b.ctx.createGain();
+      level.gain.value = 0.1;
+      level.connect(b.out);
+      const z: Out = { ctx: b.ctx, out: level };
       // The strike.
-      noise(b, 0, 0.03, 1.6, 6500, 2500);
-      tone(b, "sawtooth", 5200, 260, 0, 0.16, 0.3);
-      tone(b, "square", 3800, 180, 0.1, 0.14, 0.2);
+      noise(z, 0, 0.03, 0.8, 6500, 2500);
+      tone(z, "sawtooth", 5200, 260, 0, 0.16, 0.3);
+      tone(z, "square", 3800, 180, 0.1, 0.14, 0.2);
       // Mains buzz, amplitude-chopped so it stutters like a bad connection.
       const t0 = b.ctx.currentTime;
       const buzz = b.ctx.createOscillator();
@@ -199,7 +205,7 @@ export function score(b: Out, name: SoundName, pitch = 1) {
       chop.gain.setValueAtTime(0.14, t0);
       chop.gain.linearRampToValueAtTime(0.0001, t0 + 0.3);
       gate.connect(depth).connect(chop.gain);
-      buzz.connect(chop).connect(b.out);
+      buzz.connect(chop).connect(z.out);
       buzz.start(t0);
       gate.start(t0);
       buzz.stop(t0 + 0.32);
@@ -217,24 +223,24 @@ export function score(b: Out, name: SoundName, pitch = 1) {
         );
         if (i % 2 === 0) {
           const hz = 2000 + Math.random() * 4500;
-          tone(b, "square", hz, hz, at, 0.012, 0.09);
+          tone(z, "square", hz, hz, at, 0.012, 0.09);
         }
       }
       // A fresh crack under each jitter.
       for (const at of [0.1, 0.2]) {
-        noise(b, at, 0.022, 1.2, 4200, 2200);
-        tone(b, "sawtooth", 3000, 600, at, 0.05, 0.12);
+        noise(z, at, 0.022, 0.7, 4200, 2200);
+        tone(z, "sawtooth", 3000, 600, at, 0.05, 0.12);
       }
       // The swap.
-      tone(b, "sine", 150, 50, 0.12, 0.2, 0.5);
-      noise(b, 0.12, 0.1, 0.25, 1200, 250);
+      tone(z, "sine", 150, 50, 0.12, 0.2, 0.5);
+      noise(z, 0.12, 0.1, 0.25, 1200, 250);
       // Settling.
       for (const [hz, at] of [
         [1318.5, 0.2],
         [1975.5, 0.255],
       ]) {
-        tone(b, "sine", hz, hz, at, 0.34, 0.1);
-        tone(b, "triangle", hz * 2.01, hz * 2.01, at, 0.2, 0.03);
+        tone(z, "sine", hz, hz, at, 0.34, 0.1);
+        tone(z, "triangle", hz * 2.01, hz * 2.01, at, 0.2, 0.03);
       }
       break;
     }

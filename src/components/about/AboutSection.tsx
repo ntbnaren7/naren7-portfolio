@@ -449,12 +449,11 @@ export function AboutSection({
           product from zero to one.
         </p>
         <p className="me-bio">
-          I build fast at <span className="me-key">hackathons</span> too: first
-          place at SaaSathoN&rsquo;26 and Auristra&rsquo;26, and a top 1% finish
-          at the Amazon ML Challenge 2025.
+          I travel a lot for <span className="me-key">hackathons</span>, the
+          official kind, mostly to meet people and build something together.
         </p>
         <p className="me-bio">
-          Now I&rsquo;m building{" "}
+          A few friends and I started{" "}
           {profile.madlyUrl ? (
             <a
               className="me-key me-key-hot"
@@ -469,13 +468,20 @@ export function AboutSection({
           ) : (
             <span className="me-key me-key-hot">madly.</span>
           )}{" "}
-          A build space for people who make things.
+          It&rsquo;s a build space for people who make things. Come build with
+          us.
         </p>
 
         <div className="me-actions">
           <div className="me-socials">
             {socials.map((social) => {
               const BrandIcon = brandIcons[social.variant];
+              // The username, shown in the Dock design's tag and as the
+              // hover title: "@name", or "in/name" as LinkedIn writes it.
+              const handle =
+                social.handle.startsWith("@") || social.handle.includes("/")
+                  ? social.handle
+                  : `@${social.handle}`;
               return (
                 <a
                   key={social.name}
@@ -483,7 +489,8 @@ export function AboutSection({
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.name}
-                  title={social.name}
+                  title={handle}
+                  data-handle={handle}
                   data-brand={social.variant}
                 >
                   <BrandIcon className="icon" size={19} aria-hidden="true" />
@@ -493,7 +500,8 @@ export function AboutSection({
             <a
               href={profile.contactUrl}
               aria-label="Email"
-              title="Email"
+              title={profile.contactUrl.replace("mailto:", "")}
+              data-handle={profile.contactUrl.replace("mailto:", "")}
               data-brand="mail"
             >
               <FaEnvelope className="icon" size={17} aria-hidden="true" />

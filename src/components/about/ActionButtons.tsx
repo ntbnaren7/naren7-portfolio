@@ -1,3 +1,4 @@
+import { ArrowUpRight, CalendarClock } from "lucide-react";
 import { playSound } from "../../lib/sounds";
 import { profile } from "../../data/portfolio";
 import { timeZone } from "./content";
@@ -14,11 +15,13 @@ const dateParts = (date: Date) => ({
 
 /**
  * Book a call: a little desk calendar showing today in Madurai, after the
- * first iCal icon. On hover the page flips over and a green tick draws
- * itself on the back: booked. It flips back when you leave.
+ * first iCal icon. The key itself presses like a key. In the lid design
+ * (design lab) its face hinges open to show where the key leads.
  */
 export function BookCallButton({ now }: { now: Date }) {
   const { month, day } = dateParts(now);
+  // Where the key leads, shown under the lid in the lid design.
+  const host = new URL(profile.bookingUrl).hostname.replace(/^www\./, "");
   return (
     <a
       className="me-button me-book"
@@ -27,30 +30,28 @@ export function BookCallButton({ now }: { now: Date }) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span className="me-calendar" aria-hidden="true">
-        <span className="me-calendar-card">
-          <span className="me-calendar-face me-calendar-front">
-            <span className="me-calendar-month">{month}</span>
-            <span className="me-calendar-day">{day}</span>
-          </span>
-          <span className="me-calendar-face me-calendar-back">
-            <span className="me-calendar-month">{month}</span>
-            <svg className="me-calendar-tick" viewBox="0 0 14 14">
-              <circle cx="7" cy="7" r="5.6" />
-              <path d="M4.4 7.2 6.2 9 9.7 5.3" />
-            </svg>
-          </span>
+      <span className="me-book-lid">
+        <span className="me-calendar" aria-hidden="true">
+          <span className="me-calendar-month">{month}</span>
+          <span className="me-calendar-day">{day}</span>
+        </span>
+        Book a call
+        <span className="me-book-back" aria-hidden="true">
+          <CalendarClock size={15} strokeWidth={1.9} />
+          Pick a time
         </span>
       </span>
-      Book a call
+      <span className="me-book-inside" aria-hidden="true">
+        <ArrowUpRight size={15} strokeWidth={2} />
+        {host}
+      </span>
     </a>
   );
 }
 
 /**
- * Resume: the one filled key in the row, drawn as a sheet of Apple-blue
- * paper: faintly ruled, with a margin line, its top corner folded over,
- * and a small tag saying what you get.
+ * Resume: the one blue key in the row, in the same Aqua blue as the menu bar
+ * and the dock, with a small page glyph in front of the word.
  */
 export function ResumeButton({ onOpen }: { onOpen: () => void }) {
   return (
@@ -65,10 +66,11 @@ export function ResumeButton({ onOpen }: { onOpen: () => void }) {
         aria-haspopup="dialog"
         aria-controls="resume-preview"
       >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 2.5h6l4 4V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" />
+          <path d="M11 2.5v4h4M7 11h6M7 14h4" />
+        </svg>
         Resume
-        <span className="me-resume-tag" aria-hidden="true">
-          PDF
-        </span>
       </button>
     </span>
   );

@@ -78,7 +78,6 @@ export function MenuBar({
           <a
             key={id}
             href={`#${id}`}
-            onMouseEnter={() => playSound("tick")}
             onClick={() => {
               playSound("click");
               pinActiveSection(id);

@@ -242,10 +242,10 @@
   position: relative;
   color: var(--ink);
   font-weight: 560;
-  text-decoration: underline dashed;
-  text-decoration-color: color-mix(in srgb, var(--ink) 50%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+  /* A border, not text-decoration: the browser fits a border's dashes to its
+     length, so the line starts and ends with a dash right at the word. */
+  padding-bottom: 1px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 55%, transparent);
 }
 .me-key::before,
 .me-key::after {
@@ -292,7 +292,7 @@
       100% 100% / 8px 8px no-repeat;
 }
 .me-key-hot {
-  text-decoration-color: transparent;
+  border-bottom-color: transparent;
 }
 .me-key-hot::before,
 .me-key-hot::after {
@@ -459,9 +459,11 @@ a.me-key {
   right: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   height: 34px;
-  padding: 0 14px 0 12px;
+  /* The dot sits concentric with the pill's rounded left end: 17px (half the
+     height) from the left edge to its centre, as from the top. */
+  padding: 0 16px 0 13px;
   border-radius: 999px;
   background: var(--about-card);
   box-shadow: inset 0 0 0 1px var(--about-hairline);
@@ -471,8 +473,9 @@ a.me-key {
   letter-spacing: 0;
 }
 .me-status-dot {
-  width: 7px;
-  height: 7px;
+  flex: none;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #30d158;
   box-shadow:
