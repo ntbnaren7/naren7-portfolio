@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, FileText, X } from "lucide-react";
+import { Download, ScrollText } from "lucide-react";
 import { resume } from "../data/resume";
-import { LiquidMetalButton } from "./ui/liquid-metal";
+import "../styles/resume-dialog.css";
 
 export function ResumeDialog({
   open,
@@ -13,9 +13,6 @@ export function ResumeDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const downloadLink = useRef<HTMLAnchorElement>(null);
   const [loaded, setLoaded] = useState(false);
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     if (open && !dialog.current?.open) dialog.current?.showModal();
@@ -38,10 +35,15 @@ export function ResumeDialog({
       }}
     >
       <header className="resume-toolbar">
-        <h2 id="resume-preview-title">
-          <FileText size={16} aria-hidden="true" />
-          Resume
-        </h2>
+        <div className="resume-title">
+          <span className="resume-tile" aria-hidden="true">
+            <ScrollText size={18} strokeWidth={2} />
+          </span>
+          <div>
+            <h2 id="resume-preview-title">Resume</h2>
+            <p>Naren · PDF</p>
+          </div>
+        </div>
         <div className="resume-toolbar-actions">
           <a
             ref={downloadLink}
@@ -50,16 +52,14 @@ export function ResumeDialog({
             hidden
             aria-hidden="true"
           />
-          <LiquidMetalButton
+          <button
             type="button"
-            size="sm"
             className="resume-download"
-            icon={<Download size={17} strokeWidth={2.25} aria-hidden="true" />}
-            metalConfig={{ speed: open && !reducedMotion ? 0.4 : 0 }}
             onClick={() => downloadLink.current?.click()}
           >
-            Download PDF
-          </LiquidMetalButton>
+            <Download size={16} strokeWidth={2.2} aria-hidden="true" />
+            Download
+          </button>
           <button
             type="button"
             className="resume-close"
@@ -67,7 +67,9 @@ export function ResumeDialog({
             aria-label="Close resume preview"
             autoFocus
           >
-            <X size={18} aria-hidden="true" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" />
+            </svg>
           </button>
         </div>
       </header>

@@ -136,11 +136,6 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
     return () => root.classList.remove("intro-playing");
   }, []);
 
-  // A tick for each greeting, a little higher every time as they speed up.
-  useEffect(() => {
-    playSound("tick", 1 + index * 0.07);
-  }, [index]);
-
   useEffect(() => {
     if (leaving) return;
     const word = greetings[index];

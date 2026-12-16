@@ -319,7 +319,7 @@ function RoleWindow({
             onClick={onClose}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+              <path d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" />
             </svg>
           </button>
           <header className="xp-win-head">
