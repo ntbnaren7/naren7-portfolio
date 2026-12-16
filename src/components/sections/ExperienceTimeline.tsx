@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { experiences } from "../../data/portfolio";
 import { playSound } from "../../lib/sounds";
@@ -17,6 +17,23 @@ type Impact = {
   points: string[];
   stack: { name: string; icon: string }[];
 };
+// Each tool in its own colour, as its logo has it. Next.js is black or white,
+// so it keeps the text colour.
+const brand: Record<string, string> = {
+  python: "#4b8bbe",
+  typescript: "#3178c6",
+  node: "#68a063",
+  react: "#61dafb",
+  tailwind: "#06b6d4",
+  fastapi: "#05998b",
+  langchain: "#2fb08f",
+  langgraph: "#2fb08f",
+  gemini: "#6c8cff",
+  pytorch: "#ee4c2c",
+  "scikit-learn": "#f7931e",
+  numpy: "#4dabcf",
+};
+
 const impact: Record<string, Impact> = {
   "hyle-global": {
     headline: "Led engineering for an AI-native product, from zero to one.",
@@ -115,14 +132,13 @@ function Linked({ text }: { text: string }) {
  * hot pink to violet and cyan, scan lines across it, a bloom around it, and a
  * dark arrow that turns to point down when the details are open.
  */
-function DetailsArrow({ onClick }: { onClick: () => void }) {
+function DetailsArrow() {
   return (
     <button
       type="button"
       className="xp-arrow"
       aria-haspopup="dialog"
       aria-label="View details"
-      onClick={onClick}
     >
       <svg viewBox="0 0 28 28" aria-hidden="true">
         <defs>
@@ -212,7 +228,16 @@ export function ExperienceTimeline() {
       <SectionHeading>where I&rsquo;ve worked / experience.</SectionHeading>
       <ol className="xp">
         {experiences.map((role, index) => (
-          <li key={role.id} className="xp-item">
+          <li
+            key={role.id}
+            className="xp-item"
+            onClick={(event) => {
+              // The whole role opens its details, except the links inside it.
+              if ((event.target as HTMLElement).closest("a")) return;
+              playSound("click");
+              setActive(index);
+            }}
+          >
             <span className="xp-logo">
               <img
                 src={role.image}
@@ -237,12 +262,7 @@ export function ExperienceTimeline() {
                 <p className="xp-headline">
                   <Linked text={impact[role.id]?.headline ?? ""} />
                 </p>
-                <DetailsArrow
-                  onClick={() => {
-                    playSound("click");
-                    setActive(index);
-                  }}
-                />
+                <DetailsArrow />
               </div>
             </div>
           </li>
@@ -273,6 +293,9 @@ function RoleWindow({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // Keep showing the last role while the window animates out.
+  const lastIndex = useRef(0);
+  if (index !== null) lastIndex.current = index;
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
@@ -281,7 +304,7 @@ function RoleWindow({
   }, [index]);
 
   const total = experiences.length;
-  const role = index === null ? undefined : experiences[index];
+  const role = experiences[index ?? lastIndex.current];
   const info = role ? impact[role.id] : undefined;
   const go = (step: number) => {
     if (index === null) return;
@@ -343,7 +366,14 @@ function RoleWindow({
               <h4>Stack</h4>
               <ul className="xp-stack">
                 {info.stack.map((tool) => (
-                  <li key={tool.name}>
+                  <li
+                    key={tool.name}
+                    style={
+                      brand[tool.icon]
+                        ? ({ "--brand": brand[tool.icon] } as CSSProperties)
+                        : undefined
+                    }
+                  >
                     <Icon name={tool.icon} />
                     <span>{tool.name}</span>
                   </li>
@@ -353,7 +383,7 @@ function RoleWindow({
           )}
           <footer className="xp-win-foot">
             <span>
-              {(index ?? 0) + 1} of {total}
+              {(index ?? lastIndex.current) + 1} of {total}
             </span>
             <div>
               <button

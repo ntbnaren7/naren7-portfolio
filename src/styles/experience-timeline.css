@@ -12,6 +12,7 @@
 }
 
 .xp-item {
+  cursor: pointer;
   position: relative;
   display: grid;
   grid-template-columns: var(--xp-logo) minmax(0, 1fr);
@@ -210,7 +211,8 @@
   filter: drop-shadow(0 0 0 transparent)
     drop-shadow(0 2px 5px rgb(10 111 230 / 45%));
 }
-:root[data-arrow="modern"] .xp-arrow:hover svg {
+:root[data-arrow="modern"] .xp-item:hover .xp-arrow svg,
+.xp-arrow:hover svg {
   filter: brightness(1.08) drop-shadow(0 2px 7px rgb(10 111 230 / 60%));
 }
 .xp-arrow-glyph {
@@ -270,21 +272,50 @@
 :root[data-theme="light"] .xp-dialog::backdrop {
   background: rgb(255 255 255 / 45%);
 }
+/* Entry and exit: the window rises and settles in on a soft curve while the
+   backdrop fades, and on close it sinks and fades the same way back. The
+   transitions run on `display` and the top layer too, so closing animates
+   before the window goes. */
+.xp-dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.26s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
+}
 .xp-dialog[open] {
-  animation: xp-win-in 0.2s ease-out;
+  opacity: 1;
+  transform: none;
+}
+.xp-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
 }
 .xp-dialog[open]::backdrop {
-  animation: xp-backdrop-in 0.2s ease-out;
+  opacity: 1;
 }
-@keyframes xp-win-in {
-  from {
+@starting-style {
+  .xp-dialog[open] {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(14px) scale(0.97);
+  }
+  .xp-dialog[open]::backdrop {
+    opacity: 0;
   }
 }
-@keyframes xp-backdrop-in {
+/* Moving between roles: the new one fades in and settles. */
+.xp-win {
+  animation: xp-swap 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes xp-swap {
   from {
     opacity: 0;
+    transform: translateY(6px);
   }
 }
 
@@ -421,6 +452,7 @@
 .xp-stack svg {
   width: 17px;
   height: 17px;
+  color: var(--brand, currentColor);
 }
 
 .xp-win-foot {
@@ -464,20 +496,24 @@
   .xp-arrow-glyph {
     transition: none;
   }
-  .xp-dialog[open],
-  .xp-dialog[open]::backdrop {
+  .xp-dialog,
+  .xp-dialog::backdrop {
+    transition: none;
+  }
+  .xp-win {
     animation: none;
   }
 }
 
 /* A link inside a line of text: only the name is the link, with a small raised
-   arrow after it. The arrow brightens and the name picks up a dotted underline
-   when the pointer is on it. */
+   arrow after it. No underline: on hover the name and its arrow turn blue,
+   which is what says it is a link. */
 .xp-link {
   white-space: nowrap;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 .xp-link svg {
   display: inline-block;
@@ -495,8 +531,11 @@
 }
 .xp-link:hover,
 .xp-link:focus-visible {
-  text-decoration: underline dotted;
-  text-underline-offset: 4px;
+  color: #2997ff;
+}
+:root[data-theme="light"] .xp-link:hover,
+:root[data-theme="light"] .xp-link:focus-visible {
+  color: #0066cc;
 }
 .xp-link:hover svg,
 .xp-link:focus-visible svg {
