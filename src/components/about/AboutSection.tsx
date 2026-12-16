@@ -4,8 +4,7 @@ import { FaDiscord, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile } from "../../data/portfolio";
 import { socialOwner, socials, type SocialProfile } from "../../data/socials";
-import { timeZone, useMinuteClock } from "./content";
-import { DitherSky, skyAt } from "./DitherSky";
+import { useMinuteClock } from "./content";
 import { BookCallButton, ResumeButton } from "./ActionButtons";
 import { RenameRole } from "./RenameRole";
 import { useRootData } from "../../hooks/useRootData";
@@ -185,8 +184,8 @@ const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
 
 /**
  * About me, laid out like a profile page if Apple made the social network:
- * a banner of naren7 set against the live Madurai sky with a sticker that
- * replays the hello, the profile picture over its edge, a role that renames
+ * a retro poster banner with a sticker that replays the hello, the profile
+ * picture in a polished silver frame over its edge, a role that renames
  * itself like a Finder file, a short bio, then the ways to reach him:
  * socials and email as round glass, Book a call, and Resume in blue.
  */
@@ -198,35 +197,23 @@ export function AboutSection({
   onSayHello: () => void;
 }) {
   const now = useMinuteClock();
-  const hour = Number(
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone,
-      hour: "numeric",
-      hourCycle: "h23",
-    }).format(now),
-  );
-  const sky = skyAt(hour);
-  // TEMPORARY: the design lab picks the banner art; the sky is the default.
-  const banner = useRootData("banner") ?? "sky";
+  // TEMPORARY: the design lab picks the banner art.
+  const banner = useRootData("banner") ?? "megacity";
 
   return (
     <section className="about me" aria-label="About me">
       <div className="me-top">
-        <div className="me-banner" data-sky={sky} data-art={banner}>
-          {banner === "sky" ? (
-            <DitherSky time={sky} dot={2} />
-          ) : (
-            <img
-              key={banner}
-              className="me-banner-art"
-              src={`/images/about/banners/${banner}.webp`}
-              alt=""
-              width={1800}
-              height={600}
-              fetchPriority="high"
-              onError={hideBroken}
-            />
-          )}
+        <div className="me-banner" data-art={banner}>
+          <img
+            key={banner}
+            className="me-banner-art"
+            src={`/images/about/banners/${banner}.webp`}
+            alt=""
+            width={1800}
+            height={600}
+            fetchPriority="high"
+            onError={hideBroken}
+          />
         </div>
         <button
           type="button"
@@ -241,6 +228,9 @@ export function AboutSection({
 
       <div className="me-body">
         <div className="me-avatar">
+          <svg className="me-avatar-glint" viewBox="0 0 10 10" aria-hidden="true">
+            <path d="M5 0C5.4 3.4 6.6 4.6 10 5 6.6 5.4 5.4 6.6 5 10 4.6 6.6 3.4 5.4 0 5 3.4 4.6 4.6 3.4 5 0Z" />
+          </svg>
           <img
             src={profile.avatar}
             alt={`${socialOwner.name}’s profile picture`}

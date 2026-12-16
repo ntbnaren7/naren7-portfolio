@@ -504,19 +504,33 @@
      colours bleeding in from above. */
   :root[data-desk="grain"] body {
     background:
-      var(--panel-fade),
-      var(--grain),
-      radial-gradient(70% 45% at 50% -5%, rgb(70 80 230 / 22%), transparent 70%),
-      radial-gradient(40% 40% at 100% 100%, rgb(255 90 90 / 9%), transparent 70%),
+      var(--panel-fade), var(--grain),
+      radial-gradient(
+        70% 45% at 50% -5%,
+        rgb(70 80 230 / 22%),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 40% at 100% 100%,
+        rgb(255 90 90 / 9%),
+        transparent 70%
+      ),
       var(--desk);
     background-attachment: fixed;
   }
   :root[data-theme="light"][data-desk="grain"] body {
     background:
-      var(--panel-fade),
-      var(--grain),
-      radial-gradient(70% 45% at 50% -5%, rgb(90 110 255 / 14%), transparent 70%),
-      radial-gradient(40% 40% at 100% 100%, rgb(255 120 110 / 10%), transparent 70%),
+      var(--panel-fade), var(--grain),
+      radial-gradient(
+        70% 45% at 50% -5%,
+        rgb(90 110 255 / 14%),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 40% at 100% 100%,
+        rgb(255 120 110 / 10%),
+        transparent 70%
+      ),
       var(--desk);
     background-attachment: fixed;
   }
@@ -525,25 +539,122 @@
      liquify-and-grain posters. */
   :root[data-desk="aurora"] body {
     background:
-      var(--panel-fade),
-      var(--grain),
+      var(--panel-fade), var(--grain),
       radial-gradient(38% 55% at 4% 22%, rgb(46 70 220 / 42%), transparent 72%),
-      radial-gradient(30% 45% at 98% 30%, rgb(255 60 110 / 30%), transparent 72%),
-      radial-gradient(34% 40% at 6% 88%, rgb(255 120 80 / 26%), transparent 72%),
-      radial-gradient(40% 50% at 96% 92%, rgb(36 50 170 / 38%), transparent 72%),
+      radial-gradient(
+        30% 45% at 98% 30%,
+        rgb(255 60 110 / 30%),
+        transparent 72%
+      ),
+      radial-gradient(
+        34% 40% at 6% 88%,
+        rgb(255 120 80 / 26%),
+        transparent 72%
+      ),
+      radial-gradient(
+        40% 50% at 96% 92%,
+        rgb(36 50 170 / 38%),
+        transparent 72%
+      ),
       var(--desk);
     background-attachment: fixed;
   }
   :root[data-theme="light"][data-desk="aurora"] body {
     background:
-      var(--panel-fade),
-      var(--grain),
-      radial-gradient(38% 55% at 4% 22%, rgb(110 130 255 / 30%), transparent 72%),
-      radial-gradient(30% 45% at 98% 30%, rgb(255 110 150 / 24%), transparent 72%),
-      radial-gradient(34% 40% at 6% 88%, rgb(255 160 110 / 24%), transparent 72%),
-      radial-gradient(40% 50% at 96% 92%, rgb(120 140 255 / 26%), transparent 72%),
+      var(--panel-fade), var(--grain),
+      radial-gradient(
+        38% 55% at 4% 22%,
+        rgb(110 130 255 / 30%),
+        transparent 72%
+      ),
+      radial-gradient(
+        30% 45% at 98% 30%,
+        rgb(255 110 150 / 24%),
+        transparent 72%
+      ),
+      radial-gradient(
+        34% 40% at 6% 88%,
+        rgb(255 160 110 / 24%),
+        transparent 72%
+      ),
+      radial-gradient(
+        40% 50% at 96% 92%,
+        rgb(120 140 255 / 26%),
+        transparent 72%
+      ),
       var(--desk);
     background-attachment: fixed;
+  }
+
+  /* Light leak: tight one-pixel scan lines in the six colours of the old
+     Apple badge, glowing only along the very edges of the screen (a
+     12px sliver), fading out inward over the
+     pinstripe desk. Sits behind the column. */
+  :root[data-desk="leak"] body {
+    background:
+      var(--panel-fade),
+      repeating-linear-gradient(to bottom, #111114 0 2px, #050506 2px 4px);
+    background-attachment: fixed;
+  }
+  :root[data-theme="light"][data-desk="leak"] body {
+    background:
+      var(--panel-fade),
+      repeating-linear-gradient(to bottom, #f7f7f9 0 2px, #e7e7eb 2px 4px);
+    background-attachment: fixed;
+  }
+  :root[data-desk="leak"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Just a sliver at each edge of the screen. */
+    --leak: 12px;
+    background:
+      var(--grain),
+      linear-gradient(
+        to bottom,
+        #61bd4f 0%,
+        #fcb900 17%,
+        #f78200 33%,
+        #e03838 50%,
+        #973999 67%,
+        #009cdf 83%,
+        #61bd4f 100%
+      );
+    background-size:
+      140px 140px,
+      100% 100%;
+    /* Stripes x an edge-only fade, intersected. */
+    -webkit-mask-image:
+      repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
+      linear-gradient(
+        to right,
+        #000,
+        rgb(0 0 0 / 50%) calc(var(--leak) * 0.45),
+        transparent var(--leak),
+        transparent calc(100% - var(--leak)),
+        rgb(0 0 0 / 50%) calc(100% - var(--leak) * 0.45),
+        #000
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 2px),
+      linear-gradient(
+        to right,
+        #000,
+        rgb(0 0 0 / 50%) calc(var(--leak) * 0.45),
+        transparent var(--leak),
+        transparent calc(100% - var(--leak)),
+        rgb(0 0 0 / 50%) calc(100% - var(--leak) * 0.45),
+        #000
+      );
+    mask-composite: intersect;
+    opacity: 1;
+    filter: saturate(1.25) brightness(1.1);
+  }
+  :root[data-theme="light"][data-desk="leak"] body::before {
+    opacity: 0.6;
   }
 
   /* Pinstripe: the fine horizontal stripes of the first Mac OS X. */
@@ -569,7 +680,11 @@
         rgb(255 255 255 / 4.5%) 0 1px,
         transparent 1px 3px
       ),
-      radial-gradient(80% 70% at 50% 50%, rgb(70 120 255 / 12%), transparent 75%),
+      radial-gradient(
+        80% 70% at 50% 50%,
+        rgb(70 120 255 / 12%),
+        transparent 75%
+      ),
       #040507;
     background-attachment: fixed;
   }
@@ -581,7 +696,11 @@
         rgb(0 0 0 / 5%) 0 1px,
         transparent 1px 3px
       ),
-      radial-gradient(80% 70% at 50% 50%, rgb(90 140 255 / 12%), transparent 75%),
+      radial-gradient(
+        80% 70% at 50% 50%,
+        rgb(90 140 255 / 12%),
+        transparent 75%
+      ),
       var(--desk);
     background-attachment: fixed;
   }

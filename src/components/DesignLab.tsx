@@ -8,11 +8,17 @@ const groups = [
     key: "banner",
     label: "Banner",
     options: [
-      ["sky", "Sky"],
+      ["megacity", "Megacity"],
       ["liquid-sunset", "Sunset"],
       ["taillight", "Taillight"],
-      ["megacity", "Megacity"],
-      ["minidisc", "MiniDisc"],
+    ],
+  },
+  {
+    key: "fit",
+    label: "Banner fit",
+    options: [
+      ["inset", "Inset"],
+      ["full", "Full width"],
     ],
   },
   {
@@ -32,6 +38,7 @@ const groups = [
       ["aurora", "Aurora"],
       ["pinstripe", "Pinstripe"],
       ["crt", "CRT"],
+      ["leak", "Light leak"],
     ],
   },
 ] as const;
@@ -51,10 +58,11 @@ function read(key: Key, fallback: string) {
   }
 }
 
-export function DesignLab() {
+export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
-    banner: read("banner", "sky"),
+    banner: read("banner", "megacity"),
+    fit: read("fit", "inset"),
     icons: read("icons", "glass"),
     desk: read("desk", "plain"),
   }));
@@ -72,36 +80,52 @@ export function DesignLab() {
   }, [values]);
 
   return (
-    <aside className="design-lab" data-open={open || undefined}>
+    <>
       <button
         type="button"
-        className="design-lab-toggle"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
+        className="design-lab-play"
+        onClick={onPlayIntro}
+        aria-label="Play the hello intro"
       >
-        Design lab
+        <svg viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M2.5 1.2 8.6 5 2.5 8.8Z" />
+        </svg>
+        Play intro
       </button>
-      {open &&
-        groups.map((group) => (
-          <div key={group.key} className="design-lab-group">
-            <p>{group.label}</p>
-            <div role="radiogroup" aria-label={group.label}>
-              {group.options.map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={values[group.key] === value}
-                  onClick={() =>
-                    setValues((current) => ({ ...current, [group.key]: value }))
-                  }
-                >
-                  {label}
-                </button>
-              ))}
+      <aside className="design-lab" data-open={open || undefined}>
+        <button
+          type="button"
+          className="design-lab-toggle"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+        >
+          Design lab
+        </button>
+        {open &&
+          groups.map((group) => (
+            <div key={group.key} className="design-lab-group">
+              <p>{group.label}</p>
+              <div role="radiogroup" aria-label={group.label}>
+                {group.options.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={values[group.key] === value}
+                    onClick={() =>
+                      setValues((current) => ({
+                        ...current,
+                        [group.key]: value,
+                      }))
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-    </aside>
+          ))}
+      </aside>
+    </>
   );
 }

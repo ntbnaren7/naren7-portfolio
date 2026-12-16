@@ -109,7 +109,7 @@ export function App() {
         Skip to experience
       </a>
       <MobileNav light={light} onToggleTheme={toggleTheme} />
-      {desktop && <DesignLab />}
+      {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
       <main id="top" className="portfolio-column">
         <MenuBar
           light={light}
