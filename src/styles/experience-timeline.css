@@ -315,13 +315,7 @@
 }
 .xp-close svg,
 .xp-win-foot svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  display: block;
 }
 .xp-close:focus-visible,
 .xp-win-foot button:focus-visible {

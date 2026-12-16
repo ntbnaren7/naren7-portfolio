@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, ScrollText } from "lucide-react";
+import { Download, ScrollText, X } from "lucide-react";
 import { resume } from "../data/resume";
 import "../styles/resume-dialog.css";
 
@@ -67,9 +67,7 @@ export function ResumeDialog({
             aria-label="Close resume preview"
             autoFocus
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" />
-            </svg>
+            <X size={19} strokeWidth={2.2} aria-hidden="true" />
           </button>
         </div>
       </header>

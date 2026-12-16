@@ -1,5 +1,13 @@
-import { BookOpen, BriefcaseBusiness, House, ScrollText } from "lucide-react";
-import { MoonIcon, PaperStarIcon, SearchIcon, SunIcon } from "./DockIcons";
+import {
+  BookOpen,
+  BriefcaseBusiness,
+  House,
+  Moon,
+  ScrollText,
+  Search,
+  Sun,
+} from "lucide-react";
+import { PaperStarIcon } from "./DockIcons";
 import type { ReactNode } from "react";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
 import { playSound } from "../lib/sounds";
@@ -95,7 +103,7 @@ export function DockNav({
           onOpenCommands();
         }}
       >
-        <SearchIcon />
+        <Search className="dock-icon" strokeWidth={2} />
       </button>
       <button
         type="button"
@@ -106,7 +114,11 @@ export function DockNav({
           onToggleTheme();
         }}
       >
-        {light ? <MoonIcon /> : <SunIcon />}
+        {light ? (
+          <Moon className="dock-icon" strokeWidth={2} />
+        ) : (
+          <Sun className="dock-icon" strokeWidth={2} />
+        )}
       </button>
     </nav>
   );

@@ -188,18 +188,6 @@ dialog.resume-dialog p {
 :root[data-theme="light"] .resume-close:hover {
   background: rgb(0 0 0 / 9%);
 }
-/* The cross: two strokes through the exact centre of a 24 grid, so it sits
-   dead centre in the circle at any size. */
-.resume-close svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
 /* The resume as a sheet of paper on a darker mat. */
 .resume-image-scroll {
   position: relative;

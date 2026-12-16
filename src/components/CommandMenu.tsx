@@ -3,22 +3,20 @@ import {
   BookOpen,
   BriefcaseBusiness,
   CalendarClock,
+  Cpu,
   FolderOpen,
   Mail,
   ScrollText,
+  Search,
+  Star,
+  SunMoon,
+  Trophy,
 } from "lucide-react";
 import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile, sections, socials } from "../data/portfolio";
 import { pinActiveSection } from "../hooks/useActiveSection";
-import {
-  ChipIcon,
-  SearchIcon,
-  PaperStarIcon,
-  StarIcon,
-  SunIcon,
-  TrophyIcon,
-} from "./DockIcons";
+import { PaperStarIcon } from "./DockIcons";
 import "../styles/command-menu.css";
 
 // What each command says. Casual, a bit cheeky, never "Go to". The search
@@ -49,10 +47,10 @@ const socialLines: Record<string, string> = {
 const sectionIcons: Record<string, ReactNode> = {
   experience: <BriefcaseBusiness className="dock-icon" strokeWidth={2} />,
   projects: <FolderOpen className="dock-icon" strokeWidth={2} />,
-  hackathons: <TrophyIcon />,
-  skills: <ChipIcon />,
+  hackathons: <Trophy className="dock-icon" strokeWidth={2} />,
+  skills: <Cpu className="dock-icon" strokeWidth={2} />,
   blogs: <BookOpen className="dock-icon" strokeWidth={2} />,
-  highlights: <StarIcon />,
+  highlights: <Star className="dock-icon" strokeWidth={2} />,
 };
 const socialIcons: Record<string, ReactNode> = {
   github: <FaGithub size={16} />,
@@ -100,7 +98,7 @@ export function CommandMenu({
       label: "Flip the lights, light or dark",
       keywords: "theme dark light mode toggle switch",
       href: "",
-      icon: <SunIcon />,
+      icon: <SunMoon className="dock-icon" strokeWidth={2} />,
       action: onToggleTheme,
     },
     ...sections.map((section) => ({
@@ -108,14 +106,18 @@ export function CommandMenu({
       label: sectionLines[section.id] ?? section.label,
       keywords: `${section.label} ${sectionKeywords[section.id] ?? ""}`,
       href: `${sectionBase}#${section.id}`,
-      icon: sectionIcons[section.id] ?? <StarIcon />,
+      icon: sectionIcons[section.id] ?? (
+        <Star className="dock-icon" strokeWidth={2} />
+      ),
     })),
     ...socials.map((social) => ({
       group: "find me",
       label: socialLines[social.icon] ?? social.name,
       keywords: `${social.name} ${social.handle}`,
       href: social.url,
-      icon: socialIcons[social.icon] ?? <StarIcon />,
+      icon: socialIcons[social.icon] ?? (
+        <Star className="dock-icon" strokeWidth={2} />
+      ),
     })),
     {
       group: "find me",
@@ -206,7 +208,7 @@ export function CommandMenu({
     >
       <div className="command-search">
         <span className="cm-search-icon" aria-hidden="true">
-          <SearchIcon />
+          <Search className="dock-icon" strokeWidth={2} />
         </span>
         <input
           aria-label="Search commands"

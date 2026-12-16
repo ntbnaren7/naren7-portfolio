@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { experiences } from "../../data/portfolio";
 import { useRootData } from "../../hooks/useRootData";
 import { playSound } from "../../lib/sounds";
@@ -318,9 +319,7 @@ function RoleWindow({
             aria-label="Close"
             onClick={onClose}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8.2 8.2 15.8 15.8M15.8 8.2 8.2 15.8" />
-            </svg>
+            <X size={18} strokeWidth={2.2} aria-hidden="true" />
           </button>
           <header className="xp-win-head">
             <span className="xp-logo">
@@ -370,18 +369,14 @@ function RoleWindow({
                 aria-label="Previous role"
                 onClick={() => go(-1)}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m14.5 6-6 6 6 6" />
-                </svg>
+                <ChevronLeft size={17} strokeWidth={2.2} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 aria-label="Next role"
                 onClick={() => go(1)}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m9.5 6 6 6-6 6" />
-                </svg>
+                <ChevronRight size={17} strokeWidth={2.2} aria-hidden="true" />
               </button>
             </div>
           </footer>
