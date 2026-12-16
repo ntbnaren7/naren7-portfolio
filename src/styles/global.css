@@ -27,6 +27,10 @@
 }
 
 :root {
+  /* The paper-cut star: pale paper with dark ink in the dark theme, white
+     paper with dark ink in the light one. */
+  --pstar-paper: #f1eee8;
+  --pstar-ink: #111113;
   /* The glowing rainbow of a retro Apple screen, shared by the menu bar and
      the dock as one single horizontal line: lime and yellow through orange
      and hot pink to violet and cyan, blended smoothly, with a mask that peaks
@@ -107,6 +111,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 :root[data-theme="light"] {
+  --pstar-paper: #ffffff;
+  --pstar-ink: #1b1b1f;
   color-scheme: light;
   --background: #fff;
   --foreground: #18181b;

@@ -83,15 +83,17 @@ const redStar =
 
 // Pools of colour blended under a blur into one bright spectrum, like the
 // holographic stickers of old: [x, y, radius, colour].
+// The colours of the retro Apple screens: lime and yellow, orange, hot pink,
+// violet and cyan.
 const spectrumPools = [
-  [20, 56, 34, "#ff1fd1"],
-  [44, 20, 30, "#ff3b4f"],
-  [74, 10, 30, "#ffd400"],
-  [104, 18, 32, "#4dff3a"],
-  [140, 40, 32, "#00e0ff"],
-  [112, 74, 34, "#3355ff"],
-  [62, 78, 32, "#a636ff"],
-  [24, 80, 26, "#ff2d8a"],
+  [20, 56, 34, "#ff375f"],
+  [44, 20, 30, "#ff9f0a"],
+  [74, 10, 30, "#ffd60a"],
+  [104, 18, 32, "#b6e83c"],
+  [140, 40, 32, "#22d3ff"],
+  [112, 74, 34, "#d63bf0"],
+  [62, 78, 32, "#ff375f"],
+  [24, 80, 26, "#d63bf0"],
 ] as const;
 
 /**
@@ -135,12 +137,12 @@ function HelloSticker() {
           </radialGradient>
         ))}
         <linearGradient id="me-sticker-spectrum" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff1fd1" />
-          <stop offset=".25" stopColor="#ffb000" />
-          <stop offset=".45" stopColor="#7dff2e" />
-          <stop offset=".65" stopColor="#00d9ff" />
-          <stop offset=".85" stopColor="#4a3dff" />
-          <stop offset="1" stopColor="#d22bff" />
+          <stop offset="0" stopColor="#ff375f" />
+          <stop offset=".25" stopColor="#ff9f0a" />
+          <stop offset=".45" stopColor="#ffd60a" />
+          <stop offset=".6" stopColor="#b6e83c" />
+          <stop offset=".82" stopColor="#22d3ff" />
+          <stop offset="1" stopColor="#d63bf0" />
         </linearGradient>
         <radialGradient id="me-sticker-shine" cx=".5" cy=".5" r=".5">
           <stop offset="0" stopColor="#fff" stopOpacity=".7" />

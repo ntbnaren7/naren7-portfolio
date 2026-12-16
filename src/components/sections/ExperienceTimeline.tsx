@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { experiences } from "../../data/portfolio";
+import { useRootData } from "../../hooks/useRootData";
 import { playSound } from "../../lib/sounds";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -54,12 +55,12 @@ const impact: Record<string, Impact> = {
   },
   echo: {
     headline:
-      "Co-founded a hearing-intelligence startup recognised by T-Hub and WSAudiology, and led a five-person team from concept to working prototypes.",
+      "Co-founded a hearing-intelligence startup recognised by [[T-Hub|https://www.t-hub.co/]] and [[WSAudiology|https://www.wsa.com/]].",
     points: [
       "Led a five-member founding team across product, engineering and design.",
       "Built a gamified hearing screen: adaptive tones, audiograms, noise checks.",
       "Prototyped real-time audio processing for personalised hearing assistance.",
-      "Surveyed 300+ people; recognised by T-Hub and WSAudiology.",
+      "Surveyed 300+ people; recognised by [[T-Hub|https://www.t-hub.co/]] and [[WSAudiology|https://www.wsa.com/]].",
     ],
     stack: [
       { name: "Python", icon: "python" },
@@ -69,6 +70,47 @@ const impact: Record<string, Impact> = {
     ],
   },
 };
+
+/**
+ * Dates as the design lab asks (`data-dates`): "Jun 2026 - Present" as given,
+ * or short, with a two-digit year: "Jun ’26 - Present".
+ */
+function useDateText() {
+  const style = useRootData("dates");
+  return (range: string) =>
+    style === "short"
+      ? range.replace(
+          /([A-Za-z]{3}) (\d{4})/g,
+          (_, month: string, year: string) =>
+            `${month.charAt(0).toUpperCase()}${month.slice(1).toLowerCase()} ’${year.slice(2)}`,
+        )
+      : range;
+}
+
+/**
+ * Text with links in it: `[[name|url]]` becomes the name followed by a small
+ * raised arrow, and only those words are the link. It opens in a new tab.
+ */
+function Linked({ text }: { text: string }) {
+  return text.split(/(\[\[.+?\|.+?\]\])/g).map((part, index) => {
+    const match = part.match(/^\[\[(.+?)\|(.+?)\]\]$/);
+    if (!match) return part;
+    return (
+      <a
+        key={index}
+        className="xp-link"
+        href={match[2]}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {match[1]}
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+        </svg>
+      </a>
+    );
+  });
+}
 
 /**
  * The toggle, in two designs the design lab switches between (`data-arrow`):
@@ -167,6 +209,7 @@ function DetailsArrow({ onClick }: { onClick: () => void }) {
 /** Desktop's career timeline: roles down a spine of framed logos, newest first. */
 export function ExperienceTimeline() {
   const [active, setActive] = useState<number | null>(null);
+  const dates = useDateText();
   return (
     <section
       id="experience"
@@ -192,12 +235,14 @@ export function ExperienceTimeline() {
                   <p>{role.role}</p>
                 </div>
                 <div className="xp-when">
-                  <time>{role.date}</time>
+                  <time>{dates(role.date)}</time>
                   <span>{role.location}</span>
                 </div>
               </header>
               <div className="xp-lead">
-                <p className="xp-headline">{impact[role.id]?.headline}</p>
+                <p className="xp-headline">
+                  <Linked text={impact[role.id]?.headline ?? ""} />
+                </p>
                 <DetailsArrow
                   onClick={() => {
                     playSound("click");
@@ -234,6 +279,7 @@ function RoleWindow({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const dates = useDateText();
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
@@ -284,16 +330,20 @@ function RoleWindow({
               <h3>{role.title}</h3>
               <p>{role.role}</p>
               <p className="xp-win-meta">
-                {role.date} · {role.location}
+                {dates(role.date)} · {role.location}
               </p>
             </div>
           </header>
-          <p className="xp-win-summary">{info.headline}</p>
+          <p className="xp-win-summary">
+            <Linked text={info.headline} />
+          </p>
           <ol className="xp-win-points">
             {info.points.map((point, i) => (
               <li key={point}>
                 <span>{String(i + 1).padStart(2, "0")}</span>
-                {point}
+                <span className="xp-win-text">
+                  <Linked text={point} />
+                </span>
               </li>
             ))}
           </ol>

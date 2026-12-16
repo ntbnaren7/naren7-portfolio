@@ -1,32 +1,25 @@
-import { BookOpen, FolderOpen, House, ScrollText } from "lucide-react";
-import {
-  MoonIcon,
-  SearchIcon,
-  SparkleIcon,
-  SunIcon,
-  WorkerIcon,
-} from "./DockIcons";
+import { BookOpen, BriefcaseBusiness, House, ScrollText } from "lucide-react";
+import { MoonIcon, PaperStarIcon, SearchIcon, SunIcon } from "./DockIcons";
 import type { ReactNode } from "react";
-import { profile } from "../data/portfolio";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
 import { playSound } from "../lib/sounds";
 import "../styles/dock-nav.css";
 
-// Home, Projects, Blogs and Resume use Lucide's house, open folder, open book
-// and scroll, the same set the Mohan SP dock uses; the Experience icon, a
-// person at a laptop, is drawn here.
+// Home, Experience, Blogs and Resume use Lucide's house, business briefcase,
+// open book and scroll (the same library as the Mohan SP dock); Projects has the paper-cut
+// star from his dock.
 // The dock keeps only what a recruiter, founder or CTO goes looking for:
 // the work history, the things built, the writing, and the resume.
-// The sparkle is the signature star: Madly, the community.
+// The sparkle is the signature star, for Projects.
 // Everything else (skills, hackathons, highlights) is still on the page and in
 // the search.
 const sections: { id: string; label: string; Icon: () => ReactNode }[] = [
-  { id: "experience", label: "Experience", Icon: WorkerIcon },
   {
-    id: "projects",
-    label: "Projects",
-    Icon: () => <FolderOpen className="dock-icon" strokeWidth={2} />,
+    id: "experience",
+    label: "Experience",
+    Icon: () => <BriefcaseBusiness className="dock-icon" strokeWidth={2} />,
   },
+  { id: "projects", label: "Projects", Icon: PaperStarIcon },
   {
     id: "blogs",
     label: "Blogs",
@@ -78,15 +71,6 @@ export function DockNav({
           </a>
         );
       })}
-      <a
-        href={profile.madlyUrl || "#top"}
-        data-label="Madly"
-        aria-label="Madly"
-        {...(profile.madlyUrl ? { target: "_blank", rel: "noreferrer" } : {})}
-        onClick={() => playSound("click")}
-      >
-        <SparkleIcon />
-      </a>
       <button
         type="button"
         data-label="Resume"

@@ -1,5 +1,5 @@
 /* The bottom dock (design lab: `data-nav="dock"`): a low, wide capsule of
-   charcoal with a ring of the old badge's six colours, holding round raised
+   charcoal with a glowing line of the retro Apple screen's colours, holding round raised
    buttons. The finish comes from small differences in brightness: every
    surface takes its light from the variables below, so the dock, the buttons
    and the divider always agree. In dock mode the menu bar is hidden. */
@@ -186,25 +186,6 @@
     outline-offset: 2px;
   }
 
-  /* The little sparkle twinkles once when the star is touched. The big star
-     never moves. */
-  .dock-nav a:hover .dock-sparkle-small,
-  .dock-nav a:focus-visible .dock-sparkle-small {
-    animation: dock-twinkle 0.38s ease-out;
-    transform-origin: 19.7px 4.6px;
-  }
-  @keyframes dock-twinkle {
-    0% {
-      transform: scale(1);
-    }
-    45% {
-      transform: scale(1.5) rotate(20deg);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
   /* The divider before the utilities, fading out towards both ends. */
   .dock-nav-divider {
     width: 1px;
@@ -249,10 +230,6 @@
     .dock-nav a:active,
     .dock-nav button:active {
       transform: none;
-    }
-    .dock-nav a:hover .dock-sparkle-small,
-    .dock-nav a:focus-visible .dock-sparkle-small {
-      animation: none;
     }
   }
 }

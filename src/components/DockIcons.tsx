@@ -37,29 +37,6 @@ export const HomeIcon = () => (
   </Glyph>
 );
 
-/**
- * A person at a laptop, on the same 24 grid and 2-wide stroke as the
- * Lucide icons beside it: a round head, shoulders rising from behind the lid
- * of a laptop, and a line for the desk. No small parts, so it holds at 22px.
- */
-export const WorkerIcon = () => (
-  <svg
-    className="dock-icon"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="6.5" r="3" />
-    <path d="M6.6 13.5a5.5 5.5 0 0 1 10.8 0" />
-    <path d="M5 20v-5.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V20" />
-    <path d="M2.5 21.5h19" />
-  </svg>
-);
-
 /** A briefcase: handle, body, a clasp across the strap. */
 export const BriefcaseIcon = () => (
   <Glyph>
@@ -135,40 +112,56 @@ export const MoonIcon = () => (
 );
 
 /**
- * The signature sparkle: a four-point star with long sharp tips joined by
- * concave curves to a narrow waist, a little lopsided on purpose (the top
- * tip is longest, the left shortest). A dark interior, a dark contour that
- * lifts it off the button, and a clean off-white outline with sharp joins,
- * then a much smaller sparkle up and to the right, with a gap between. Both
- * are paths, with no font glyph.
+ * The paper-cut star from the Mohan SP dock (his Sponsor icon, used with his
+ * blessing): a star cut from paper with a soft shadow, drawn on a 64 grid and
+ * turned 8 degrees, a half-filled ink star on it, a small orange sparkle top
+ * right and two whiskers beneath. Paper and ink swap with the theme through
+ * `--pstar-paper` and `--pstar-ink`.
  */
-const star =
-  "M11.6 3 Q12.3 11.5 19.4 12.2 Q12.1 13.7 10.8 21.2 Q10.1 13.6 3.2 12.9 Q10.2 11.6 11.6 3Z";
-export const SparkleIcon = () => (
+const paperStar = "M29 10 35 25 51 30 36 37 30 54 23 39 8 33 23 26Z";
+export const PaperStarIcon = () => (
   <svg
-    className="dock-icon dock-sparkle"
-    viewBox="0 0 24 24"
+    className="dock-icon dock-paper-star"
+    viewBox="0 0 64 64"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path
-      d={star}
-      fill="var(--dock-star-fill, #0b0b0d)"
-      stroke="var(--dock-star-fill, #0b0b0d)"
-      strokeWidth="3.6"
-      strokeLinejoin="round"
-    />
-    <path
-      d={star}
-      fill="var(--dock-star-fill, #0b0b0d)"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="miter"
-      strokeMiterlimit="8"
-    />
-    <path
-      className="dock-sparkle-small"
-      d="M19.7 1.9Q19.9 4.4 22.4 4.6Q19.9 4.8 19.7 7.3Q19.5 4.8 17 4.6Q19.5 4.4 19.7 1.9Z"
-      fill="currentColor"
-    />
+    <g transform="rotate(8 32 32)">
+      <path
+        d={paperStar}
+        transform="translate(1 2)"
+        fill="var(--pstar-ink, #111)"
+        stroke="var(--pstar-ink, #111)"
+        strokeWidth="10"
+        opacity="0.16"
+      />
+      <path
+        d={paperStar}
+        fill="var(--pstar-paper, #fff)"
+        stroke="var(--pstar-paper, #fff)"
+        strokeWidth="9"
+      />
+      <path
+        d="m29 10 1 23 21-3-15 7-6 17V33L8 33l15-7Z"
+        fill="var(--pstar-ink, currentColor)"
+        stroke="var(--pstar-ink, currentColor)"
+        strokeWidth="1.5"
+      />
+      <path
+        d="m47 8 1 5 5 2-5 2-1 5-2-5-4-2 4-2Z"
+        fill="#ff9f0a"
+        stroke="#ff9f0a"
+        strokeWidth="2"
+      />
+      <path
+        d="m12 47-2 3m34-3 3 3"
+        stroke="var(--pstar-paper, #fff)"
+        strokeWidth="2.5"
+      />
+    </g>
   </svg>
 );

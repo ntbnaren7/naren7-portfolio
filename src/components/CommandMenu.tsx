@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BookOpen,
+  BriefcaseBusiness,
   CalendarClock,
   FolderOpen,
   Mail,
@@ -13,11 +14,10 @@ import { pinActiveSection } from "../hooks/useActiveSection";
 import {
   ChipIcon,
   SearchIcon,
-  SparkleIcon,
+  PaperStarIcon,
   StarIcon,
   SunIcon,
   TrophyIcon,
-  WorkerIcon,
 } from "./DockIcons";
 import "../styles/command-menu.css";
 
@@ -47,7 +47,7 @@ const socialLines: Record<string, string> = {
 };
 
 const sectionIcons: Record<string, ReactNode> = {
-  experience: <WorkerIcon />,
+  experience: <BriefcaseBusiness className="dock-icon" strokeWidth={2} />,
   projects: <FolderOpen className="dock-icon" strokeWidth={2} />,
   hackathons: <TrophyIcon />,
   skills: <ChipIcon />,
@@ -138,7 +138,7 @@ export function CommandMenu({
             label: "Come build with us at madly.",
             keywords: "madly community server discord build space friends",
             href: profile.madlyUrl,
-            icon: <SparkleIcon />,
+            icon: <PaperStarIcon />,
           },
         ]
       : []),

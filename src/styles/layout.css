@@ -603,10 +603,9 @@
     --leak: 4px;
   }
 
-  /* Light leak: tight one-pixel scan lines in the six colours of the old
-     Apple badge, glowing only along the very edges of the screen (a
-     5px sliver), fading out inward over the
-     pinstripe desk. Sits behind the column. */
+  /* Light leak: tight one-pixel scan lines in the colours of the retro Apple
+     screens, glowing only along the very edges of the screen (a sliver),
+     fading out inward over the pinstripe desk. Sits behind the column. */
   :root[data-desk="leak"] body {
     background:
       var(--panel-fade),
@@ -629,13 +628,13 @@
       var(--grain),
       linear-gradient(
         to bottom,
-        #61bd4f 0%,
-        #fcb900 17%,
-        #f78200 33%,
-        #e03838 50%,
-        #973999 67%,
-        #009cdf 83%,
-        #61bd4f 100%
+        #b6e83c 0%,
+        #ffd60a 17%,
+        #ff9f0a 34%,
+        #ff375f 52%,
+        #d63bf0 70%,
+        #22d3ff 86%,
+        #b6e83c 100%
       );
     background-size:
       140px 140px,

@@ -1,6 +1,6 @@
 /* Desktop menu bar. Today's Mac: frosted glass, system type, soft rounded
    highlights, an airy row of extras. The old Macs: a one-bit mark, and a
-   bottom edge in the six colours of the old badge, fading out at both ends
+   bottom edge in the glowing colours of the retro Apple screens, fading out at both ends
    over a machined hairline. */
 .menu-bar {
   --menu-bar-bg: color-mix(in srgb, var(--background) 72%, transparent);
