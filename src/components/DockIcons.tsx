@@ -37,6 +37,29 @@ export const HomeIcon = () => (
   </Glyph>
 );
 
+/**
+ * A person at a laptop, on the same 24 grid and 2-wide stroke as the
+ * Lucide icons beside it: a round head, shoulders rising from behind the lid
+ * of a laptop, and a line for the desk. No small parts, so it holds at 22px.
+ */
+export const WorkerIcon = () => (
+  <svg
+    className="dock-icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="6.5" r="3" />
+    <path d="M6.6 13.5a5.5 5.5 0 0 1 10.8 0" />
+    <path d="M5 20v-5.5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V20" />
+    <path d="M2.5 21.5h19" />
+  </svg>
+);
+
 /** A briefcase: handle, body, a clasp across the strap. */
 export const BriefcaseIcon = () => (
   <Glyph>

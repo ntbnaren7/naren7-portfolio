@@ -1,26 +1,37 @@
+import { BookOpen, FolderOpen, House, ScrollText } from "lucide-react";
 import {
-  BookIcon,
-  BriefcaseIcon,
-  DocumentIcon,
-  HomeIcon,
   MoonIcon,
   SearchIcon,
   SparkleIcon,
   SunIcon,
+  WorkerIcon,
 } from "./DockIcons";
 import type { ReactNode } from "react";
+import { profile } from "../data/portfolio";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
 import { playSound } from "../lib/sounds";
 import "../styles/dock-nav.css";
 
+// Home, Projects, Blogs and Resume use Lucide's house, open folder, open book
+// and scroll, the same set the Mohan SP dock uses; the Experience icon, a
+// person at a laptop, is drawn here.
 // The dock keeps only what a recruiter, founder or CTO goes looking for:
 // the work history, the things built, the writing, and the resume.
+// The sparkle is the signature star: Madly, the community.
 // Everything else (skills, hackathons, highlights) is still on the page and in
 // the search.
 const sections: { id: string; label: string; Icon: () => ReactNode }[] = [
-  { id: "experience", label: "Experience", Icon: BriefcaseIcon },
-  { id: "projects", label: "Projects", Icon: SparkleIcon },
-  { id: "blogs", label: "Blogs", Icon: BookIcon },
+  { id: "experience", label: "Experience", Icon: WorkerIcon },
+  {
+    id: "projects",
+    label: "Projects",
+    Icon: () => <FolderOpen className="dock-icon" strokeWidth={2} />,
+  },
+  {
+    id: "blogs",
+    label: "Blogs",
+    Icon: () => <BookOpen className="dock-icon" strokeWidth={2} />,
+  },
 ];
 
 /**
@@ -48,7 +59,7 @@ export function DockNav({
         aria-label="Back to top"
         onClick={() => playSound("click")}
       >
-        <HomeIcon />
+        <House className="dock-icon" strokeWidth={2} />
       </a>
       {sections.map(({ id, label, Icon }) => {
         return (
@@ -67,6 +78,15 @@ export function DockNav({
           </a>
         );
       })}
+      <a
+        href={profile.madlyUrl || "#top"}
+        data-label="Madly"
+        aria-label="Madly"
+        {...(profile.madlyUrl ? { target: "_blank", rel: "noreferrer" } : {})}
+        onClick={() => playSound("click")}
+      >
+        <SparkleIcon />
+      </a>
       <button
         type="button"
         data-label="Resume"
@@ -78,7 +98,7 @@ export function DockNav({
           onOpenResume();
         }}
       >
-        <DocumentIcon />
+        <ScrollText className="dock-icon" strokeWidth={2} />
       </button>
       <span className="dock-nav-divider" aria-hidden="true" />
       <button

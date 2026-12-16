@@ -1,19 +1,23 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarClock, Mail } from "lucide-react";
+import {
+  BookOpen,
+  CalendarClock,
+  FolderOpen,
+  Mail,
+  ScrollText,
+} from "lucide-react";
 import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile, sections, socials } from "../data/portfolio";
 import { pinActiveSection } from "../hooks/useActiveSection";
 import {
-  BookIcon,
-  BriefcaseIcon,
   ChipIcon,
-  DocumentIcon,
   SearchIcon,
   SparkleIcon,
   StarIcon,
   SunIcon,
   TrophyIcon,
+  WorkerIcon,
 } from "./DockIcons";
 import "../styles/command-menu.css";
 
@@ -43,11 +47,11 @@ const socialLines: Record<string, string> = {
 };
 
 const sectionIcons: Record<string, ReactNode> = {
-  experience: <BriefcaseIcon />,
-  projects: <SparkleIcon />,
+  experience: <WorkerIcon />,
+  projects: <FolderOpen className="dock-icon" strokeWidth={2} />,
   hackathons: <TrophyIcon />,
   skills: <ChipIcon />,
-  blogs: <BookIcon />,
+  blogs: <BookOpen className="dock-icon" strokeWidth={2} />,
   highlights: <StarIcon />,
 };
 const socialIcons: Record<string, ReactNode> = {
@@ -88,7 +92,7 @@ export function CommandMenu({
       label: "Peek at my resume",
       keywords: "resume cv pdf hire",
       href: "",
-      icon: <DocumentIcon />,
+      icon: <ScrollText className="dock-icon" strokeWidth={2} />,
       action: onOpenResume,
     },
     {
