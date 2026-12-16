@@ -1,7 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CalendarClock, Mail } from "lucide-react";
+import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { profile, sections, socials } from "../data/portfolio";
-import { Icon } from "./ui/Icon";
 import { pinActiveSection } from "../hooks/useActiveSection";
+import {
+  BookIcon,
+  BriefcaseIcon,
+  ChipIcon,
+  DocumentIcon,
+  SearchIcon,
+  SparkleIcon,
+  StarIcon,
+  SunIcon,
+  TrophyIcon,
+} from "./DockIcons";
+import "../styles/command-menu.css";
 
 // What each command says. Casual, a bit cheeky, never "Go to". The search
 // still finds each by its plain name and a few keywords.
@@ -28,6 +42,30 @@ const socialLines: Record<string, string> = {
   discord: "Slide into my Discord",
 };
 
+const sectionIcons: Record<string, ReactNode> = {
+  experience: <BriefcaseIcon />,
+  projects: <SparkleIcon />,
+  hackathons: <TrophyIcon />,
+  skills: <ChipIcon />,
+  blogs: <BookIcon />,
+  highlights: <StarIcon />,
+};
+const socialIcons: Record<string, ReactNode> = {
+  github: <FaGithub size={16} />,
+  twitter: <FaXTwitter size={16} />,
+  linkedin: <FaLinkedinIn size={16} />,
+  discord: <FaDiscord size={16} />,
+};
+
+type Command = {
+  group: string;
+  label: string;
+  keywords: string;
+  href: string;
+  icon: ReactNode;
+  action?: () => void;
+};
+
 export function CommandMenu({
   open,
   onClose,
@@ -44,60 +82,62 @@ export function CommandMenu({
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
-  const commands = [
+  const commands: Command[] = [
+    {
+      group: "quick things",
+      label: "Peek at my resume",
+      keywords: "resume cv pdf hire",
+      href: "",
+      icon: <DocumentIcon />,
+      action: onOpenResume,
+    },
+    {
+      group: "quick things",
+      label: "Flip the lights, light or dark",
+      keywords: "theme dark light mode toggle switch",
+      href: "",
+      icon: <SunIcon />,
+      action: onToggleTheme,
+    },
     ...sections.map((section) => ({
+      group: "jump to",
       label: sectionLines[section.id] ?? section.label,
       keywords: `${section.label} ${sectionKeywords[section.id] ?? ""}`,
       href: `${sectionBase}#${section.id}`,
-      icon: "arrow-right",
-      action: undefined as (() => void) | undefined,
+      icon: sectionIcons[section.id] ?? <StarIcon />,
     })),
     ...socials.map((social) => ({
+      group: "find me",
       label: socialLines[social.icon] ?? social.name,
       keywords: `${social.name} ${social.handle}`,
       href: social.url,
-      icon: social.icon,
-      action: undefined,
+      icon: socialIcons[social.icon] ?? <StarIcon />,
     })),
     {
-      label: "Grab a call with me, I don’t bite",
-      keywords: "book call meeting calendar schedule intro talk",
-      href: profile.bookingUrl,
-      icon: "calendar",
-      action: undefined,
-    },
-    {
+      group: "find me",
       label: "Drop me a message",
       keywords: "email mail contact write send",
       href: profile.contactUrl,
-      icon: "mail",
-      action: undefined,
+      icon: <Mail size={17} strokeWidth={1.9} />,
+    },
+    {
+      group: "find me",
+      label: "Grab a call with me, I don’t bite",
+      keywords: "book call meeting calendar schedule intro talk",
+      href: profile.bookingUrl,
+      icon: <CalendarClock size={17} strokeWidth={1.9} />,
     },
     ...(profile.madlyUrl
       ? [
           {
+            group: "find me",
             label: "Come build with us at madly.",
             keywords: "madly community server discord build space friends",
             href: profile.madlyUrl,
-            icon: "arrow-right",
-            action: undefined,
+            icon: <SparkleIcon />,
           },
         ]
       : []),
-    {
-      label: "Peek at my resume",
-      keywords: "resume cv pdf hire",
-      href: "",
-      icon: "file-text",
-      action: onOpenResume,
-    },
-    {
-      label: "Flip the lights, light or dark",
-      keywords: "theme dark light mode toggle switch",
-      href: "",
-      icon: "sun",
-      action: onToggleTheme,
-    },
   ].filter((command) =>
     `${command.label} ${command.keywords}`
       .toLowerCase()
@@ -161,7 +201,9 @@ export function CommandMenu({
       }}
     >
       <div className="command-search">
-        <Icon name="search" size={18} />
+        <span className="cm-search-icon" aria-hidden="true">
+          <SearchIcon />
+        </span>
         <input
           aria-label="Search commands"
           autoFocus
@@ -189,19 +231,25 @@ export function CommandMenu({
         aria-label="Commands"
       >
         {commands.map((command, i) => (
-          <button
-            key={command.label}
-            id={`command-${i}`}
-            role="option"
-            aria-selected={selected === i}
-            className={selected === i ? "selected" : ""}
-            onMouseMove={() => setSelected(i)}
-            onClick={() => run(i)}
-          >
-            <Icon name={command.icon} />
-            <span>{command.label}</span>
-            <span className="command-return">↵</span>
-          </button>
+          <div key={command.label} role="presentation">
+            {command.group !== commands[i - 1]?.group && (
+              <p className="cm-group" aria-hidden="true">
+                {command.group}
+              </p>
+            )}
+            <button
+              id={`command-${i}`}
+              role="option"
+              aria-selected={selected === i}
+              className={selected === i ? "selected" : ""}
+              onMouseMove={() => setSelected(i)}
+              onClick={() => run(i)}
+            >
+              <span className="cm-icon">{command.icon}</span>
+              <span className="cm-label">{command.label}</span>
+              <span className="command-return">↵</span>
+            </button>
+          </div>
         ))}
         {!commands.length && (
           <p className="empty-state">
@@ -210,7 +258,13 @@ export function CommandMenu({
         )}
       </div>
       <div className="command-hint">
-        ↑ ↓ to wander <span>↵ to go</span>
+        <span>
+          <kbd>↑</kbd>
+          <kbd>↓</kbd> to wander
+        </span>
+        <span>
+          <kbd>↵</kbd> to go
+        </span>
       </div>
     </dialog>
   );

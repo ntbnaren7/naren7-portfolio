@@ -1,14 +1,73 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { experiences } from "../../data/portfolio";
+import { playSound } from "../../lib/sounds";
+import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import "../../styles/experience-timeline.css";
 
 // Impact first: each role leads with one plain sentence on what it achieved.
-// The long list of what was done stays behind "Learn more".
-const impact: Record<string, string> = {
-  "hyle-global": "Led engineering for an AI-native product, from zero to one.",
-  dci: "Built an AI marketing system that turns a website into a content strategy, saving an estimated 15 to 20 hours a week.",
-  echo: "Co-founded a hearing-intelligence startup recognised by T-Hub and WSAudiology, and led a five-person team from concept to working prototypes.",
+// The arrow opens a window with the same sentence and a few precise points.
+// `stack` is the languages and tools used in the role, shown with their icons
+// in the details window. NOTE: these are placeholders drafted from the work
+// described (Python-first, LLM workflows and React UI at DCI, machine learning
+// at echo); confirm each against the real projects before this ships.
+type Impact = {
+  headline: string;
+  points: string[];
+  stack: { name: string; icon: string }[];
+};
+const impact: Record<string, Impact> = {
+  "hyle-global": {
+    headline: "Led engineering for an AI-native product, from zero to one.",
+    points: [
+      "Owned the technical direction, architecture and core build.",
+      "Built the foundations of an AI-native browser experience.",
+      "Designed type-safe, event-driven infrastructure for browser interactions.",
+      "Built real-time contextual intelligence, tuned for latency and relevance.",
+    ],
+    stack: [
+      { name: "Python", icon: "python" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Node.js", icon: "node" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "LangGraph", icon: "langgraph" },
+    ],
+  },
+  dci: {
+    headline:
+      "Built an AI marketing system that turns a website into a content strategy, saving an estimated 15 to 20 hours a week.",
+    points: [
+      "Built DIYA: a website goes in, brand intelligence and strategy come out.",
+      "Orchestrated multi-stage LLM workflows, from analysis to finished content.",
+      "Kept AI output on-brand by grounding it in the extracted brand.",
+      "Cut an estimated 15–20 hours of manual research and planning a week.",
+    ],
+    stack: [
+      { name: "Python", icon: "python" },
+      { name: "LangChain", icon: "langchain" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "next" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Gemini", icon: "gemini" },
+    ],
+  },
+  echo: {
+    headline:
+      "Co-founded a hearing-intelligence startup recognised by T-Hub and WSAudiology, and led a five-person team from concept to working prototypes.",
+    points: [
+      "Led a five-member founding team across product, engineering and design.",
+      "Built a gamified hearing screen: adaptive tones, audiograms, noise checks.",
+      "Prototyped real-time audio processing for personalised hearing assistance.",
+      "Surveyed 300+ people; recognised by T-Hub and WSAudiology.",
+    ],
+    stack: [
+      { name: "Python", icon: "python" },
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "scikit-learn", icon: "scikit-learn" },
+      { name: "NumPy", icon: "numpy" },
+    ],
+  },
 };
 
 /**
@@ -19,22 +78,13 @@ const impact: Record<string, string> = {
  * hot pink to violet and cyan, scan lines across it, a bloom around it, and a
  * dark arrow that turns to point down when the details are open.
  */
-function DetailsArrow({
-  open,
-  controls,
-  onClick,
-}: {
-  open: boolean;
-  controls: string;
-  onClick: () => void;
-}) {
+function DetailsArrow({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       className="xp-arrow"
-      aria-expanded={open}
-      aria-controls={controls}
-      aria-label={open ? "Hide details" : "Show details"}
+      aria-haspopup="dialog"
+      aria-label="View details"
       onClick={onClick}
     >
       <svg viewBox="0 0 28 28" aria-hidden="true">
@@ -114,16 +164,9 @@ function DetailsArrow({
   );
 }
 
-const bold = (line: string) =>
-  line
-    .split("**")
-    .map((part, index) =>
-      index % 2 === 1 ? <strong key={index}>{part}</strong> : part,
-    );
-
 /** Desktop's career timeline: roles down a spine of framed logos, newest first. */
 export function ExperienceTimeline() {
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [active, setActive] = useState<number | null>(null);
   return (
     <section
       id="experience"
@@ -131,63 +174,169 @@ export function ExperienceTimeline() {
     >
       <SectionHeading>where I&rsquo;ve worked / experience.</SectionHeading>
       <ol className="xp">
-        {experiences.map((role) => {
-          const info = impact[role.id];
-          const expanded = Boolean(open[role.id]);
-          return (
-            <li key={role.id} className="xp-item" data-open={expanded}>
-              <span className="xp-logo">
-                <img
-                  src={role.image}
-                  alt=""
-                  width={46}
-                  height={46}
-                  loading="lazy"
+        {experiences.map((role, index) => (
+          <li key={role.id} className="xp-item">
+            <span className="xp-logo">
+              <img
+                src={role.image}
+                alt=""
+                width={46}
+                height={46}
+                loading="lazy"
+              />
+            </span>
+            <div className="xp-body">
+              <header className="xp-head">
+                <div>
+                  <h3>{role.title}</h3>
+                  <p>{role.role}</p>
+                </div>
+                <div className="xp-when">
+                  <time>{role.date}</time>
+                  <span>{role.location}</span>
+                </div>
+              </header>
+              <div className="xp-lead">
+                <p className="xp-headline">{impact[role.id]?.headline}</p>
+                <DetailsArrow
+                  onClick={() => {
+                    playSound("click");
+                    setActive(index);
+                  }}
                 />
-              </span>
-              <div className="xp-body">
-                <header className="xp-head">
-                  <div>
-                    <h3>{role.title}</h3>
-                    <p>{role.role}</p>
-                  </div>
-                  <div className="xp-when">
-                    <time>{role.date}</time>
-                    <span>{role.location}</span>
-                  </div>
-                </header>
-                <div className="xp-lead">
-                  {info && <p className="xp-headline">{info}</p>}
-                  <DetailsArrow
-                    open={expanded}
-                    controls={`xp-${role.id}`}
-                    onClick={() =>
-                      setOpen((current) => ({
-                        ...current,
-                        [role.id]: !current[role.id],
-                      }))
-                    }
-                  />
-                </div>
-                <div
-                  id={`xp-${role.id}`}
-                  className="xp-collapse"
-                  aria-hidden={!expanded}
-                  inert={!expanded}
-                >
-                  <div className="xp-collapse-inner">
-                    <ul className="xp-bullets">
-                      {role.description.map((line) => (
-                        <li key={line}>{bold(line)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
               </div>
-            </li>
-          );
-        })}
+            </div>
+          </li>
+        ))}
       </ol>
+      <RoleWindow
+        index={active}
+        onChange={setActive}
+        onClose={() => setActive(null)}
+      />
     </section>
+  );
+}
+
+/**
+ * The details window: a spotlight over the page with one role in it. The
+ * company's logo in its bezel, the role and dates, the one-line summary and a
+ * few precise points. Left and right arrows (or the buttons) move between
+ * roles; Esc or a click outside closes it.
+ */
+function RoleWindow({
+  index,
+  onChange,
+  onClose,
+}: {
+  index: number | null;
+  onChange: (index: number) => void;
+  onClose: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    if (index !== null && !el.open) el.showModal();
+    if (index === null && el.open) el.close();
+  }, [index]);
+
+  const total = experiences.length;
+  const role = index === null ? undefined : experiences[index];
+  const info = role ? impact[role.id] : undefined;
+  const go = (step: number) => {
+    if (index === null) return;
+    playSound("click");
+    onChange((index + step + total) % total);
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      className="xp-dialog"
+      aria-label={role ? `${role.title}, ${role.role}` : "Role details"}
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") go(1);
+        if (event.key === "ArrowLeft") go(-1);
+      }}
+    >
+      {role && info && (
+        <div className="xp-win" key={role.id}>
+          <button
+            type="button"
+            className="xp-close"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+            </svg>
+          </button>
+          <header className="xp-win-head">
+            <span className="xp-logo">
+              <img src={role.image} alt="" width={58} height={58} />
+            </span>
+            <div>
+              <h3>{role.title}</h3>
+              <p>{role.role}</p>
+              <p className="xp-win-meta">
+                {role.date} · {role.location}
+              </p>
+            </div>
+          </header>
+          <p className="xp-win-summary">{info.headline}</p>
+          <ol className="xp-win-points">
+            {info.points.map((point, i) => (
+              <li key={point}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {point}
+              </li>
+            ))}
+          </ol>
+          {info.stack.length > 0 && (
+            <section className="xp-win-block">
+              <h4>Stack</h4>
+              <ul className="xp-stack">
+                {info.stack.map((tool) => (
+                  <li key={tool.name}>
+                    <Icon name={tool.icon} />
+                    <span>{tool.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <footer className="xp-win-foot">
+            <span>
+              {(index ?? 0) + 1} of {total}
+            </span>
+            <div>
+              <button
+                type="button"
+                aria-label="Previous role"
+                onClick={() => go(-1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14.5 6-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="Next role"
+                onClick={() => go(1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9.5 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </footer>
+        </div>
+      )}
+    </dialog>
   );
 }

@@ -173,7 +173,7 @@
 }
 
 /* The toggle: a small round badge in the glowing rainbow of a retro Apple
-   screen, with a dark arrow that turns down when the details are open. The
+   screen, with a dark arrow. The
    bloom around it is the glow of the tube. */
 .xp-arrow {
   flex: none;
@@ -224,9 +224,6 @@
 .xp-arrow:active svg {
   transform: scale(0.94);
 }
-.xp-arrow[aria-expanded="true"] .xp-arrow-glyph {
-  transform: rotate(90deg);
-}
 .xp-arrow:focus-visible {
   outline: 2px solid var(--glow);
   outline-offset: 3px;
@@ -237,42 +234,244 @@
     drop-shadow(0 3px 7px rgb(255 55 95 / 25%));
 }
 
-/* The long list, folded away until asked for. */
-.xp-collapse {
+/* ---------- The details window ---------- */
+/* A spotlight over the page: one role, set minimally. The logo in its silver
+   bezel, the company, role and dates, a one-line summary and four precise
+   points. */
+.xp-dialog {
+  --xp-logo: 64px;
+  --xp-frame: 3px;
+  width: min(620px, calc(100vw - 48px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--about-card);
+  box-shadow:
+    inset 0 0 0 1px var(--about-hairline),
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    0 40px 90px -20px rgb(0 0 0 / 75%);
+  color: var(--ink);
+  font-family: var(--font-text);
+  overflow: visible;
+}
+:root[data-theme="light"] .xp-dialog {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 8%),
+    0 40px 90px -24px rgb(0 0 0 / 35%);
+}
+.xp-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+:root[data-theme="light"] .xp-dialog::backdrop {
+  background: rgb(255 255 255 / 45%);
+}
+.xp-dialog[open] {
+  animation: xp-win-in 0.2s ease-out;
+}
+.xp-dialog[open]::backdrop {
+  animation: xp-backdrop-in 0.2s ease-out;
+}
+@keyframes xp-win-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes xp-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.xp-win {
+  position: relative;
+  padding: 30px 32px 22px;
+}
+.xp-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s ease;
-}
-.xp-item[data-open="true"] .xp-collapse {
-  grid-template-rows: 1fr;
-}
-.xp-collapse-inner {
-  min-height: 0;
-  overflow: hidden;
-}
-/* What was done: plain paragraphs, quiet grey with the key phrases in ink,
-   spaced like a product page's feature list. */
-.xp-bullets {
-  max-width: 40em;
-  margin: 0;
-  padding: 16px 0 4px;
-  list-style: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 7%);
   color: var(--about-grey);
+  cursor: pointer;
+}
+:root[data-theme="light"] .xp-close {
+  background: rgb(0 0 0 / 5%);
+}
+.xp-close:hover {
+  color: var(--ink);
+}
+.xp-close svg,
+.xp-win-foot svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xp-close:focus-visible,
+.xp-win-foot button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.xp-win-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 36px;
+}
+.xp-win-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.xp-win-head p {
+  margin: 2px 0 0;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  font-size: 16px;
+  font-weight: 560;
+}
+.xp-win-head .xp-win-meta {
+  margin-top: 4px;
+  color: var(--about-grey);
+  font-size: 13.5px;
+  font-weight: 450;
+}
+
+.xp-win-summary {
+  margin: 24px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--about-hairline);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 540;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.xp-win-points {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-win-points li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: baseline;
+  padding: 9px 0;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
   font-size: 15.5px;
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: -0.01em;
 }
-.xp-bullets li + li {
-  margin-top: 12px;
+.xp-win-points li + li {
+  border-top: 1px dashed var(--about-hairline);
 }
-.xp-bullets strong {
-  color: var(--ink);
+.xp-win-points span {
+  color: var(--about-grey);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
+/* The tools used, each with its icon. */
+.xp-win-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--about-hairline);
+}
+.xp-win-block h4 {
+  margin: 0 0 10px;
+  color: var(--about-grey);
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0;
+}
+.xp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--about-hairline);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 560;
+}
+.xp-stack svg {
+  width: 17px;
+  height: 17px;
+}
+
+.xp-win-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--about-hairline);
+  color: var(--about-grey);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.xp-win-foot div {
+  display: flex;
+  gap: 6px;
+}
+.xp-win-foot button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--ink);
+  cursor: pointer;
+}
+:root[data-theme="light"] .xp-win-foot button {
+  background: rgb(0 0 0 / 5%);
+}
+.xp-win-foot button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+:root[data-theme="light"] .xp-win-foot button:hover {
+  background: rgb(0 0 0 / 9%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp-collapse,
   .xp-arrow-glyph {
     transition: none;
+  }
+  .xp-dialog[open],
+  .xp-dialog[open]::backdrop {
+    animation: none;
   }
 }

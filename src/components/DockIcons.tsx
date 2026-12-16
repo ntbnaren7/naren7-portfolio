@@ -56,6 +56,29 @@ export const TrophyIcon = () => (
   </Glyph>
 );
 
+/** An open book, its pages curving down to the spine. */
+export const BookIcon = () => (
+  <Glyph>
+    <path d="M12 7.3C10.3 5.9 8.1 5.3 4.8 5.4a.8.8 0 0 0-.8.8v11.3a.8.8 0 0 0 .8.8c3.3-.1 5.4.5 7.2 1.9 1.8-1.4 3.9-2 7.2-1.9a.8.8 0 0 0 .8-.8V6.2a.8.8 0 0 0-.8-.8c-3.3-.1-5.5.5-7.2 1.9zM12 7.3v12.1" />
+  </Glyph>
+);
+
+/** A star with softly rounded points. */
+export const StarIcon = () => (
+  <Glyph nudge="0 0.2">
+    <path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" />
+  </Glyph>
+);
+
+/** A chip: a square die with a pin on every side. */
+export const ChipIcon = () => (
+  <Glyph>
+    <rect x="6.5" y="6.5" width="11" height="11" rx="2.2" />
+    <rect x="10" y="10" width="4" height="4" rx="0.8" />
+    <path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3" />
+  </Glyph>
+);
+
 /** A document: a sheet with a folded corner and three lines of text. */
 export const DocumentIcon = () => (
   <Glyph>

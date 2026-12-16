@@ -1,0 +1,210 @@
+/* The search window: the same spotlight as the role details. A charcoal card
+   with a hairline edge over a blurred page, a big quiet search field, results
+   in three small groups with a hand-drawn icon on a tile each, and the
+   selected row in the same Aqua blue as the navigation. */
+dialog.command-menu {
+  --dock-stroke: 1.9;
+  --dock-star-fill: #0d0d0f;
+  top: 16vh;
+  width: min(600px, calc(100vw - 32px));
+  max-height: 68vh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--about-card, #161617);
+  box-shadow:
+    inset 0 0 0 1px var(--about-hairline, rgb(255 255 255 / 10%)),
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    0 40px 90px -20px rgb(0 0 0 / 75%);
+  font-family: var(--font-text);
+}
+:root[data-theme="light"] dialog.command-menu {
+  --dock-star-fill: #f7f7f9;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 8%),
+    0 40px 90px -24px rgb(0 0 0 / 35%);
+}
+dialog.command-menu::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+:root[data-theme="light"] dialog.command-menu::backdrop {
+  background: rgb(255 255 255 / 45%);
+}
+dialog.command-menu[open] {
+  animation: cm-in 0.18s ease-out;
+}
+@keyframes cm-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+/* The field. */
+dialog.command-menu .command-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--about-hairline, rgb(255 255 255 / 10%));
+}
+.cm-search-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--about-grey, #86868b);
+}
+.cm-search-icon .dock-icon {
+  width: 20px;
+  height: 20px;
+}
+dialog.command-menu .command-search input {
+  flex: 1;
+  color: var(--ink, var(--foreground));
+  font-size: 17px;
+  letter-spacing: -0.012em;
+}
+dialog.command-menu .command-search input::placeholder {
+  color: var(--about-grey, #86868b);
+}
+dialog.command-menu .command-search > button {
+  flex: none;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 7%);
+  color: var(--about-grey, #86868b);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 560;
+  cursor: pointer;
+}
+:root[data-theme="light"] dialog.command-menu .command-search > button {
+  background: rgb(0 0 0 / 5%);
+}
+
+/* The results. */
+dialog.command-menu .command-results {
+  max-height: 44vh;
+  padding: 6px 8px 8px;
+  overflow-y: auto;
+}
+.cm-group {
+  margin: 10px 0 4px;
+  padding: 0 10px;
+  color: var(--about-grey, #86868b);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+dialog.command-menu .command-results button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: color-mix(in srgb, var(--ink, #fff) 85%, transparent);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+.cm-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 5%);
+  color: var(--ink, #fff);
+}
+:root[data-theme="light"] .cm-icon {
+  background: rgb(0 0 0 / 5%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 4%);
+}
+.cm-icon .dock-icon {
+  width: 18px;
+  height: 18px;
+}
+.cm-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The selected row: the same Aqua blue pinstripe as the navigation. */
+dialog.command-menu .command-results button.selected {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 -1px 0 rgb(0 40 120 / 22%);
+  color: #fff;
+}
+dialog.command-menu .command-results button.selected .cm-icon {
+  background: rgb(255 255 255 / 20%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+  color: #fff;
+}
+dialog.command-menu .command-return {
+  margin-left: auto;
+  opacity: 0;
+}
+dialog.command-menu .command-results button.selected .command-return {
+  opacity: 0.85;
+}
+dialog.command-menu .empty-state {
+  padding: 28px 12px;
+  color: var(--about-grey, #86868b);
+  font-size: 14.5px;
+  text-align: center;
+}
+
+/* The footer: the keys, drawn as keys. */
+dialog.command-menu .command-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-top: 1px solid var(--about-hairline, rgb(255 255 255 / 10%));
+  color: var(--about-grey, #86868b);
+  font-size: 12px;
+}
+dialog.command-menu .command-hint kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 30%),
+    inset 0 0 0 1px rgb(255 255 255 / 6%);
+  color: var(--ink, #fff);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+:root[data-theme="light"] dialog.command-menu .command-hint kbd {
+  background: rgb(0 0 0 / 5%);
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 14%),
+    inset 0 0 0 1px rgb(0 0 0 / 5%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.command-menu[open] {
+    animation: none;
+  }
+}

@@ -1,4 +1,5 @@
 import {
+  BookIcon,
   BriefcaseIcon,
   DocumentIcon,
   HomeIcon,
@@ -6,7 +7,6 @@ import {
   SearchIcon,
   SparkleIcon,
   SunIcon,
-  TrophyIcon,
 } from "./DockIcons";
 import type { ReactNode } from "react";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
@@ -14,13 +14,13 @@ import { playSound } from "../lib/sounds";
 import "../styles/dock-nav.css";
 
 // The dock keeps only what a recruiter, founder or CTO goes looking for:
-// the work history, the things built, the proof of shipping, and the resume.
-// Everything else (skills, blogs, highlights) is still on the page and in
+// the work history, the things built, the writing, and the resume.
+// Everything else (skills, hackathons, highlights) is still on the page and in
 // the search.
 const sections: { id: string; label: string; Icon: () => ReactNode }[] = [
   { id: "experience", label: "Experience", Icon: BriefcaseIcon },
   { id: "projects", label: "Projects", Icon: SparkleIcon },
-  { id: "hackathons", label: "Hackathons", Icon: TrophyIcon },
+  { id: "blogs", label: "Blogs", Icon: BookIcon },
 ];
 
 /**
