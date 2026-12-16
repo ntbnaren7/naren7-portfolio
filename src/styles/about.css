@@ -53,16 +53,17 @@
   isolation: isolate;
   background: #000;
 }
-/* Full width (design lab, `data-fit="full"`): the banner drops its inset and
-   corners and runs from the menu bar's edge to the column's two sides. */
+/* On desktop the banner runs full width: no inset, square corners, from the
+   menu bar's edge to the column's two sides. The design lab can switch back
+   to the inset strip (`data-fit="inset"`). */
 @media (min-width: 768px) {
-  :root[data-fit="full"] .me {
+  :root:not([data-fit="inset"]) .me {
     padding-top: 0;
   }
-  :root[data-fit="full"] .me-top {
+  :root:not([data-fit="inset"]) .me-top {
     margin-inline: calc(-1 * var(--column-padding));
   }
-  :root[data-fit="full"] .me-banner {
+  :root:not([data-fit="inset"]) .me-banner {
     border-radius: 0;
   }
 }

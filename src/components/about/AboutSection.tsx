@@ -1,4 +1,4 @@
-import type { SyntheticEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 import type { IconType } from "react-icons";
 import { FaDiscord, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -28,7 +28,12 @@ const sealPoints = Array.from({ length: 24 }, (_, point) => {
 
 function Seal() {
   return (
-    <svg className="me-seal" viewBox="0 0 24 24" role="img" aria-label="Verified">
+    <svg
+      className="me-seal"
+      viewBox="0 0 24 24"
+      role="img"
+      aria-label="Verified"
+    >
       <defs>
         <linearGradient id="me-seal-gel" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#7cb4ff" />
@@ -89,7 +94,13 @@ function HelloSticker() {
         <clipPath id="me-sticker-cut">
           <path d={starburst} />
         </clipPath>
-        <filter id="me-sticker-blend" x="-20%" y="-20%" width="140%" height="140%">
+        <filter
+          id="me-sticker-blend"
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
+        >
           <feGaussianBlur stdDeviation="7" />
         </filter>
         <filter id="me-sticker-grain">
@@ -138,14 +149,38 @@ function HelloSticker() {
         strokeMiterlimit="10"
       />
       <g clipPath="url(#me-sticker-cut)">
-        <rect x="0" y="0" width="160" height="90" fill="url(#me-sticker-spectrum)" />
+        <rect
+          x="0"
+          y="0"
+          width="160"
+          height="90"
+          fill="url(#me-sticker-spectrum)"
+        />
         <g filter="url(#me-sticker-blend)">
           {spectrumPools.map(([x, y, r], index) => (
-            <circle key={index} cx={x} cy={y} r={r} fill={`url(#me-pool-${index})`} />
+            <circle
+              key={index}
+              cx={x}
+              cy={y}
+              r={r}
+              fill={`url(#me-pool-${index})`}
+            />
           ))}
         </g>
-        <ellipse cx="76" cy="40" rx="36" ry="17" fill="url(#me-sticker-shine)" />
-        <ellipse cx="72" cy="12" rx="70" ry="22" fill="url(#me-sticker-gloss)" />
+        <ellipse
+          cx="76"
+          cy="40"
+          rx="36"
+          ry="17"
+          fill="url(#me-sticker-shine)"
+        />
+        <ellipse
+          cx="72"
+          cy="12"
+          rx="70"
+          ry="22"
+          fill="url(#me-sticker-gloss)"
+        />
         <rect
           className="me-sticker-grain"
           x="0"
@@ -178,6 +213,8 @@ function HelloSticker() {
 }
 
 // A missing image shows nothing rather than the browser's broken-image icon.
+const banners = ["megacity", "liquid-sunset", "taillight"];
+
 const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.hidden = true;
 };
@@ -197,8 +234,12 @@ export function AboutSection({
   onSayHello: () => void;
 }) {
   const now = useMinuteClock();
-  // TEMPORARY: the design lab picks the banner art.
-  const banner = useRootData("banner") ?? "megacity";
+  // Every visit draws one of the banners at random; the design lab can pin one.
+  const [drawn] = useState(
+    () => banners[Math.floor(Math.random() * banners.length)],
+  );
+  const pinned = useRootData("banner");
+  const banner = pinned && pinned !== "random" ? pinned : drawn;
 
   return (
     <section className="about me" aria-label="About me">
@@ -228,7 +269,11 @@ export function AboutSection({
 
       <div className="me-body">
         <div className="me-avatar">
-          <svg className="me-avatar-glint" viewBox="0 0 10 10" aria-hidden="true">
+          <svg
+            className="me-avatar-glint"
+            viewBox="0 0 10 10"
+            aria-hidden="true"
+          >
             <path d="M5 0C5.4 3.4 6.6 4.6 10 5 6.6 5.4 5.4 6.6 5 10 4.6 6.6 3.4 5.4 0 5 3.4 4.6 4.6 3.4 5 0Z" />
           </svg>
           <img
@@ -257,12 +302,12 @@ export function AboutSection({
               "a creator",
               "an inventor",
             ]}
-          />,
-          just someone who loves creating things.
+          />
+          , just someone who loves creating things.
         </p>
         <p className="me-bio">
-          I build AI products end to end, mixing tech, design and business
-          to bring ideas to life.
+          I build AI products end to end, mixing tech, design and business to
+          bring ideas to life.
         </p>
 
         <div className="me-actions">

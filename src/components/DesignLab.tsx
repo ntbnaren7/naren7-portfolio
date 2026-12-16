@@ -8,6 +8,7 @@ const groups = [
     key: "banner",
     label: "Banner",
     options: [
+      ["random", "Random"],
       ["megacity", "Megacity"],
       ["liquid-sunset", "Sunset"],
       ["taillight", "Taillight"],
@@ -17,8 +18,8 @@ const groups = [
     key: "fit",
     label: "Banner fit",
     options: [
-      ["inset", "Inset"],
       ["full", "Full width"],
+      ["inset", "Inset"],
     ],
   },
   {
@@ -66,7 +67,10 @@ const groups = [
 
 type Key = (typeof groups)[number]["key"];
 
-const storageKey = (key: Key) => `portfolio-lab-${key}`;
+// Banner and fit changed their defaults (random, full width), so they use
+// fresh keys and an old saved pick does not hold them back.
+const storageKey = (key: Key) =>
+  `portfolio-lab-${key === "banner" || key === "fit" ? `${key}2` : key}`;
 
 function read(key: Key, fallback: string) {
   const options: readonly (readonly string[])[] =
@@ -82,8 +86,8 @@ function read(key: Key, fallback: string) {
 export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
-    banner: read("banner", "megacity"),
-    fit: read("fit", "inset"),
+    banner: read("banner", "random"),
+    fit: read("fit", "full"),
     frame: read("frame", "3"),
     leak: read("leak", "5"),
     icons: read("icons", "glass"),
