@@ -41,7 +41,15 @@
   --divider: rgb(255 255 255 / 15%);
   --selected: #1e1e20;
   --column-padding: 16px;
-  --rail-dot: var(--divider);
+  /* The dividers now run under the bezels, so their end dots are hidden. */
+  --rail-dot: transparent;
+  /* Graphite bezel. */
+  --bezel-outline: #000;
+  --bezel-light: #4a4a4e;
+  --bezel-face: #2b2b2e;
+  --bezel-face-dim: #232326;
+  --bezel-shade: #18181a;
+  --bezel-groove: #050505;
   --dotted-rule: repeating-linear-gradient(
     to right,
     var(--divider) 0 1px,
@@ -93,7 +101,14 @@
   --border: rgb(0 0 0 / 20%);
   --soft-border: rgb(0 0 0 / 5%);
   --divider: rgb(0 0 0 / 30%);
-  --rail-dot: rgb(0 0 0 / 45%);
+  --rail-dot: transparent;
+  /* Platinum bezel. */
+  --bezel-outline: #9e9a8e;
+  --bezel-light: #fbfaf6;
+  --bezel-face: #e4e1d8;
+  --bezel-face-dim: #d6d3c9;
+  --bezel-shade: #b3afa3;
+  --bezel-groove: #6f6c62;
   --selected: #e4e4e7;
 }
 @layer base {

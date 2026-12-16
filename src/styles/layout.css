@@ -2,6 +2,7 @@
   /* Fixed reading width (what a 1920px screen got from the old 40%), so
      smaller laptops keep the same layout instead of squeezing it. */
   --column-width: min(768px, 100% - 64px);
+  --bezel-width: 12px;
 }
 .portfolio-shell {
   position: relative;
@@ -14,25 +15,41 @@
   margin-inline: auto;
   padding-inline: var(--column-padding);
 }
+/* The column sits inside a thin, classic computer bezel: a moulded plastic
+   strip down each side, lit on its outer edge and stepping down into a dark
+   groove where it meets the "screen". Platinum in light, graphite in dark. */
 .portfolio-column::before,
 .portfolio-column::after {
   content: "";
   position: absolute;
+  z-index: 1;
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--divider) 0 1px,
-    transparent 1px 6px
-  );
+  width: var(--bezel-width);
   pointer-events: none;
 }
 .portfolio-column::before {
-  left: 0;
+  left: calc(-1 * var(--bezel-width));
+  background: linear-gradient(
+    to right,
+    var(--bezel-outline) 0 1px,
+    var(--bezel-light) 1px 2px,
+    var(--bezel-face) 2px calc(100% - 4px),
+    var(--bezel-shade) calc(100% - 4px) calc(100% - 2px),
+    var(--bezel-groove) calc(100% - 2px)
+  );
 }
 .portfolio-column::after {
-  right: 0;
+  right: calc(-1 * var(--bezel-width));
+  background: linear-gradient(
+    to left,
+    var(--bezel-outline) 0 1px,
+    var(--bezel-face-dim) 1px 2px,
+    var(--bezel-face) 2px calc(100% - 4px),
+    var(--bezel-light) calc(100% - 4px) calc(100% - 3px),
+    var(--bezel-shade) calc(100% - 3px) calc(100% - 2px),
+    var(--bezel-groove) calc(100% - 2px)
+  );
 }
 .full-divider,
 .local-divider {
@@ -114,7 +131,7 @@
   position: fixed;
   z-index: 10;
   top: calc(22vh + 8px);
-  left: calc(50% + var(--column-width) / 2 + 12px);
+  left: calc(50% + var(--column-width) / 2 + var(--bezel-width) + 12px);
   display: flex;
   flex-direction: column;
   gap: 16px;
