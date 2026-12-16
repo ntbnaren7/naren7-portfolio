@@ -302,6 +302,10 @@
 .me-key-hot {
   margin-inline: 6px;
 }
+/* At the start of a line it lines up with the text above, not indented. */
+.me-key-hot:first-child {
+  margin-left: 0;
+}
 .me-key:focus-visible {
   outline: none;
 }

@@ -453,7 +453,6 @@ export function AboutSection({
           build together.
         </p>
         <p className="me-bio">
-          A few friends and I started{" "}
           {profile.madlyUrl ? (
             <a
               className="me-key me-key-hot"
@@ -468,8 +467,7 @@ export function AboutSection({
           ) : (
             <span className="me-key me-key-hot">madly.</span>
           )}{" "}
-          It&rsquo;s a build space for people who make things. Come build with
-          us.
+          is our build space, for people who make things. Come build with us.
         </p>
 
         <div className="me-actions">
