@@ -1,0 +1,261 @@
+/* About me (desktop): a profile page, as if Apple made the social network.
+   A banner of naren7 over a finely dithered sky, the profile picture over
+   its edge, and the actions (styled in action-buttons.css). */
+
+:root {
+  --font-text:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+    sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", Geist,
+    "Helvetica Neue", sans-serif;
+  --ink: var(--foreground);
+  --paper: var(--background);
+  --about-grey: #86868b;
+  --about-card: #161617;
+  --about-hairline: rgb(255 255 255 / 10%);
+  /* macOS text selection, and frosted tags. */
+  --select: #3f638b;
+  --select-caret: #64a8ff;
+  --peek-bg: rgb(30 30 32 / 78%);
+  --glow: rgb(72 132 255 / 60%);
+}
+:root[data-theme="light"] {
+  --about-grey: #6e6e73;
+  --about-card: #f5f5f7;
+  --about-hairline: rgb(0 0 0 / 8%);
+  --select: #b3d7ff;
+  --select-caret: #0a64e6;
+  --peek-bg: rgb(255 255 255 / 82%);
+  --glow: rgb(60 110 245 / 38%);
+}
+
+.me {
+  padding: 40px 0 64px;
+  font-family: var(--font-text);
+  letter-spacing: -0.01em;
+}
+/* Low specificity, so each element's own margin wins. */
+:where(.me) h1,
+:where(.me) p {
+  margin: 0;
+}
+
+/* ---------- Banner ---------- */
+/* A slim 4:1 strip with tight corners: the picture, with the profile
+   picture over its lower left. */
+.me-banner {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #22205c;
+  color: #fff;
+}
+.dither-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+/* TEMPORARY: banner art from the design lab. Each image is 3:1, cropped to
+   the 4:1 strip around its subject; the MiniDisc sits whole on its black. */
+.me-banner[data-art] {
+  background: #000;
+}
+.me-banner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.me-banner[data-art="megacity"] .me-banner-art {
+  object-position: 50% 22%;
+}
+.me-banner[data-art="minidisc"] .me-banner-art {
+  left: 50%;
+  right: auto;
+  width: auto;
+  transform: translateX(-50%);
+  /* Fade the art's own edges into the black. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+}
+/* ---------- Profile ---------- */
+.me-body {
+  padding: 0 24px;
+}
+/* The profile picture sits over the banner's lower edge, ringed in the
+   page colour so it cuts cleanly out of the sky. */
+.me-avatar {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: -46px 0 0 -5px;
+  padding: 5px;
+  border-radius: 19px;
+  background: var(--paper);
+}
+.me-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px var(--about-hairline);
+}
+.me-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+/* Centred on the capitals of the name, not on its line box. */
+.me-seal {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.07em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgb(0 30 120 / 35%));
+}
+.me-handle {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--about-grey);
+}
+.me-lede {
+  max-width: 30em;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.me-bio {
+  max-width: 46em;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--about-grey);
+}
+
+/* ---------- Finder rename ---------- */
+/* The role is selected in the system highlight, then retyped. */
+.me-rename {
+  white-space: nowrap;
+  font-weight: 650;
+}
+.me-rename-text {
+  margin: 0 -2px;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+.me-rename[data-phase="selected"] .me-rename-text {
+  background: var(--select);
+}
+.me-rename-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  vertical-align: -0.14em;
+  background: var(--select-caret);
+  animation: me-caret 1.06s steps(1) infinite;
+}
+.me-rename[data-phase="typing"] .me-rename-caret {
+  animation: none;
+}
+.me-rename[data-phase="selected"] .me-rename-caret {
+  visibility: hidden;
+}
+@keyframes me-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Sticker ---------- */
+/* A die-cut vinyl sticker slapped over the banner's corner: a stretched
+   starburst in a bright, glossy, slightly grainy spectrum with a white
+   edge. Click it to see the
+   hello again. */
+.me-top {
+  position: relative;
+}
+.me-sticker {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: -30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: rotate(-8deg);
+  cursor: pointer;
+}
+.me-sticker-art {
+  display: block;
+  width: 132px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 25%))
+    drop-shadow(0 8px 14px rgb(0 0 0 / 30%));
+}
+.me-sticker-grain {
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+.me-sticker-word {
+  fill: #111;
+  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.me-sticker:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.me-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-rename-caret {
+    animation: none;
+  }
+}

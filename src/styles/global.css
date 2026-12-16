@@ -41,15 +41,10 @@
   --divider: rgb(255 255 255 / 15%);
   --selected: #1e1e20;
   --column-padding: 16px;
-  /* The dividers now run under the bezels, so their end dots are hidden. */
+  /* The dividers now run under the edges, so their end dots are hidden. */
   --rail-dot: transparent;
-  /* Graphite bezel. */
-  --bezel-outline: #000;
-  --bezel-light: #4a4a4e;
-  --bezel-face: #2b2b2e;
-  --bezel-face-dim: #232326;
-  --bezel-shade: #18181a;
-  --bezel-groove: #050505;
+  /* The reflection that slides down the column edges. */
+  --edge-glint: rgb(255 255 255 / 95%);
   --dotted-rule: repeating-linear-gradient(
     to right,
     var(--divider) 0 1px,
@@ -102,13 +97,8 @@
   --soft-border: rgb(0 0 0 / 5%);
   --divider: rgb(0 0 0 / 30%);
   --rail-dot: transparent;
-  /* Platinum bezel. */
-  --bezel-outline: #9e9a8e;
-  --bezel-light: #fbfaf6;
-  --bezel-face: #e4e1d8;
-  --bezel-face-dim: #d6d3c9;
-  --bezel-shade: #b3afa3;
-  --bezel-groove: #6f6c62;
+  /* In light, the edge reflection is a faint cool sky. */
+  --edge-glint: rgb(96 140 220 / 70%);
   --selected: #e4e4e7;
 }
 @layer base {

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CommandMenu } from "./components/CommandMenu";
-import { SectionIndex } from "./components/SectionIndex";
+import { DesignLab } from "./components/DesignLab";
+import { MenuBar } from "./components/MenuBar";
 import { MobileNav } from "./components/MobileNav";
 import { BlogSection } from "./components/sections/BlogSection";
 import { ExperienceSection } from "./components/sections/ExperienceSection";
@@ -10,6 +11,9 @@ import { GitHubActivitySection } from "./components/sections/GitHubActivitySecti
 import { HackathonsSection } from "./components/sections/HackathonsSection";
 // import { OpenSourceSection } from "./components/sections/OpenSourceSection";
 import { ProfileHeader } from "./components/sections/ProfileHeader";
+import { AboutSection } from "./components/about/AboutSection";
+import { HelloIntro, shouldPlayIntro } from "./components/intro/HelloIntro";
+import { useMediaQuery } from "./hooks/useMediaQuery";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
 import { SkillsSection } from "./components/sections/SkillsSection";
 import { profile } from "./data/portfolio";
@@ -25,6 +29,14 @@ import { transitionTheme } from "./lib/theme-transition";
 export function App() {
   const [commandsOpen, setCommandsOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  // Desktop is getting the new About me; phones keep their own header for now.
+  const desktop = useMediaQuery("(min-width: 768px)");
+  const [intro, setIntro] = useState(
+    () =>
+      !document.documentElement.classList.contains("blog-return") &&
+      shouldPlayIntro(),
+  );
+  const endIntro = useCallback(() => setIntro(false), []);
   const [surveyPoints, setSurveyPoints] = useState<SurveyPoint[]>([]);
   const surveyTimer = useRef<number | undefined>(undefined);
   const [light, setLight] = useState(() => {
@@ -96,15 +108,22 @@ export function App() {
       <a className="skip-link" href="#experience">
         Skip to experience
       </a>
-      <SectionIndex />
       <MobileNav light={light} onToggleTheme={toggleTheme} />
-      <main className="portfolio-column">
-        <ProfileHeader
-          onOpenCommands={() => setCommandsOpen(true)}
+      {desktop && <DesignLab />}
+      <main id="top" className="portfolio-column">
+        <MenuBar
           light={light}
           onToggleTheme={toggleTheme}
-          onOpenResume={() => setResumeOpen(true)}
+          onOpenCommands={() => setCommandsOpen(true)}
         />
+        {desktop ? (
+          <AboutSection
+            onOpenResume={() => setResumeOpen(true)}
+            onSayHello={() => setIntro(true)}
+          />
+        ) : (
+          <ProfileHeader onOpenResume={() => setResumeOpen(true)} />
+        )}
         <ExperienceSection />
         <ProjectsSection />
         <HackathonsSection />
@@ -136,6 +155,7 @@ export function App() {
         </footer>
       </main>
       <ThemeSurveyPoints points={surveyPoints} />
+      {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu
         open={commandsOpen}
         onClose={() => setCommandsOpen(false)}

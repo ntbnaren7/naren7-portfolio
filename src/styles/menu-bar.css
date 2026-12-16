@@ -1,0 +1,151 @@
+/* Desktop menu bar. Today's Mac: frosted glass, system type, soft rounded
+   highlights, an airy row of extras. The old Macs: a one-bit mark, and a
+   bottom edge in the six colours of the old badge, fading out at both ends
+   over a machined hairline. */
+.menu-bar {
+  --menu-bar-bg: color-mix(in srgb, var(--background) 72%, transparent);
+  --menu-bar-ink: var(--foreground);
+  --menu-bar-hairline: rgb(255 255 255 / 10%);
+  --menu-bar-hover: rgb(255 255 255 / 9%);
+  --menu-bar-current: rgb(255 255 255 / 12%);
+  --menu-bar-spectrum-opacity: 0.85;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  margin-inline: calc(-1 * var(--column-padding));
+  padding-inline: 10px;
+  background: var(--menu-bar-bg);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow:
+    inset 0 -1px 0 var(--menu-bar-hairline),
+    0 10px 24px -18px rgb(0 0 0 / 55%);
+  color: var(--menu-bar-ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+    sans-serif;
+  font-size: 13.5px;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  user-select: none;
+}
+:root[data-theme="light"] .menu-bar {
+  --menu-bar-bg: color-mix(in srgb, var(--background) 74%, transparent);
+  --menu-bar-hairline: rgb(0 0 0 / 9%);
+  --menu-bar-hover: rgb(0 0 0 / 6%);
+  --menu-bar-current: rgb(0 0 0 / 7%);
+  --menu-bar-spectrum-opacity: 0.75;
+  box-shadow:
+    inset 0 -1px 0 var(--menu-bar-hairline),
+    0 10px 24px -18px rgb(0 0 0 / 22%);
+}
+/* The old badge's six colours as a hairline, strongest under the middle. */
+.menu-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    #61bb46 0 16.66%,
+    #fdb827 16.66% 33.33%,
+    #f5821f 33.33% 50%,
+    #e03a3e 50% 66.66%,
+    #963d97 66.66% 83.33%,
+    #009ddc 83.33%
+  );
+  opacity: var(--menu-bar-spectrum-opacity);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+  pointer-events: none;
+}
+.menu-bar a,
+.menu-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding-inline: 10px;
+  border-radius: 7px;
+  color: inherit;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.menu-bar a:hover,
+.menu-bar button:hover {
+  background: var(--menu-bar-hover);
+}
+.menu-bar a:focus-visible,
+.menu-bar button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--menu-bar-ink) 60%, transparent);
+  outline-offset: 0;
+}
+.menu-bar-mark {
+  margin-right: 6px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.menu-bar-mark svg {
+  fill: currentColor;
+}
+.menu-bar-menus {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.menu-bar-menus a {
+  color: color-mix(in srgb, var(--menu-bar-ink) 72%, transparent);
+}
+.menu-bar-menus a:hover,
+.menu-bar-menus a[aria-current="location"] {
+  color: var(--menu-bar-ink);
+}
+.menu-bar-menus a[aria-current="location"] {
+  background: var(--menu-bar-current);
+}
+.menu-bar-extras {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+}
+.menu-bar-extras button {
+  width: 34px;
+  justify-content: center;
+  padding: 0;
+  color: color-mix(in srgb, var(--menu-bar-ink) 85%, transparent);
+}
+.menu-bar-clock {
+  display: inline-flex;
+  gap: 9px;
+  margin-left: 10px;
+  padding-right: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 959px) {
+  .menu-bar-menus a {
+    padding-inline: 7px;
+  }
+  /* Narrow windows keep the time and drop the date. */
+  .menu-bar-clock > :first-child {
+    display: none;
+  }
+}
+/* Phones have their own top bar (MobileNav). */
+@media (max-width: 767px) {
+  .menu-bar {
+    display: none;
+  }
+}

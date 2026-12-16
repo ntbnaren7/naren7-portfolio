@@ -12,33 +12,6 @@
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(.blog-return) .portfolio-column::before,
-  :root:not(.blog-return) .portfolio-column::after {
-    animation: survey-rail 0.65s ease-out both;
-  }
-
-  :root:not(.blog-return) .profile-header::before {
-    animation: survey-rule 0.42s ease-out 0.2s both;
-  }
-
-  :root:not(.blog-return) .profile-header::after {
-    animation: survey-rule 0.42s ease-out 0.35s both;
-  }
-
-  :root:not(.blog-return)
-    :is(
-      .hero-banner,
-      .profile-header > *,
-      .introduction,
-      .section-index,
-      .portfolio-column > .portfolio-section,
-      .portfolio-column > footer
-    ) {
-    animation: content-arrive 0.24s ease-out 0.78s both;
-  }
-}
-
 .theme-survey-points {
   position: fixed;
   inset: 0;
@@ -68,35 +41,5 @@
   to {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.7);
-  }
-}
-
-@keyframes survey-rail {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  99% {
-    clip-path: inset(0 0 calc(100% - 100vh) 0);
-  }
-  to {
-    clip-path: none;
-  }
-}
-
-@keyframes survey-rule {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-
-@keyframes content-arrive {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }

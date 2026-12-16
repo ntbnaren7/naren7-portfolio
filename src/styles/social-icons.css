@@ -1,0 +1,188 @@
+/* Social icons on the profile, in two finishes under review: round glass
+   (the default) or Dock glyphs, chosen by `data-icons` on <html> from the
+   temporary design lab. Both keep the 38px height of the buttons beside
+   them. */
+
+.me-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.me-socials a {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  isolation: isolate;
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.me-socials a .icon {
+  position: relative;
+  display: block;
+}
+
+/* Brand accents, used for glows and hovers. */
+.me-socials a[data-brand="github"] {
+  --accent: #e6edf3;
+}
+.me-socials a[data-brand="twitter"] {
+  --accent: #ffffff;
+}
+.me-socials a[data-brand="linkedin"] {
+  --accent: #4ea4ff;
+}
+.me-socials a[data-brand="discord"] {
+  --accent: #9aa2ff;
+}
+.me-socials a[data-brand="mail"] {
+  --accent: #409cff;
+}
+:root[data-theme="light"] .me-socials a[data-brand="mail"] {
+  --accent: #007aff;
+}
+:root[data-theme="light"] .me-socials a[data-brand="github"] {
+  --accent: #1f2328;
+}
+:root[data-theme="light"] .me-socials a[data-brand="twitter"] {
+  --accent: #000;
+}
+:root[data-theme="light"] .me-socials a[data-brand="linkedin"] {
+  --accent: #0a66c2;
+}
+:root[data-theme="light"] .me-socials a[data-brand="discord"] {
+  --accent: #5865f2;
+}
+
+/* ---------- Dock: bare glyphs that magnify like the Dock ---------- */
+/* Just the marks, in grey. The one under the pointer swells and lifts, its
+   neighbours swell a little, and its name floats above in a frosted tag. */
+:root[data-icons="dock"] .me-socials {
+  gap: 2px;
+  margin-inline: -6px;
+}
+:root[data-icons="dock"] .me-socials a {
+  width: 36px;
+  color: var(--about-grey);
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
+    color 0.2s ease;
+}
+:root[data-icons="dock"] .me-socials a .icon {
+  width: 20px;
+  height: 20px;
+}
+:root[data-icons="dock"] .me-socials a:hover {
+  z-index: 1;
+  color: var(--accent);
+  transform: translateY(-5px) scale(1.42);
+}
+:root[data-icons="dock"] .me-socials a:hover .icon {
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent) 40%, transparent));
+}
+:root[data-icons="dock"] .me-socials a:hover + a,
+:root[data-icons="dock"] .me-socials a:has(+ a:hover) {
+  color: var(--ink);
+  transform: translateY(-2px) scale(1.16);
+}
+:root[data-icons="dock"] .me-socials a::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--peek-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 0 0 1px var(--about-hairline),
+    0 4px 12px rgb(0 0 0 / 25%);
+  color: var(--ink);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 3px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+:root[data-icons="dock"] .me-socials a:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Glass: round Liquid Glass controls ---------- */
+/* Clear glass discs: a frosted body, a bright specular rim on top and a
+   softer one below, a highlight bloom, and a monochrome glyph that takes
+   the brand's colour as the glass warms with it on hover. */
+:root:not([data-icons="dock"]) .me-socials a {
+  border-radius: 50%;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      90% 60% at 50% 0%,
+      rgb(255 255 255 / 16%),
+      transparent 70%
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 12%), rgb(255 255 255 / 4%));
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 45%),
+    inset 0 -1px 0.5px rgb(255 255 255 / 12%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 20%),
+    inset 0 -6px 10px -6px rgb(255 255 255 / 10%),
+    0 8px 18px -8px rgb(0 0 0 / 70%);
+}
+:root:not([data-icons="dock"]) .me-socials a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    60% 60% at 50% 100%,
+    color-mix(in srgb, var(--accent) 38%, transparent),
+    transparent 75%
+  );
+  opacity: 0;
+}
+:root:not([data-icons="dock"]) .me-socials a .icon {
+  width: 17px;
+  height: 17px;
+}
+:root:not([data-icons="dock"]) .me-socials a:hover {
+  color: var(--accent);
+}
+:root:not([data-icons="dock"]) .me-socials a:hover::before {
+  opacity: 1;
+}
+:root:not([data-icons="dock"]) .me-socials a:active {
+  filter: brightness(0.9);
+}
+:root[data-theme="light"]:not([data-icons="dock"]) .me-socials a {
+  background:
+    radial-gradient(90% 60% at 50% 0%, #fff, transparent 70%),
+    linear-gradient(to bottom, rgb(255 255 255 / 90%), rgb(242 242 245 / 80%));
+  box-shadow:
+    inset 0 1px 0.5px #fff,
+    inset 0 0 0 0.5px rgb(0 0 0 / 10%),
+    inset 0 -2px 4px rgb(0 0 0 / 4%),
+    0 1px 2px rgb(0 0 0 / 8%),
+    0 8px 18px -8px rgb(0 0 0 / 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-socials a,
+  .me-socials a::before,
+  .me-socials a::after {
+    transition: none !important;
+  }
+}

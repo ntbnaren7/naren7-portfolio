@@ -1,0 +1,253 @@
+/* The profile's actions. Book a call is a quiet glass key, the same glass as
+   the social discs, and carries the only animation in the row; Resume is
+   the one filled key, a sheet of Apple-blue paper. */
+
+.me-button,
+.me-resume {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.me-button:focus-visible,
+.me-resume:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+.me-button:active {
+  filter: brightness(0.95);
+}
+
+/* ---------- Glass key ---------- */
+.me-button {
+  color: #f5f5f7;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 12%),
+    rgb(255 255 255 / 5%)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 26%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
+    inset 0 -1px 0.5px rgb(255 255 255 / 6%),
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 10px 20px -12px rgb(0 0 0 / 90%);
+}
+.me-button:hover {
+  background-color: rgb(255 255 255 / 6%);
+}
+:root[data-theme="light"] .me-button {
+  color: #1d1d1f;
+  background: linear-gradient(to bottom, #fff, #f5f5f7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 0.5px rgb(0 0 0 / 14%),
+    inset 0 -1px 0 rgb(0 0 0 / 4%),
+    0 1px 2px rgb(0 0 0 / 7%),
+    0 10px 20px -12px rgb(0 0 0 / 30%);
+}
+:root[data-theme="light"] .me-button:hover {
+  background: linear-gradient(to bottom, #fff, #efeff2);
+}
+
+/* ---------- Book a call: the desk calendar ---------- */
+/* A tiny iCal tile, a red band with the month over a white page with the
+   day. On hover it lifts and flips over, then a green tick pops and draws
+   itself on the back; leaving flips it home again. */
+.me-calendar {
+  width: 19px;
+  height: 21px;
+  perspective: 70px;
+}
+.me-calendar-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.55, 1);
+}
+.me-calendar-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 7px 1fr;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #fff 60%, #f2f2f4);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 35%),
+    0 1px 2px rgb(0 0 0 / 35%);
+  color: #1d1d1f;
+  font-family: var(--font-display);
+  text-align: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.me-calendar-back {
+  transform: rotateY(180deg);
+}
+.me-calendar-month {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to bottom, #ff6159, #e0251b);
+  box-shadow: inset 0 -0.5px 0 rgb(0 0 0 / 25%);
+  color: #fff;
+  font-size: 5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.me-calendar-day {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.me-calendar-tick {
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.me-calendar-tick circle {
+  fill: #30c75a;
+  stroke: none;
+  transform: scale(0.4);
+  transform-origin: 7px 7px;
+  opacity: 0;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.15s ease;
+}
+.me-calendar-tick path {
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-dasharray: 8;
+  stroke-dashoffset: 8;
+  transition: stroke-dashoffset 0.25s ease;
+}
+.me-book:hover .me-calendar-card,
+.me-book:focus-visible .me-calendar-card {
+  transform: translateY(-1px) rotateY(180deg);
+}
+.me-book:hover .me-calendar-tick circle,
+.me-book:focus-visible .me-calendar-tick circle {
+  transform: none;
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+.me-book:hover .me-calendar-tick path,
+.me-book:focus-visible .me-calendar-tick path {
+  stroke-dashoffset: 0;
+  transition-delay: 0.45s;
+}
+
+/* ---------- Resume: a sheet of blue paper ---------- */
+/* The sheet is cut to shape with a path (rounded corners, the top right
+   folded over), so its shadow comes from a drop-shadow on the wrapper,
+   which follows the cut. Nothing on it moves. */
+.me-resume-wrap {
+  display: inline-flex;
+  filter: drop-shadow(0 0.5px 0 rgb(0 40 120 / 70%))
+    drop-shadow(0 1px 1.5px rgb(0 40 120 / 35%))
+    drop-shadow(0 8px 12px rgb(10 113 234 / 45%));
+}
+.me-resume {
+  width: 128px;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 6px 0 0;
+  border-radius: 0;
+  color: #fff;
+  clip-path: path(
+    "M10 0H116L128 12V28A10 10 0 0 1 118 38H10A10 10 0 0 1 0 28V10A10 10 0 0 1 10 0Z"
+  );
+  background:
+    /* margin line */
+    linear-gradient(rgb(255 170 190 / 45%), rgb(255 170 190 / 45%)) 14px 0 /
+      1px 100% no-repeat,
+    /* ruled lines */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 9px,
+      rgb(255 255 255 / 11%) 9px 10px
+    ),
+    /* top light */
+    linear-gradient(to bottom, rgb(255 255 255 / 22%), transparent 55%),
+    linear-gradient(to bottom, #2b8cff, #0a6fe6);
+  text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
+  transition: none;
+}
+/* The folded corner: the paper's paler underside, with a soft crease. */
+.me-resume::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(
+    225deg,
+    transparent 50%,
+    #cfe3ff 50%,
+    #9cc6ff 80%,
+    #7fb3ff
+  );
+  box-shadow: -1px 1px 2px rgb(0 30 90 / 35%);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  border-bottom-left-radius: 2px;
+}
+.me-resume:hover {
+  filter: brightness(1.06);
+}
+.me-resume:active {
+  transform: none;
+  filter: brightness(0.95);
+}
+.me-resume-tag {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 20%);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 30%);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-shadow: none;
+}
+.me-resume:focus-visible {
+  outline: none;
+}
+.me-resume-wrap:has(.me-resume:focus-visible) {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-calendar-card,
+  .me-calendar-tick circle,
+  .me-calendar-tick path {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,148 @@
+/* Entry animation: hello in a few languages, each in its own script and set in
+   Apple's system faces where they exist (SF Pro, Tamil Sangam MN, Kohinoor
+   Devanagari), falling back to the platform's own font elsewhere. */
+:root.intro-playing {
+  overflow: hidden;
+}
+
+.hello-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: default;
+  user-select: none;
+}
+
+.hello-intro[data-leaving="slow"] {
+  animation: hello-intro-leave 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.hello-intro[data-leaving="fast"] {
+  animation: hello-intro-leave 360ms ease-out forwards;
+}
+
+/* Every word sits in the same cell, so a new one writes in exactly where
+   the last is dissolving. */
+.hello-intro-stage {
+  display: grid;
+  place-items: center;
+}
+.hello-intro-stage > * {
+  grid-area: 1 / 1;
+}
+
+.hello-intro-word {
+  margin: 0;
+  padding: 0 0.12em 0.12em;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue",
+    "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(38px, 8vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  white-space: nowrap;
+  /* Reveal from the first letter: a soft-edged mask slides off to the right. */
+  -webkit-mask-image: linear-gradient(90deg, #000 33.3%, transparent 66.6%);
+  mask-image: linear-gradient(90deg, #000 33.3%, transparent 66.6%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: hello-intro-reveal var(--reveal) cubic-bezier(0.65, 0, 0.35, 1)
+    both;
+}
+
+.hello-intro-word:lang(ta) {
+  font-family:
+    "Tamil Sangam MN", "InaiMathi", "Nirmala UI", "Noto Sans Tamil",
+    sans-serif;
+  font-size: clamp(32px, 6.8vw, 74px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hello-intro-word:lang(hi) {
+  font-family:
+    "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI",
+    "Noto Sans Devanagari", sans-serif;
+  font-size: clamp(34px, 7.2vw, 76px);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.hello-intro-word[data-out] {
+  animation: hello-intro-dissolve var(--dissolve) cubic-bezier(0.4, 0, 0.6, 1)
+    forwards;
+}
+
+.hello-intro-hint {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--muted-foreground, #8e8e93);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  animation: hello-intro-hint 600ms ease-out 1.4s forwards;
+}
+
+.hello-intro-hint-tap {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hello-intro-hint-key {
+    display: none;
+  }
+  .hello-intro-hint-tap {
+    display: inline;
+  }
+}
+
+@keyframes hello-intro-reveal {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    filter: blur(12px);
+    transform: translateY(0.06em) scale(0.985);
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes hello-intro-dissolve {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.97);
+  }
+}
+
+@keyframes hello-intro-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes hello-intro-hint {
+  to {
+    opacity: 1;
+  }
+}
