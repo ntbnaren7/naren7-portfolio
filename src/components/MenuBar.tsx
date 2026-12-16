@@ -1,3 +1,4 @@
+import { playSound } from "../lib/sounds";
 import { useEffect, useState } from "react";
 import { sections } from "../data/portfolio";
 import { pinActiveSection, useActiveSection } from "../hooks/useActiveSection";
@@ -77,7 +78,11 @@ export function MenuBar({
           <a
             key={id}
             href={`#${id}`}
-            onClick={() => pinActiveSection(id)}
+            onMouseEnter={() => playSound("tick")}
+            onClick={() => {
+              playSound("click");
+              pinActiveSection(id);
+            }}
             aria-current={active === id ? "location" : undefined}
           >
             {label}
@@ -87,7 +92,10 @@ export function MenuBar({
       <div className="menu-bar-extras">
         <button
           type="button"
-          onClick={onOpenCommands}
+          onClick={() => {
+            playSound("click");
+            onOpenCommands();
+          }}
           aria-label="Open command menu"
           aria-keyshortcuts="Meta+K Control+K"
           title="Search (⌘K)"
@@ -96,7 +104,10 @@ export function MenuBar({
         </button>
         <button
           type="button"
-          onClick={onToggleTheme}
+          onClick={() => {
+            playSound("pop");
+            onToggleTheme();
+          }}
           aria-label={`Switch to ${light ? "dark" : "light"} theme`}
         >
           {light ? (

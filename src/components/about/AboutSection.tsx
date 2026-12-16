@@ -1,4 +1,11 @@
-import { useState, type SyntheticEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type SyntheticEvent,
+} from "react";
 import type { IconType } from "react-icons";
 import { FaDiscord, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -8,6 +15,12 @@ import { useMinuteClock } from "./content";
 import { BookCallButton, ResumeButton } from "./ActionButtons";
 import { RenameRole } from "./RenameRole";
 import { useRootData } from "../../hooks/useRootData";
+import {
+  playSound,
+  setSoundEnabled,
+  soundEnabled,
+  subscribeSound,
+} from "../../lib/sounds";
 import "../../styles/about.css";
 import "../../styles/social-icons.css";
 
@@ -212,7 +225,41 @@ function HelloSticker() {
   );
 }
 
+function ZapIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.5 2.5 4.5 13.8h6.3l-1.1 7.7 9-11.3h-6.3z" />
+    </svg>
+  );
+}
+
+function SpeakerIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
+      {on ? (
+        <>
+          <path d="M15 9.2a4 4 0 0 1 0 5.6" />
+          <path d="M18 6.4a8 8 0 0 1 0 11.2" />
+        </>
+      ) : (
+        <path d="m15.5 9.5 5 5m0-5-5 5" />
+      )}
+    </svg>
+  );
+}
+
 // A missing image shows nothing rather than the browser's broken-image icon.
+// What the little screen types out; each time the lightning boots it, it
+// shows the next set. Lines stay short enough for a 112px screen.
+const screenLines = [
+  ["dream.", "design.", "ship."],
+  ["made to", "make things."],
+  ["curious", "by design."],
+  ["wired to", "wonder."],
+  ["less talk,", "more ship."],
+];
+
 const banners = ["megacity", "liquid-sunset", "taillight"];
 
 const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -241,6 +288,29 @@ export function AboutSection({
   const pinned = useRootData("banner");
   const banner = pinned && pinned !== "random" ? pinned : drawn;
 
+  // The lightning button shocks the profile picture: it collapses like a
+  // tube switching off and a tiny green screen boots in its place; pressed
+  // again, the photo returns. The banner is never touched. `zapping` runs the
+  // effect and the picture swaps at the moment the tube is a single dot.
+  const [crt, setCrt] = useState(false);
+  const [phrase, setPhrase] = useState(-1);
+  const [zapping, setZapping] = useState(false);
+  const timers = useRef<number[]>([]);
+  const sound = useSyncExternalStore(subscribeSound, soundEnabled);
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+  const zap = () => {
+    if (zapping) return;
+    setZapping(true);
+    playSound("zap");
+    timers.current.push(
+      window.setTimeout(() => {
+        setCrt((on) => !on);
+        if (!crt) setPhrase((n) => (n + 1) % screenLines.length);
+      }, 575),
+      window.setTimeout(() => setZapping(false), 1180),
+    );
+  };
+
   return (
     <section className="about me" aria-label="About me">
       <div className="me-top">
@@ -259,7 +329,10 @@ export function AboutSection({
         <button
           type="button"
           className="me-sticker"
-          onClick={onSayHello}
+          onClick={() => {
+            playSound("pop");
+            onSayHello();
+          }}
           aria-label="Say hello again"
           title="Say hello again"
         >
@@ -268,7 +341,42 @@ export function AboutSection({
       </div>
 
       <div className="me-body">
-        <div className="me-avatar">
+        <div className="me-controls">
+          <button
+            type="button"
+            className="me-control"
+            onClick={zap}
+            aria-pressed={crt}
+            aria-label="Zap the profile picture"
+            title="Zap"
+          >
+            <ZapIcon />
+          </button>
+          <button
+            type="button"
+            className="me-control"
+            onClick={() => {
+              const next = !sound;
+              if (next) setSoundEnabled(true);
+              playSound(next ? "on" : "off");
+              if (!next) setSoundEnabled(false);
+            }}
+            aria-pressed={sound}
+            aria-label={sound ? "Mute sounds" : "Turn sounds on"}
+            title={sound ? "Sound on" : "Sound off"}
+          >
+            <SpeakerIcon on={sound} />
+          </button>
+        </div>
+        <p className="me-status">
+          <span className="me-status-dot" aria-hidden="true" />
+          Open to work
+        </p>
+        <div
+          className="me-avatar"
+          data-crt={crt || undefined}
+          data-zap={zapping || undefined}
+        >
           <svg
             className="me-avatar-glint"
             viewBox="0 0 10 10"
@@ -276,14 +384,43 @@ export function AboutSection({
           >
             <path d="M5 0C5.4 3.4 6.6 4.6 10 5 6.6 5.4 5.4 6.6 5 10 4.6 6.6 3.4 5.4 0 5 3.4 4.6 4.6 3.4 5 0Z" />
           </svg>
-          <img
-            src={profile.avatar}
-            alt={`${socialOwner.name}’s profile picture`}
-            width={320}
-            height={320}
-            fetchPriority="high"
-            onError={hideBroken}
-          />
+          <svg
+            className="me-avatar-arcs"
+            viewBox="0 0 112 112"
+            aria-hidden="true"
+          >
+            <path d="M-10 10 -2 16 -9 24 1 29" />
+            <path d="M44 -10 50 -2 43 4 51 9" />
+            <path d="M122 18 114 24 121 32 111 37" />
+            <path d="M121 102 111 96 117 88 107 84" />
+            <path d="M68 122 62 114 69 108 61 103" />
+            <path d="M-9 96 1 91 -5 83 5 79" />
+          </svg>
+          <div className="me-avatar-face">
+            <img
+              src={profile.avatar}
+              alt={`${socialOwner.name}’s profile picture`}
+              width={320}
+              height={320}
+              fetchPriority="high"
+              onError={hideBroken}
+            />
+            <div className="me-avatar-screen" key={phrase} aria-hidden="true">
+              {(screenLines[phrase] ?? []).map((line, at, all) => (
+                <span
+                  key={line}
+                  style={
+                    {
+                      "--n": line.length + (at === all.length - 1 ? 1 : 0),
+                      "--at": `${0.45 + at * 0.5}s`,
+                    } as CSSProperties
+                  }
+                >
+                  {line}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <h1 className="me-name">

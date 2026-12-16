@@ -78,8 +78,11 @@
   object-position: 50% 22%;
 }
 /* ---------- Profile ---------- */
+/* Starts where the sections below start, so the page has one left edge. */
 .me-body {
-  padding: 0 24px;
+  position: relative;
+  display: flow-root;
+  padding: 0;
 }
 /* The profile picture sits over the banner's lower edge in a polished
    silver frame: a chrome ring whose bands of light run round it, with a
@@ -96,7 +99,7 @@
   position: relative;
   width: 112px;
   height: 112px;
-  margin: -46px 0 0 calc(-1 * var(--frame));
+  margin: -46px 0 0 calc(24px - var(--frame));
   padding: var(--frame);
   border-radius: 0;
   background:
@@ -254,7 +257,7 @@
 .me-sticker {
   position: absolute;
   z-index: 2;
-  right: 22px;
+  right: 150px;
   bottom: -30px;
   padding: 0;
   border: 0;
@@ -301,4 +304,339 @@
   .me-rename-caret {
     animation: none;
   }
+}
+
+/* ---------- Banner controls: zap and sound ---------- */
+.me-controls {
+  position: absolute;
+  z-index: 3;
+  /* Beside the profile picture, on the same line as the Open to work pill. */
+  left: calc(24px - var(--frame) + 112px + 14px);
+  top: 14px;
+  display: flex;
+  gap: 8px;
+}
+.me-control {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--about-card);
+  box-shadow: inset 0 0 0 1px var(--about-hairline);
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  cursor: pointer;
+}
+.me-control:hover,
+.me-control[aria-pressed="true"] {
+  color: var(--ink);
+}
+.me-control svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.me-control:first-child svg {
+  fill: currentColor;
+  stroke-width: 1.2;
+}
+.me-control:first-child[aria-pressed="true"] {
+  color: #7dff9c;
+  box-shadow:
+    inset 0 0 0 1px rgb(125 255 156 / 45%),
+    0 0 14px rgb(90 255 130 / 30%);
+}
+
+/* ---------- Open to work ---------- */
+.me-status {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--about-card);
+  box-shadow: inset 0 0 0 1px var(--about-hairline);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+.me-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow:
+    0 0 0 2px rgb(48 209 88 / 22%),
+    0 0 8px rgb(48 209 88 / 70%);
+}
+
+/* ---------- Zap: the profile picture boots into a tiny screen ---------- */
+/* Only the profile picture takes part; the banner is never touched. The
+   lightning crackles around the frame, the picture collapses to a bright
+   line and then a dot like a tube switching off, and a small green-phosphor
+   screen switches on in its place and types out a few lines. */
+.me-avatar-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.me-avatar-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 0 0 10px 11px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 32%) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(110% 100% at 50% 40%, #0b2a15, #020a05 78%);
+  box-shadow: inset 0 0 22px rgb(0 0 0 / 85%);
+  color: #62ff94;
+  font:
+    700 12px/1.25 ui-monospace,
+    "SF Mono",
+    Menlo,
+    monospace;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 0 5px rgb(98 255 148 / 70%),
+    0 0 12px rgb(60 255 120 / 35%);
+  opacity: 0;
+  visibility: hidden;
+}
+/* The glass: a faint reflection across the top-left of the screen. */
+.me-avatar-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgb(255 255 255 / 14%), transparent 38%);
+  pointer-events: none;
+}
+.me-avatar-screen > span {
+  display: block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* The last line ends in a block cursor. */
+.me-avatar-screen > span:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: me-caret 1s steps(1) infinite;
+}
+.me-avatar[data-crt] .me-avatar-screen {
+  opacity: 1;
+  visibility: visible;
+}
+.me-avatar[data-crt] .me-avatar-face > img {
+  visibility: hidden;
+}
+.me-avatar[data-crt] .me-avatar-screen > span {
+  width: calc(var(--n) * 1ch);
+  animation: me-type calc(var(--n) * 55ms) steps(var(--n)) both;
+  animation-delay: var(--at);
+}
+@keyframes me-type {
+  from {
+    width: 0;
+  }
+}
+@keyframes me-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Lightning arcs that flash off the frame's edges and corners. */
+.me-avatar-arcs {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linejoin: miter;
+  filter: drop-shadow(0 0 2px #bcd8ff) drop-shadow(0 0 7px #3d7bff);
+  opacity: 0;
+  pointer-events: none;
+}
+.me-avatar[data-zap] .me-avatar-arcs {
+  animation: me-arcs 1.15s linear both;
+}
+.me-avatar[data-zap] .me-avatar-arcs path:nth-child(even) {
+  animation: me-arcs-alt 1.15s linear both;
+}
+.me-avatar[data-zap] {
+  animation: me-zap-frame 1.15s linear both;
+}
+.me-avatar[data-zap] .me-avatar-face {
+  animation: me-tube 1.15s linear both;
+}
+@keyframes me-arcs {
+  0%,
+  3% {
+    opacity: 0;
+  }
+  4%,
+  9% {
+    opacity: 1;
+  }
+  10%,
+  13% {
+    opacity: 0;
+  }
+  14%,
+  19% {
+    opacity: 1;
+  }
+  21%,
+  23% {
+    opacity: 0;
+  }
+  24%,
+  27% {
+    opacity: 1;
+  }
+  29%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes me-arcs-alt {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  9%,
+  12% {
+    opacity: 1;
+  }
+  13%,
+  16% {
+    opacity: 0;
+  }
+  17%,
+  22% {
+    opacity: 1;
+  }
+  23%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes me-zap-frame {
+  0%,
+  100% {
+    filter: none;
+  }
+  3%,
+  30% {
+    filter: drop-shadow(0 0 5px #bcd8ff) drop-shadow(0 0 16px #3d7bff);
+  }
+  38%,
+  56% {
+    filter: drop-shadow(0 0 4px #7fb4ff);
+  }
+  70% {
+    filter: drop-shadow(0 0 10px rgb(98 255 148 / 55%));
+  }
+}
+@keyframes me-tube {
+  0%,
+  3% {
+    transform: none;
+    filter: none;
+  }
+  6% {
+    transform: translateX(-2px);
+    filter: brightness(2.2) contrast(1.2);
+  }
+  10% {
+    transform: translateX(2px) skewX(2deg);
+    filter: brightness(0.6);
+  }
+  16% {
+    transform: translateX(-1px);
+    filter: brightness(1.8) hue-rotate(40deg);
+  }
+  24% {
+    transform: none;
+    filter: brightness(1.2);
+  }
+  /* Collapse to a bright line, then to a dot. */
+  32% {
+    transform: scale(1, 0.92);
+    filter: brightness(1.8);
+  }
+  40% {
+    transform: scale(1.03, 0.035);
+    filter: brightness(7);
+  }
+  46% {
+    transform: scale(1.03, 0.035);
+    filter: brightness(7);
+  }
+  52% {
+    transform: scale(0.03, 0.035);
+    filter: brightness(10);
+  }
+  /* And back up again, the new picture blooming open. */
+  58% {
+    transform: scale(0.03, 0.035);
+    filter: brightness(10);
+  }
+  68% {
+    transform: scale(1.03, 0.035);
+    filter: brightness(6);
+  }
+  84% {
+    transform: scale(1.01, 1.03);
+    filter: brightness(2);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .me-avatar[data-zap],
+  .me-avatar[data-zap] .me-avatar-face,
+  .me-avatar[data-zap] .me-avatar-arcs,
+  .me-avatar[data-zap] .me-avatar-arcs path {
+    animation: none;
+  }
+  .me-avatar[data-crt] .me-avatar-screen > span {
+    animation: none;
+  }
+}
+
+/* Design lab: the hello sticker can be switched off. */
+:root[data-sticker="off"] .me-sticker {
+  display: none;
 }

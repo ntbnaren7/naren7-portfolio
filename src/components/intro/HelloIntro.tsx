@@ -1,10 +1,12 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
+import { playSound } from "../../lib/sounds";
 import "../../styles/hello-intro.css";
 
 // Each greeting is set in its own script, spelled with its own marks (the
@@ -45,15 +47,78 @@ export function shouldPlayIntro() {
   }
 }
 
+/**
+ * How far to nudge a word so the ink itself, not its line box, sits in the
+ * exact centre of the screen. Each script's font has its own ascent, descent
+ * and side bearings, so centring the line box leaves some words a few pixels
+ * off. The offsets are measured once from the real glyph outlines and applied
+ * as the element's `translate`, leaving `transform` free for the reveal.
+ */
+function centreOffsets(overlay: HTMLElement) {
+  const offsets: Record<string, { dx: number; dy: number }> = {};
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return offsets;
+  for (const word of greetings) {
+    const probe = document.createElement("p");
+    probe.className = "hello-intro-word";
+    probe.lang = word.lang;
+    probe.textContent = word.text;
+    probe.style.cssText = "position:absolute;visibility:hidden;animation:none";
+    overlay.appendChild(probe);
+    const style = getComputedStyle(probe);
+    const size = parseFloat(style.fontSize);
+    ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const spacing = parseFloat(style.letterSpacing) || 0;
+    if ("letterSpacing" in ctx) {
+      (
+        ctx as CanvasRenderingContext2D & { letterSpacing: string }
+      ).letterSpacing = `${spacing}px`;
+    }
+    const rtl = word.lang === "ar";
+    ctx.direction = rtl ? "rtl" : "ltr";
+    ctx.textAlign = rtl ? "right" : "left";
+    const m = ctx.measureText(word.text);
+    overlay.removeChild(probe);
+
+    // Vertical: the box is line-height 1.25 plus 0.12em of bottom padding,
+    // centred on the screen. The baseline sits where the font's own ascent
+    // and descent put it within that line.
+    const lineHeight = size * 1.25;
+    const boxHeight = lineHeight + size * 0.12;
+    const baseline =
+      -boxHeight / 2 +
+      (lineHeight - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 +
+      m.fontBoundingBoxAscent;
+    const inkCentreY =
+      baseline + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
+    // Horizontal: the advance (which carries the trailing letter-spacing) is
+    // what the browser centres, so the ink's own centre is measured against
+    // it. Right-to-left text starts at the right edge of its advance.
+    const inkMid = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const dx = rtl ? -(m.width / 2 + inkMid) : -(inkMid - m.width / 2);
+    offsets[word.text] = { dx, dy: -inkCentreY };
+  }
+  return offsets;
+}
+
 export function HelloIntro({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<"slow" | "fast">();
   const leftRef = useRef(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [offsets, setOffsets] = useState<
+    Record<string, { dx: number; dy: number }>
+  >({});
+
+  useLayoutEffect(() => {
+    if (overlayRef.current) setOffsets(centreOffsets(overlayRef.current));
+  }, []);
 
   const leave = useCallback(
     (speed: "slow" | "fast") => {
       if (leftRef.current) return;
       leftRef.current = true;
+      if (speed === "slow") playSound("chime");
       setLeaving(speed);
       window.setTimeout(onDone, speed === "fast" ? skipMs : leaveMs);
     },
@@ -70,6 +135,11 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
     root.classList.add("intro-playing");
     return () => root.classList.remove("intro-playing");
   }, []);
+
+  // A tick for each greeting, a little higher every time as they speed up.
+  useEffect(() => {
+    playSound("tick", 1 + index * 0.07);
+  }, [index]);
 
   useEffect(() => {
     if (leaving) return;
@@ -108,7 +178,12 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
     .map((word, at) => ({ word, at }))
     .filter(({ at }) => at === index || at === index - 1);
   return (
-    <div className="hello-intro" data-leaving={leaving} aria-hidden="true">
+    <div
+      ref={overlayRef}
+      className="hello-intro"
+      data-leaving={leaving}
+      aria-hidden="true"
+    >
       <div className="hello-intro-stage">
         {shown.map(({ word, at }) => (
           <p
@@ -120,6 +195,9 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
             style={
               {
                 "--reveal": `${word.reveal}ms`,
+                translate: offsets[word.text]
+                  ? `${offsets[word.text].dx}px ${offsets[word.text].dy}px`
+                  : undefined,
                 // Dissolve over most of the next word's writing.
                 "--dissolve": `${Math.round((greetings[at + 1]?.reveal ?? 0) * 0.75)}ms`,
               } as CSSProperties

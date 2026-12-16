@@ -1,3 +1,4 @@
+import { playSound } from "../../lib/sounds";
 import { profile } from "../../data/portfolio";
 import { timeZone } from "./content";
 import "../../styles/action-buttons.css";
@@ -22,6 +23,7 @@ export function BookCallButton({ now }: { now: Date }) {
     <a
       className="me-button me-book"
       href={profile.bookingUrl}
+      onClick={() => playSound("click")}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -56,7 +58,10 @@ export function ResumeButton({ onOpen }: { onOpen: () => void }) {
       <button
         type="button"
         className="me-resume"
-        onClick={onOpen}
+        onClick={() => {
+          playSound("click");
+          onOpen();
+        }}
         aria-haspopup="dialog"
         aria-controls="resume-preview"
       >
