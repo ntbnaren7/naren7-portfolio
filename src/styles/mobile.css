@@ -666,7 +666,9 @@
     width: 100%;
   }
   .bd-toc .bd-popular-slot {
-    display: inline-flex;
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-end;
     margin-left: auto;
   }
 }

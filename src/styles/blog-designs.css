@@ -8,7 +8,7 @@
   font-size: 12px;
 }
 /* The separator is a small four-point star. */
-.bd-meta i {
+.bd-meta > i {
   width: 9px;
   height: 9px;
   background: var(--subtle);
