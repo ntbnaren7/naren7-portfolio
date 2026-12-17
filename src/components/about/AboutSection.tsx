@@ -242,7 +242,7 @@ function Poster({ lines }: { lines: string[] }) {
 const screenLines = [
   ["i turn", "“what if”", "into “live.”"],
   ["i build the", "thing that", "wasn’t there."],
-  ["born in", "Madurai.", "built for", "the world."],
+  ["built for", "the world."],
   ["a kid with", "a laptop and", "no plan b."],
   ["ideas find", "me. i give", "them a home."],
 ];
