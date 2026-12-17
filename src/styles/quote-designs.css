@@ -96,7 +96,7 @@
 .qd-bezel {
   --bz-fill: #0b0b0d;
   padding: 3px;
-  border-radius: 16px;
+  border-radius: 0;
   background: conic-gradient(
     from 200deg,
     #fbfbfd,
@@ -119,8 +119,8 @@
 .qd-bezel-in {
   position: relative;
   overflow: hidden;
-  padding: 34px 40px 34px;
-  border-radius: 13px;
+  padding: 34px 40px 20px;
+  border-radius: 0;
   background:
     repeating-linear-gradient(
       to bottom,
@@ -158,7 +158,12 @@
 .qd-bezel figcaption {
   margin-top: 22px;
   color: var(--muted);
-  font-size: 20px;
+  font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 600;
+  /* Instrument Serif has one weight, so the semi bold is drawn with a stroke. */
+  -webkit-text-stroke: 0.6px currentColor;
   line-height: 1;
   letter-spacing: -0.01em;
   text-align: right;
