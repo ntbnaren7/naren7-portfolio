@@ -25,6 +25,7 @@ export const hackathonHosts: HackathonHost[] = [
     name: "Cerebral Valley",
     logo: "/images/hackathons/hosts/cerebral-valley.svg",
     showName: true,
+    whiteOnly: true,
     height: 24,
   },
   {

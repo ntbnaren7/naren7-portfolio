@@ -1,0 +1,110 @@
+/* The desktop footer. */
+.sf {
+  display: none;
+}
+@media (min-width: 768px) {
+  .sf {
+    display: block;
+    padding-top: 40px;
+  }
+  .sf ~ .footer-dots {
+    height: 60px;
+  }
+}
+.sf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  padding: 0 4px 36px;
+}
+.sf-say p {
+  max-width: 260px;
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.sf-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sf-key:hover {
+  filter: brightness(1.06);
+  color: #fff;
+}
+.sf-cols {
+  display: flex;
+  gap: 0;
+}
+.sf-cols > div {
+  min-width: 140px;
+  padding: 0 26px;
+  border-left: 1px solid var(--border);
+}
+.sf-cols h3 {
+  margin: 0 0 12px;
+  color: var(--subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sf-cols ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sf-cols a {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sf-cols a:hover {
+  color: var(--foreground);
+}
+.sf-mark {
+  overflow: hidden;
+  height: 150px;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--foreground) 22%, transparent),
+    transparent 85%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: 230px;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  text-align: center;
+  user-select: none;
+}
+.sf-base {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 4px 4px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
