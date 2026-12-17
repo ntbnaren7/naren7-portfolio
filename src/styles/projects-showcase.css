@@ -437,6 +437,12 @@
 .pj-mac:not(.gh-mac) .pj-mac-info {
   padding: 14px 14px 2px;
 }
+/* Edge to edge: the bezel meets the window's top corners square; only the
+   bottom corners are rounded. */
+:root:not([data-pbezel="inset"]) .pj-mac:not(.gh-mac) {
+  border-radius: 0 0 10px 10px;
+}
+
 /* Design lab, `data-pbezel="inset"`: the first version, the bezel as a rounded
    frame around the screenshot with the window showing around it, so it does
    not touch the corners. */

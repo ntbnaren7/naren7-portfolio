@@ -7,11 +7,21 @@
   color: var(--muted);
   font-size: 12px;
 }
+/* The separator is a small four-point star. */
 .bd-meta i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
   background: var(--subtle);
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
 }
 .bd-likes {
   display: inline-flex;

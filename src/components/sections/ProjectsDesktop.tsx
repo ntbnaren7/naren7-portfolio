@@ -31,14 +31,6 @@ export function ProjectsDesktop() {
           const detail = projectDetails[project.name];
           return (
             <article key={project.name} className="pj-mac">
-              <div className="pj-mac-bar">
-                <div className="pj-mac-lights" aria-hidden="true">
-                  <i className="pj-light pj-light-red" />
-                  <i className="pj-light pj-light-yellow" />
-                  <i className="pj-light pj-light-green" />
-                </div>
-                <span className="pj-mac-title">{project.name}</span>
-              </div>
               <div className="pj-mac-body">
                 <div className="pj-mac-shot">
                   <img

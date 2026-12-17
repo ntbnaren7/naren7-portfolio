@@ -59,16 +59,6 @@ export function GitHubCard({ mac = false }: { mac?: boolean }) {
 
   return (
     <article className={mac ? "pj-mac gh-mac" : "gh-card"}>
-      {mac && (
-        <div className="pj-mac-bar">
-          <div className="pj-mac-lights" aria-hidden="true">
-            <i className="pj-light pj-light-red" />
-            <i className="pj-light pj-light-yellow" />
-            <i className="pj-light pj-light-green" />
-          </div>
-          <span className="pj-mac-title">GitHub</span>
-        </div>
-      )}
       <div className="gh-panel">
         <div className="gh-bar">
           <span className="gh-bar-title">
