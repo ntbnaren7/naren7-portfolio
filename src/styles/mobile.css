@@ -269,18 +269,19 @@
 
   /* ---------- Skills: the desktop marquee, scaled down ---------- */
   .sk-mq-row {
-    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-block: 0;
+    padding-block: 8px 0;
   }
   .sk-mq-row h3 {
-    padding-right: 6px;
-    font-size: 8.5px;
-    letter-spacing: 0.05em;
+    padding: 0;
+    border-right: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
     line-height: 1.25;
   }
   .sk-mq-lane {
-    padding-block: 9px;
+    padding-block: 6px 9px;
   }
   .sk-mq-set {
     gap: 5px;
