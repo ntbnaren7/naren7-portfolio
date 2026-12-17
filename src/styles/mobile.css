@@ -347,3 +347,32 @@
     font-size: 10.5px;
   }
 }
+
+/* Projects: on phones the GitHub card is just a centred "View my GitHub" button. */
+@media (max-width: 767px) {
+  :root :is(.gh-card, .gh-mac) {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  :root :is(.gh-card, .gh-mac) .gh-panel {
+    min-height: 0;
+    width: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  :root :is(.gh-card, .gh-mac) :is(.gh-bar, .gh-repos, .gh-note) {
+    display: none;
+  }
+  :root :is(.gh-card, .gh-mac) .gh-foot {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
