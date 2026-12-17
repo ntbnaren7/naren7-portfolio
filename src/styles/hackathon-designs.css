@@ -66,263 +66,6 @@
   flex: none;
 }
 
-/* ---------- Design 1: boarding passes ---------- */
-.hackathon-reel:has(.hk-tickets) {
-  --row: 78px;
-}
-.hk-tickets {
-  display: block;
-}
-.hk-row {
-  margin: 0;
-  padding: 5px 0;
-  font: inherit;
-}
-.hk-ticket {
-  --notch: var(--page, #000);
-  position: relative;
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  height: 100%;
-  padding: 0 0 0 14px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 7%),
-    rgb(255 255 255 / 3.5%)
-  );
-  box-shadow:
-    inset 0 0 0 1px var(--about-hairline),
-    inset 0 1px 0 rgb(255 255 255 / 8%);
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-:root[data-theme="light"] .hk-ticket {
-  background: linear-gradient(180deg, rgb(0 0 0 / 3.5%), rgb(0 0 0 / 5.5%));
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
-}
-.hk-ticket:hover {
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 10%),
-    rgb(255 255 255 / 5%)
-  );
-}
-:root[data-theme="light"] .hk-ticket:hover {
-  background: linear-gradient(180deg, rgb(0 0 0 / 5%), rgb(0 0 0 / 7.5%));
-}
-.hk-ticket:focus-visible {
-  outline: 2px solid var(--glow);
-  outline-offset: 2px;
-}
-.hk-ticket-mark {
-  width: 56px;
-  height: 100%;
-}
-.hk-ticket-body {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.hk-ticket-name {
-  overflow: hidden;
-  font-size: 15px;
-  font-weight: 620;
-  letter-spacing: -0.012em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hk-ticket-sub {
-  overflow: hidden;
-  color: var(--about-grey, #86868b);
-  font-size: 12.5px;
-  font-weight: 520;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hk-ticket-sub i {
-  font-style: normal;
-}
-/* The tear line: a dashed perforation with a notch cut at each end. */
-.hk-ticket-stub {
-  position: relative;
-  display: grid;
-  align-self: stretch;
-  place-items: center;
-  width: 104px;
-  border-left: 1.5px dashed rgb(255 255 255 / 20%);
-}
-:root[data-theme="light"] .hk-ticket-stub {
-  border-left-color: rgb(0 0 0 / 22%);
-}
-.hk-ticket-stub::before,
-.hk-ticket-stub::after {
-  content: "";
-  position: absolute;
-  left: -8.5px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--background, #000);
-  box-shadow: inset 0 0 0 1px var(--about-hairline);
-}
-.hk-ticket-stub::before {
-  top: -8px;
-  clip-path: inset(50% 0 0 0);
-}
-.hk-ticket-stub::after {
-  bottom: -8px;
-  clip-path: inset(0 0 50% 0);
-}
-.hk-stamp {
-  padding: 4px 9px;
-  border: 1.5px solid currentColor;
-  border-radius: 7px;
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.6;
-  transform: rotate(-4deg);
-}
-[data-kind="win"] .hk-stamp {
-  color: #b6e83c;
-  opacity: 1;
-}
-[data-kind="runner-up"] .hk-stamp {
-  color: #ffd60a;
-  opacity: 1;
-}
-[data-kind="top"] .hk-stamp {
-  color: #22d3ff;
-  opacity: 1;
-}
-:root[data-theme="light"] [data-kind="win"] .hk-stamp {
-  color: #4f8a00;
-}
-:root[data-theme="light"] [data-kind="runner-up"] .hk-stamp {
-  color: #b58900;
-}
-:root[data-theme="light"] [data-kind="top"] .hk-stamp {
-  color: #0a84b8;
-}
-
-/* ---------- Design 3: retro tickets ----------
-   Retro in its shape, not its colour: a classic Macintosh window in the same
-   greys as the rest of the site. A hard one-pixel frame with a pixel-offset
-   shadow, a pinstriped title strip on the left edge, and a stub dithered like a one-bit screen. */
-.hk-row:has(.hk-ticket[data-retro]),
-.hk-tickets[data-retro] .hk-row {
-  padding: 6px 4px 7px 0;
-}
-.hk-tickets[data-retro] .hk-ticket {
-  overflow: hidden;
-  padding-left: 22px;
-  border-radius: 5px;
-  background: var(--background, #000);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 55%),
-    3px 3px 0 rgb(255 255 255 / 18%);
-}
-:root[data-theme="light"] .hk-tickets[data-retro] .hk-ticket {
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 80%),
-    3px 3px 0 rgb(0 0 0 / 16%);
-}
-.hk-tickets[data-retro] .hk-ticket:hover {
-  background: var(--background, #000);
-}
-:root[data-theme="light"] .hk-tickets[data-retro] .hk-ticket:hover {
-  background: #fff;
-}
-/* The title strip: the horizontal pinstripes of a classic window bar. */
-.hk-tickets[data-retro] .hk-ticket::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 14px;
-  border-right: 1px solid rgb(255 255 255 / 55%);
-  background: repeating-linear-gradient(
-    180deg,
-    rgb(255 255 255 / 50%) 0 1px,
-    transparent 1px 3px
-  );
-}
-:root[data-theme="light"] .hk-tickets[data-retro] .hk-ticket::before {
-  border-right-color: rgb(0 0 0 / 80%);
-  background: repeating-linear-gradient(
-    180deg,
-    rgb(0 0 0 / 60%) 0 1px,
-    transparent 1px 3px
-  );
-}
-.hk-tickets[data-retro] .hk-ticket-body {
-  gap: 4px;
-}
-.hk-tickets[data-retro] .hk-ticket-mark {
-  border-radius: 3px;
-}
-.hk-tickets[data-retro] .hk-ticket-stub {
-  width: 112px;
-  border-left: 1px solid rgb(255 255 255 / 55%);
-  background: conic-gradient(
-      rgb(255 255 255 / 14%) 25%,
-      transparent 0 50%,
-      rgb(255 255 255 / 14%) 0 75%,
-      transparent 0
-    )
-    0 0 / 4px 4px;
-}
-:root[data-theme="light"] .hk-tickets[data-retro] .hk-ticket-stub {
-  border-left-color: rgb(0 0 0 / 80%);
-  background: conic-gradient(
-      rgb(0 0 0 / 13%) 25%,
-      transparent 0 50%,
-      rgb(0 0 0 / 13%) 0 75%,
-      transparent 0
-    )
-    0 0 / 4px 4px;
-}
-.hk-tickets[data-retro] .hk-ticket-stub::before,
-.hk-tickets[data-retro] .hk-ticket-stub::after {
-  display: none;
-}
-/* The stamp is a one-bit label: ink on paper, inverted. */
-.hk-tickets[data-retro] .hk-stamp {
-  padding: 5px 8px;
-  border: 0;
-  border-radius: 2px;
-  background: #fff;
-  color: #000;
-  font:
-    700 10.5px/1 ui-monospace,
-    "SF Mono",
-    Menlo,
-    monospace;
-  letter-spacing: 0.1em;
-  opacity: 1;
-  transform: none;
-}
-:root[data-theme="light"] .hk-tickets[data-retro] .hk-stamp {
-  background: #000;
-  color: #fff;
-}
-.hk-tickets[data-retro] [data-kind] .hk-stamp {
-  color: #000;
-}
-:root[data-theme="light"] .hk-tickets[data-retro] [data-kind] .hk-stamp {
-  color: #fff;
-}
-
 /* ---------- Design 9: bento ---------- */
 .hk-bento {
   display: grid;
@@ -412,7 +155,7 @@ button.hk-tile:focus-visible {
   font-size: 10.5px;
   font-weight: 650;
 }
-:root[data-theme="light"] .hk-tile-chip {
+:root[data-theme="light"] .hk-tile-chip:not([data-kind]) {
   background: rgb(0 0 0 / 6%);
 }
 .hk-tile-big {
@@ -436,66 +179,19 @@ button.hk-tile:focus-visible {
 .hk-tile-big .hk-tile-note {
   font-size: 13px;
 }
-/* The record and the results that placed: brushed, shiny retro silver, the
-   same chrome as the profile frame, with fine brush lines over a diagonal
-   sheen. */
-.hk-tile-stat,
-.hk-tile-chip[data-kind="win"],
-.hk-tile-chip[data-kind="runner-up"],
-.hk-tile-chip[data-kind="top"],
-:root[data-theme="light"] .hk-tile-stat,
-:root[data-theme="light"] .hk-tile-chip[data-kind="win"],
-:root[data-theme="light"] .hk-tile-chip[data-kind="runner-up"],
-:root[data-theme="light"] .hk-tile-chip[data-kind="top"] {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0%) 0 1px,
-      rgb(0 0 0 / 5%) 1px 2px
-    ),
-    linear-gradient(
-      115deg,
-      #dcdce3 0%,
-      #a4a4ad 22%,
-      #f8f8fb 42%,
-      #8b8b95 60%,
-      #e6e6ec 80%,
-      #b4b4bd 100%
-    );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 85%),
-    inset 0 0 0 1px rgb(0 0 0 / 28%);
-  color: #17171a;
-}
-.hk-tile-chip[data-kind="runner-up"] {
-  filter: saturate(0.6) brightness(0.9);
-}
-.hk-tile-stat {
-  justify-content: center;
-}
-.hk-tile-stat b {
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.hk-tile-stat span {
-  font-size: 12px;
-  font-weight: 640;
-  opacity: 0.72;
-}
-
 /* The silver tags shimmer: a soft band of light crosses them now and then. */
 .hk-tile-chip[data-kind="win"],
 .hk-tile-chip[data-kind="runner-up"],
-.hk-tile-chip[data-kind="top"] {
+.hk-tile-chip[data-kind="top"],
+.hk-tile-chip[data-kind="finalist"] {
   isolation: isolate;
   position: relative;
   overflow: hidden;
 }
 .hk-tile-chip[data-kind="win"]::after,
 .hk-tile-chip[data-kind="runner-up"]::after,
-.hk-tile-chip[data-kind="top"]::after {
+.hk-tile-chip[data-kind="top"]::after,
+.hk-tile-chip[data-kind="finalist"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -513,6 +209,9 @@ button.hk-tile:focus-visible {
 }
 .hk-tile-chip[data-kind="top"]::after {
   animation-delay: 2.2s;
+}
+.hk-tile-chip[data-kind="finalist"]::after {
+  animation-delay: 1.6s;
 }
 @keyframes hk-shimmer {
   0%,
@@ -551,7 +250,7 @@ button.hk-tile:focus-visible {
    the tile's own transparent border with the chrome painted behind it and the
    tile's fill clipped to the padding box, so it follows the rounded corners
    exactly. */
-:root[data-bentoline="silver"] .hk-tile:not(.hk-tile-stat) {
+:root[data-bentoline="silver"] .hk-tile {
   --bezel: conic-gradient(
     from 200deg,
     #fbfbfd,
@@ -572,7 +271,7 @@ button.hk-tile:focus-visible {
     var(--bezel) border-box;
   box-shadow: none;
 }
-:root[data-theme="light"][data-bentoline="silver"] .hk-tile:not(.hk-tile-stat) {
+:root[data-theme="light"][data-bentoline="silver"] .hk-tile {
   background:
     linear-gradient(160deg, #fff, #f1f1f4) padding-box,
     var(--bezel) border-box;
@@ -605,81 +304,6 @@ button.hk-tile:focus-visible {
   max-width: 220px;
 }
 
-/* The finalist tag is Apple blue, with the same glossy edge as the silver. */
-.hk-tile-chip[data-kind="finalist"],
-:root[data-theme="light"] .hk-tile-chip[data-kind="finalist"] {
-  background: linear-gradient(180deg, #3d9bff, #0a7aff);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 45%),
-    inset 0 0 0 1px rgb(0 0 0 / 18%);
-  color: #fff;
-}
-
-/* The silver record tile shimmers too: a slower, wider band of light. */
-.hk-tile-stat {
-  isolation: isolate;
-  position: relative;
-}
-.hk-tile-stat::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 35%,
-    rgb(255 255 255 / 70%) 50%,
-    transparent 65%
-  );
-  translate: -120% 0;
-  animation: hk-shimmer 4.6s ease-in-out 0.6s infinite;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hk-tile-stat::after {
-    animation: none;
-  }
-}
-
-/* The record tile: the number of wins, then what else was placed. */
-.hk-tile-stat {
-  gap: 0;
-}
-.hk-tile-stat b {
-  font-size: 44px;
-}
-.hk-tile-stat .hk-stat-label {
-  margin-top: -2px;
-  font-size: 15px;
-  font-weight: 700;
-  opacity: 0.85;
-}
-.hk-tile-stat .hk-stat-more {
-  margin-top: 6px;
-  font-size: 11.5px;
-  font-weight: 650;
-  opacity: 0.7;
-}
-
-/* Medals on the record tile: the generated gold and silver rank badges. */
-.hk-medals {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 8px;
-}
-.hk-medal {
-  display: block;
-  width: 28px;
-  height: 28px;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 35%));
-}
-.hk-tile-stat .hk-stat-label {
-  margin-top: 0;
-  font-size: 14px;
-}
-.hk-tile-stat .hk-stat-more {
-  margin-top: 3px;
-}
-
 /* Small tiles with two logos: host and partner, side by side. */
 .hk-tile:not(.hk-tile-big) .hk-tile-marks {
   display: flex;
@@ -702,65 +326,6 @@ button.hk-tile:focus-visible {
   height: auto !important;
   max-height: 24px;
   max-width: 88px;
-}
-
-/* ---------- Design 4: bento with the college events listed beneath ---------- */
-.hk-rest {
-  display: grid;
-  gap: 8px;
-  margin: 10px 0 2px;
-  padding: 0;
-  list-style: none;
-}
-/* Each college event is a long horizontal card, the same card as the tiles
-   above and the same distance from its neighbours. */
-.hk-tile.hk-wide {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  width: 100%;
-  height: 34px;
-  padding: 0 12px;
-}
-.hk-wide:hover .hk-rest-name {
-  text-decoration: none;
-}
-.hk-rest-name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.hk-rest button:focus-visible {
-  outline: 2px solid var(--glow);
-  outline-offset: -2px;
-  border-radius: 8px;
-}
-.hk-rest-name {
-  font-size: 14px;
-  font-weight: 620;
-  letter-spacing: -0.01em;
-}
-.hk-rest-where {
-  flex: 1;
-  overflow: hidden;
-  color: var(--about-grey, #86868b);
-  font-size: 12.5px;
-  font-weight: 520;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hk-rest .hk-rest-name,
-.hk-rest .hk-rest-where {
-  text-decoration: none;
-}
-/* Thin cards: the tag is trimmed so it does not set the card's height. */
-.hk-wide .hk-tile-chip {
-  padding: 2px 7px;
-  font-size: 10.5px;
-  line-height: 1.3;
-}
-.hk-wide .hk-rest-where {
-  font-size: 12px;
 }
 
 /* Design 5: the college events as a row of three tiles under the grid. */
@@ -787,4 +352,78 @@ button.hk-tile:focus-visible {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
+}
+
+/* ---------- Result tags: struck metal ----------
+   Winner is brushed gold, runner-up brushed silver, a top-percent finish
+   brushed emerald. Each has fine brush lines, a diagonal sheen, a lit top edge
+   and a hairline ring, and the shimmer above passes over them in turn. */
+.hk-tile-chip[data-kind="win"],
+.hk-tile-chip[data-kind="runner-up"],
+.hk-tile-chip[data-kind="top"],
+.hk-tile-chip[data-kind="finalist"] {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0%) 0 1px,
+      rgb(0 0 0 / 4%) 1px 2px
+    ),
+    linear-gradient(
+      118deg,
+      var(--m1) 0%,
+      var(--m2) 26%,
+      var(--m3) 46%,
+      var(--m4) 64%,
+      var(--m5) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 -1px 0 rgb(0 0 0 / 18%),
+    0 0 0 0.5px var(--m-ring),
+    0 1px 3px rgb(0 0 0 / 28%);
+  color: var(--m-ink);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 40%);
+  text-transform: uppercase;
+}
+.hk-tile-chip[data-kind="win"] {
+  --m1: #f4dc8a;
+  --m2: #c99a2a;
+  --m3: #fff3c0;
+  --m4: #b88416;
+  --m5: #e8c460;
+  --m-ring: #7a5600;
+  --m-ink: #3a2700;
+}
+.hk-tile-chip[data-kind="runner-up"] {
+  --m1: #dedee5;
+  --m2: #a2a2ac;
+  --m3: #fafafc;
+  --m4: #8b8b95;
+  --m5: #d3d3da;
+  --m-ring: #4a4a52;
+  --m-ink: #1c1c20;
+}
+.hk-tile-chip[data-kind="top"] {
+  --m1: #8fe3bf;
+  --m2: #2fa97c;
+  --m3: #c9f5e2;
+  --m4: #1f8a62;
+  --m5: #6fd3a8;
+  --m-ring: #0b4a33;
+  --m-ink: #04281b;
+}
+.hk-tile-chip[data-kind="finalist"] {
+  --m1: #dcc2ff;
+  --m2: #9a5fe3;
+  --m3: #f1e4ff;
+  --m4: #7a40c8;
+  --m5: #bd8ff2;
+  --m-ring: #3d1a73;
+  --m-ink: #000;
 }

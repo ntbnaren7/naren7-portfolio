@@ -30,12 +30,8 @@ const groups = [
     key: "hackathons",
     label: "Hackathons",
     options: [
-      ["current", "Current"],
-      ["tickets", "1 · Tickets"],
-      ["retro", "2 · Retro tickets"],
-      ["bento", "3 · Bento"],
-      ["split", "4 · Bento + list"],
-      ["cells", "5 · Bento + cells"],
+      ["cells", "Bento + cells"],
+      ["rank", "Bento + cells · #1 #2"],
     ],
   },
   {
@@ -112,7 +108,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     banner: read("banner", "random"),
     arrow: read("arrow", "retro"),
     projects: read("projects", "cards"),
-    hackathons: read("hackathons", "current"),
+    hackathons: read("hackathons", "cells"),
     bentoline: read("bentoline", "plain"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),

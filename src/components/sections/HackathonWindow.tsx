@@ -10,7 +10,9 @@ import {
 import { hackathons } from "../../data/hackathons";
 import { playSound } from "../../lib/sounds";
 import { HostMarks, TechLogo, hostFor, metaFor } from "./hackathon-shared";
+import "../../styles/about.css";
 import "../../styles/experience-timeline.css";
+import "../../styles/projects-showcase.css";
 import "../../styles/hackathon-designs.css";
 
 /**
