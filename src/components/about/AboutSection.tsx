@@ -260,6 +260,21 @@ const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
  * itself like a Finder file, a short bio, then the ways to reach him:
  * socials and email as round glass, Book a call, and Resume in blue.
  */
+/** A highlighted name in the bio that opens its site in a new tab. */
+function SiteLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      className="me-key"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      onClick={() => playSound("click")}
+    >
+      {children}
+    </a>
+  );
+}
+
 export function AboutSection({
   onOpenResume,
   onSayHello,
@@ -290,6 +305,17 @@ export function AboutSection({
     );
   };
 
+  const buildLine =
+    "I build AI products end to end, mixing tech, design and business to bring ideas to life.";
+  const foundedLine = (
+    <>
+      I co-founded <SiteLink href="https://withecho.in/">echo</SiteLink>, a
+      hearing-intelligence startup recognised by T-Hub and WSAudiology, and led
+      its five-person founding team. Since then I&rsquo;ve led engineering as a
+      tech lead at <SiteLink href="https://hylehq.com/">Hyle Global</SiteLink>,
+      taking an AI-native product from zero to one.
+    </>
+  );
   return (
     <section className="about me" aria-label="About me">
       <div className="me-top">
@@ -408,21 +434,14 @@ export function AboutSection({
               "an inventor",
             ]}
           />
-          , just someone who loves creating things.
+          <span className="me-lede-long">
+            , just someone who loves creating things.
+          </span>
+          <span className="me-lede-short">, someone who loves to create.</span>
         </p>
         <p className="me-bio-label">a little about me / bio.</p>
-        <p className="me-bio">
-          I build AI products end to end, mixing tech, design and business to
-          bring ideas to life.
-        </p>
-        <p className="me-bio">
-          I co-founded <span className="me-key">echo</span>, a
-          hearing-intelligence startup recognised by T-Hub and WSAudiology, and
-          led its five-person founding team. Since then I&rsquo;ve led
-          engineering as a tech lead at{" "}
-          <span className="me-key">Hyle Global</span>, taking an AI-native
-          product from zero to one.
-        </p>
+        <p className="me-bio">{buildLine}</p>
+        <p className="me-bio">{foundedLine}</p>
         <p className="me-bio">
           I travel a lot to hackathons and meetups, to meet crazy builders and
           build together.

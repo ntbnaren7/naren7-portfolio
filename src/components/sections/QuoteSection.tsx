@@ -67,7 +67,7 @@ function Reveal() {
 
 /** The closing quote. Phones keep their own. */
 export function QuoteSection() {
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   if (!desktop) {
     return (
       <div className="quote full-divider">

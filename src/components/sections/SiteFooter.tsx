@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { socialOwner } from "../../data/socials";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { MenuClock } from "../MenuBar";
 import { SocialIcon } from "../ui/SocialIcon";
 import { PixelCity } from "./PixelCity";
@@ -22,6 +23,7 @@ const pages = [
  */
 export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
   const edge = useRef<HTMLDivElement>(null);
+  const phone = useMediaQuery("(max-width: 767px)");
 
   useEffect(() => {
     const target = edge.current;
@@ -95,7 +97,10 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
         <h3>Open to work worth doing.</h3>
         {links}
         <div className="sf-social-row">{socialsEl}</div>
-        <PixelCity src="/images/about/banners/chrome-city.webp" ratio={3.7} />
+        <PixelCity
+          src="/images/about/banners/chrome-city.webp"
+          ratio={phone ? 1.5 : 3.7}
+        />
         {bar}
       </div>
       <div className="sf-edge" ref={edge} aria-hidden="true" />

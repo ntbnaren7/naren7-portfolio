@@ -28,7 +28,7 @@ export function App() {
   const [commandsOpen, setCommandsOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   // Desktop is getting the new About me; phones keep their own header for now.
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   const [intro, setIntro] = useState(
     () =>
       !document.documentElement.classList.contains("blog-return") &&

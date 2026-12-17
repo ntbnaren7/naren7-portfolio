@@ -12,7 +12,7 @@ import { BlogContents } from "./BlogDesigns";
 export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();
   const [subscribeOpen, setSubscribeOpen] = useState(false);
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   // The home page shows the two latest posts; the archive shows them all.
   const visibleBlogs = showViewAll ? blogs.slice(0, 2) : blogs;
 

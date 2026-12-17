@@ -63,7 +63,7 @@ function dayDescription(day: ContributionDay) {
 }
 
 export function GitHubActivitySection() {
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   const calendarRef = useRef<HTMLDivElement>(null);
   const [cached] = useState(readCachedCalendar);
   const [liveCalendar, setLiveCalendar] = useState<Calendar | null>(

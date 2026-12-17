@@ -21,7 +21,7 @@ const technologyLabels: Record<string, string> = {
 export function ProjectsSection({ archive = false }: { archive?: boolean }) {
   // The desktop home page shows the projects as Mac windows; the archive page
   // and phones keep the cards.
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   if (!archive && desktop) return <ProjectsDesktop />;
   return (
     <section id="projects" className="portfolio-section projects-section">

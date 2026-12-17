@@ -14,7 +14,7 @@ export function HackathonsSection({ archive = false }: { archive?: boolean }) {
   const EntryHeading = archive ? "h2" : "h3";
   // On desktop the title is in the same voice as the other sections, and the
   // events are a bento; phones keep the plain list.
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   const Bento = desktop ? customDesigns.cells : undefined;
   const [windowIndex, setWindowIndex] = useState<number | null>(null);
 

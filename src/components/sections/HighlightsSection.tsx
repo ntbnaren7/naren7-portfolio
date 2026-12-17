@@ -52,7 +52,7 @@ function HighlightCard({
 }
 
 export function HighlightsSection({ archive = false }: { archive?: boolean }) {
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   if (archive) {
     return (
       <section

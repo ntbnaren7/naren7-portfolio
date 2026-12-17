@@ -6,7 +6,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { SkillsMarquee } from "./SkillsDesigns";
 
 export function SkillsSection() {
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 0px)");
   return (
     <section id="skills" className="portfolio-section skills-section">
       <SectionHeading intro={sectionIntros.skills}>
