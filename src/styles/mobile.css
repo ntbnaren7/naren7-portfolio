@@ -453,3 +453,20 @@
     display: none;
   }
 }
+
+/* "View my GitHub" matches the "View All" button size on phones. */
+@media (max-width: 767px) {
+  :root .gh-foot .gh-button {
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px 0 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :root .gh-foot .gh-button svg {
+    width: 13px;
+    height: 13px;
+  }
+}
