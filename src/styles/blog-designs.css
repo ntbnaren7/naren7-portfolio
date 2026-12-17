@@ -345,9 +345,8 @@
   box-shadow:
     inset 0 1px 0 rgb(255 200 140 / 55%),
     inset 0 -1px 0 rgb(80 10 0 / 40%),
-    0 0 0 1px rgb(120 20 0 / 70%),
-    0 0 10px 1px rgb(255 100 20 / 55%),
-    0 0 22px 2px rgb(255 70 10 / 28%);
+    inset 0 0 8px rgb(255 140 40 / 45%),
+    0 0 0 1px rgb(120 20 0 / 70%);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -439,9 +438,8 @@
     box-shadow:
       inset 0 1px 0 rgb(255 200 140 / 55%),
       inset 0 -1px 0 rgb(80 10 0 / 40%),
-      0 0 0 1px rgb(120 20 0 / 70%),
-      0 0 14px 2px rgb(255 120 30 / 70%),
-      0 0 28px 4px rgb(255 70 10 / 38%);
+      inset 0 0 12px rgb(255 170 60 / 65%),
+      0 0 0 1px rgb(120 20 0 / 70%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
