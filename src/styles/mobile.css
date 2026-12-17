@@ -337,3 +337,13 @@
     display: inline;
   }
 }
+
+/* Experience dates and location: smaller on phones only. */
+@media (max-width: 767px) {
+  .xp-when time {
+    font-size: 11.5px;
+  }
+  .xp-when span {
+    font-size: 10.5px;
+  }
+}
