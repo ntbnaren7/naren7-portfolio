@@ -34,6 +34,8 @@ const groups = [
       ["tickets", "1 · Tickets"],
       ["retro", "2 · Retro tickets"],
       ["bento", "3 · Bento"],
+      ["split", "4 · Bento + list"],
+      ["cells", "5 · Bento + cells"],
     ],
   },
   {

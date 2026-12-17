@@ -9,6 +9,8 @@ export type HackathonMeta = {
   city: string;
   /** The college or venue, where the event has no host logo to show. */
   venue?: string;
+  /** Logo height in the bento's small tiles, to balance wide and narrow marks. */
+  markHeight?: number;
   when?: string;
   result: string;
   /** How the result is grouped in the proof line and the medals. */
@@ -26,12 +28,16 @@ export const hackathonMeta: Record<string, HackathonMeta> = {
   },
   "Cerebral Valley × DeepMind Hackathon": {
     host: "Cerebral Valley",
+    partner: "DeepMind",
+    markHeight: 20,
     city: "Bangalore",
     result: "Built Conclave, four AI stakeholders in a live design review.",
     kind: "built",
   },
   "Cashfree × Sarvam AI Buildathon": {
     host: "Cashfree",
+    partner: "Sarvam",
+    markHeight: 12,
     city: "Bengaluru",
     result: "Built Attest, a collections desk in four Indian languages.",
     kind: "built",

@@ -7,4 +7,6 @@ export const customDesigns: Record<
   ComponentType<{ onOpen: (index: number) => void }>
 > = {
   bento: HackathonBento,
+  split: (props) => <HackathonBento {...props} split />,
+  cells: (props) => <HackathonBento {...props} split below="cells" />,
 };
