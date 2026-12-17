@@ -99,7 +99,8 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
         <div className="sf-social-row">{socialsEl}</div>
         <PixelCity
           src="/images/about/banners/chrome-city.webp"
-          ratio={phone ? 1.5 : 3.7}
+          ratio={3.7}
+          cell={phone ? 1.6 : undefined}
         />
         {bar}
       </div>
