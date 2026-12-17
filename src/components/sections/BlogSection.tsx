@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Heart } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Heart } from "lucide-react";
 import { blogs, profile, sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useRootData } from "../../hooks/useRootData";
@@ -11,22 +11,60 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
 import { blogDesigns } from "./BlogDesigns";
 
+/** A fixed-height list that scrolls without a scrollbar; the edges fade and a
+ *  chevron shows there is more above or below. */
+function Scroller({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ top: false, bottom: false });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () =>
+      setEdge({
+        top: el.scrollTop > 4,
+        bottom: el.scrollTop + el.clientHeight < el.scrollHeight - 4,
+      });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+  return (
+    <div className="bd-scroll" data-top={edge.top} data-bottom={edge.bottom}>
+      <div className="bd-scroll-pane" ref={ref}>
+        {children}
+      </div>
+      <span className="bd-scroll-hint" aria-hidden="true">
+        <ChevronDown size={14} />
+      </span>
+    </div>
+  );
+}
+
 export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();
   const [subscribeOpen, setSubscribeOpen] = useState(false);
   const desktop = useMediaQuery("(min-width: 768px)");
   const design = useRootData("blogs");
   const Design = desktop
-    ? (blogDesigns[design ?? ""] ?? blogDesigns.bento)
+    ? (blogDesigns[design ?? ""] ?? blogDesigns.contents)
     : undefined;
-  const visibleBlogs = showViewAll ? blogs.slice(0, 2) : blogs;
+  const visibleBlogs = blogs;
 
   return (
     <section id="blogs" className="portfolio-section blog-section">
       <SectionHeading intro={sectionIntros.blogs}>
         {desktop ? "what I write / blogs." : "Blogs"}
       </SectionHeading>
-      {Design && <Design posts={visibleBlogs} likes={likes} />}
+      {Design && (
+        <Scroller>
+          <Design posts={visibleBlogs} likes={likes} />
+        </Scroller>
+      )}
       {!Design &&
         visibleBlogs.map((blog, i) => (
           <a

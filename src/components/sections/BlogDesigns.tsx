@@ -1,5 +1,7 @@
-import { ArrowUpRight, Heart } from "lucide-react";
+import { ArrowUpRight, Flame, Heart } from "lucide-react";
+import { blogs as blogsData } from "../../data/portfolio";
 import type { blogs } from "../../data/portfolio";
+import "../../styles/projects-showcase.css";
 import "../../styles/blog-designs.css";
 
 export type Post = (typeof blogs)[number];
@@ -7,6 +9,24 @@ export type DesignProps = {
   posts: Post[];
   likes: Record<string, { count: number } | undefined>;
 };
+
+// The post readers open most.
+const popularSlug = blogsData[0]?.slug;
+
+function Popular({ post }: { post: Post }) {
+  if (post.slug !== popularSlug) return null;
+  return (
+    <span className="bd-popular">
+      <span className="bd-fire" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <Flame size={12} aria-hidden="true" />
+      <span className="bd-popular-word">Popular</span>
+    </span>
+  );
+}
 
 const cover = (post: Post) => `/images/blogs/${post.slug}/cover.webp`;
 
@@ -27,145 +47,136 @@ function Meta({ post, likes }: { post: Post; likes: DesignProps["likes"] }) {
   );
 }
 
-function Tags({ post }: { post: Post }) {
+/** The title line every design shares: big title, dotted leader, arrow. */
+function TitleLine({ post }: { post: Post }) {
   return (
-    <span className="bd-tags">
-      {post.tags.map((tag) => (
-        <span key={tag}>{tag}</span>
-      ))}
+    <span className="bd-toc-line">
+      <strong>{post.title}</strong>
+      <Popular post={post} />
+      <i aria-hidden="true" />
+      <ArrowUpRight size={18} aria-hidden="true" />
     </span>
   );
 }
 
-/** 1 · Bento: the latest post as a large cover tile, the rest beside it. */
-export function BlogBento({ posts, likes }: DesignProps) {
-  const [first, ...rest] = posts;
+function Lights({ title }: { title: string }) {
   return (
-    <div className="bb" data-count={posts.length}>
-      <a className="bb-big" href={first.url}>
-        <img src={cover(first)} alt="" decoding="async" />
-        <span className="bb-shade" />
-        <span className="bb-kicker">Latest</span>
-        <strong>{first.title}</strong>
-        <Meta post={first} likes={likes} />
-      </a>
-      {rest.map((post) => (
-        <a className="bb-tile" href={post.url} key={post.slug}>
-          <span className="bb-thumb">
-            <img src={cover(post)} alt="" loading="lazy" decoding="async" />
-          </span>
-          <strong>{post.title}</strong>
-          <Meta post={post} likes={likes} />
-        </a>
-      ))}
-    </div>
-  );
-}
-
-/** 2 · Finder: each post a paper sheet in an icon view, named underneath. */
-export function BlogFinder({ posts, likes }: DesignProps) {
-  return (
-    <div className="bf-win">
-      <div className="bf-bar">
-        <div className="pj-mac-lights" aria-hidden="true">
-          <i className="pj-light pj-light-red" />
-          <i className="pj-light pj-light-yellow" />
-          <i className="pj-light pj-light-green" />
-        </div>
-        <span>Blogs · {posts.length} items</span>
+    <div className="bd-bar">
+      <div className="pj-mac-lights" aria-hidden="true">
+        <i className="pj-light pj-light-red" />
+        <i className="pj-light pj-light-yellow" />
+        <i className="pj-light pj-light-green" />
       </div>
-      <ul className="bf-grid">
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <a href={post.url}>
-              <span className="bf-sheet">
-                <img src={cover(post)} alt="" loading="lazy" decoding="async" />
-                <i aria-hidden="true" />
-              </span>
-              <strong>{post.title}</strong>
-              <Meta post={post} likes={likes} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <span>{title}</span>
     </div>
   );
 }
 
-/** 3 · Film: the covers as frames on a strip of 35mm film. */
-export function BlogFilm({ posts, likes }: DesignProps) {
+/** 1 · Contents: a book's table of contents, as it was. */
+export function BlogContents({ posts, likes }: DesignProps) {
   return (
-    <ul className="bm">
-      {posts.map((post, index) => (
+    <ol className="bd-toc">
+      {posts.map((post) => (
         <li key={post.slug}>
           <a href={post.url}>
-            <span className="bm-strip">
-              <span className="bm-frame">
-                <img src={cover(post)} alt="" loading="lazy" decoding="async" />
-              </span>
-              <small>
-                {String(index + 1).padStart(2, "0")}
-                <b>▸</b>
-              </small>
-            </span>
-            <strong>{post.title}</strong>
+            <TitleLine post={post} />
+            <span className="bd-toc-sub">{post.description}</span>
             <Meta post={post} likes={likes} />
           </a>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
-/** 4 · Front page: a lead story in a serif headline, the rest in a column. */
-export function BlogPress({ posts, likes }: DesignProps) {
-  const [lead, ...rest] = posts;
+/** 2 · Plates: the contents, each entry with its cover in a silver bezel. */
+export function BlogPlates({ posts, likes }: DesignProps) {
   return (
-    <div className="bp">
-      <p className="bp-mast">Dispatches</p>
-      <div className="bp-grid">
-        <a className="bp-lead" href={lead.url}>
-          <span className="bp-kicker">Latest</span>
-          <strong>{lead.title}</strong>
-          <p>{lead.description}</p>
-          <Meta post={lead} likes={likes} />
-        </a>
-        {rest.length > 0 && (
-          <div className="bp-side">
-            {rest.map((post) => (
-              <a href={post.url} key={post.slug}>
-                <strong>{post.title}</strong>
-                <Meta post={post} likes={likes} />
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** 5 · Wallet: the posts as a stack of cards, the one under the pointer opening. */
-export function BlogWallet({ posts, likes }: DesignProps) {
-  return (
-    <ul className="bw">
-      {posts.map((post, index) => (
-        <li key={post.slug} style={{ zIndex: index + 1 }}>
+    <ol className="bd-toc bd-plates">
+      {posts.map((post) => (
+        <li key={post.slug}>
           <a href={post.url}>
-            <img src={cover(post)} alt="" loading="lazy" decoding="async" />
-            <span className="bw-shade" />
-            <span className="bw-top">
-              <strong>{post.title}</strong>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </span>
-            <span className="bw-bottom">
+            <span className="bd-plate-text">
+              <TitleLine post={post} />
+              <span className="bd-toc-sub">{post.description}</span>
               <Meta post={post} likes={likes} />
-              <Tags post={post} />
+            </span>
+            <span className="bd-bezel">
+              <img src={cover(post)} alt="" loading="lazy" decoding="async" />
             </span>
           </a>
         </li>
       ))}
-    </ul>
+    </ol>
+  );
+}
+
+/** 3 · Window: the contents inside a Mac document window. */
+export function BlogWindow({ posts, likes }: DesignProps) {
+  return (
+    <div className="bd-win">
+      <Lights title={`Contents · ${posts.length} posts`} />
+      <ol className="bd-toc bd-toc-in">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <a href={post.url}>
+              <TitleLine post={post} />
+              <span className="bd-toc-sub">{post.description}</span>
+              <Meta post={post} likes={likes} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** 4 · Peek: plain contents; the cover floats out to the right on hover. */
+export function BlogPeek({ posts, likes }: DesignProps) {
+  return (
+    <ol className="bd-toc bd-peek">
+      {posts.map((post) => (
+        <li key={post.slug}>
+          <a href={post.url}>
+            <TitleLine post={post} />
+            <span className="bd-toc-sub">{post.description}</span>
+            <Meta post={post} likes={likes} />
+            <span className="bd-peek-card" aria-hidden="true">
+              <img src={cover(post)} alt="" loading="lazy" decoding="async" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** 5 · Chapters: each entry a card with a tall number and the tags. */
+export function BlogChapters({ posts, likes }: DesignProps) {
+  return (
+    <ol className="bd-toc bd-chapters">
+      {posts.map((post) => (
+        <li key={post.slug}>
+          <a href={post.url}>
+            <span className="bd-chapter-body">
+              <span className="bd-toc-line">
+                <strong>{post.title}</strong>
+                <Popular post={post} />
+                <i aria-hidden="true" />
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
+              <span className="bd-toc-sub">{post.description}</span>
+              <span className="bd-tags">
+                {post.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </span>
+              <Meta post={post} likes={likes} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -173,9 +184,9 @@ export const blogDesigns: Record<
   string,
   (props: DesignProps) => React.JSX.Element
 > = {
-  bento: BlogBento,
-  finder: BlogFinder,
-  film: BlogFilm,
-  press: BlogPress,
-  wallet: BlogWallet,
+  contents: BlogContents,
+  plates: BlogPlates,
+  window: BlogWindow,
+  peek: BlogPeek,
+  chapters: BlogChapters,
 };
