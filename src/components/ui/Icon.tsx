@@ -1,3 +1,19 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  ChevronDown,
+  CircleDot,
+  FileText,
+  Mail,
+  MapPin,
+  Moon,
+  Network,
+  Pin,
+  Search,
+  Sun,
+  type LucideIcon,
+} from "lucide-react";
 import type { IconType } from "react-icons";
 import { RiOpenaiLine } from "react-icons/ri";
 import {
@@ -55,9 +71,38 @@ const techIcons: Record<string, IconType> = {
   ultralytics: SiUltralytics,
 };
 
+// Plain interface icons come from Lucide, the open-source set. Brand marks
+// and technology logos have no Lucide version, so they stay as they are.
+const uiIcons: Record<string, LucideIcon> = {
+  "arrow-right": ArrowRight,
+  "arrow-up-right": ArrowUpRight,
+  calendar: Calendar,
+  "chevron-down": ChevronDown,
+  "circle-dot": CircleDot,
+  "file-text": FileText,
+  mail: Mail,
+  "map-pin": MapPin,
+  moon: Moon,
+  network: Network,
+  pin: Pin,
+  search: Search,
+  sun: Sun,
+};
+
 type IconProps = { name: string; size?: number; className?: string };
 
 export function Icon({ name, size = 14, className = "" }: IconProps) {
+  const UiIcon = uiIcons[name];
+  if (UiIcon) {
+    return (
+      <UiIcon
+        size={size}
+        className={`icon ${className}`}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+    );
+  }
   const TechIcon = techIcons[name];
   if (TechIcon) {
     return (

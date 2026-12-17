@@ -1,0 +1,114 @@
+{
+ "days": [
+  {
+   "date": "2026-11-26",
+   "visitors": 23,
+   "views": 86
+  },
+  {
+   "date": "2026-11-27",
+   "visitors": 49,
+   "views": 98
+  },
+  {
+   "date": "2026-11-28",
+   "visitors": 36,
+   "views": 65
+  },
+  {
+   "date": "2026-11-29",
+   "visitors": 263,
+   "views": 406
+  },
+  {
+   "date": "2026-11-30",
+   "visitors": 67,
+   "views": 126
+  },
+  {
+   "date": "2026-12-01",
+   "visitors": 23,
+   "views": 32
+  },
+  {
+   "date": "2026-12-02",
+   "visitors": 51,
+   "views": 69
+  },
+  {
+   "date": "2026-12-03",
+   "visitors": 14,
+   "views": 16
+  },
+  {
+   "date": "2026-12-04",
+   "visitors": 18,
+   "views": 32
+  },
+  {
+   "date": "2026-12-05",
+   "visitors": 20,
+   "views": 30
+  },
+  {
+   "date": "2026-12-06",
+   "visitors": 13,
+   "views": 21
+  },
+  {
+   "date": "2026-12-07",
+   "visitors": 10,
+   "views": 24
+  },
+  {
+   "date": "2026-12-08",
+   "visitors": 26,
+   "views": 47
+  },
+  {
+   "date": "2026-12-09",
+   "visitors": 10,
+   "views": 22
+  },
+  {
+   "date": "2026-12-10",
+   "visitors": 7,
+   "views": 16
+  },
+  {
+   "date": "2026-12-11",
+   "visitors": 5,
+   "views": 5
+  },
+  {
+   "date": "2026-12-12",
+   "visitors": 2,
+   "views": 2
+  },
+  {
+   "date": "2026-12-13",
+   "visitors": 1,
+   "views": 1
+  },
+  {
+   "date": "2026-12-14",
+   "visitors": 3,
+   "views": 3
+  },
+  {
+   "date": "2026-12-15",
+   "visitors": 28,
+   "views": 53
+  },
+  {
+   "date": "2026-12-16",
+   "visitors": 44,
+   "views": 79
+  },
+  {
+   "date": "2026-12-17",
+   "visitors": 18,
+   "views": 27
+  }
+ ]
+}

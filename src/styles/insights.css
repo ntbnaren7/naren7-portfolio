@@ -1,0 +1,207 @@
+/* Insights: two figures over a smooth two-line chart (desktop only). */
+.insights-section {
+  display: none;
+  margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .insights-section {
+    display: block;
+  }
+}
+.insights-section::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  top: -2px;
+  height: 5px;
+  background: var(--full-divider-rule);
+  pointer-events: none;
+}
+.insights-section > .section-heading {
+  padding-top: 12px;
+}
+/* Straight on the page, no card: three large figures, a skyline of days, a
+   hairline underneath. Silver for pages, the Apple blue key for people, both
+   under the same fine scan lines as the keys. */
+.in-wrap {
+  --ink: var(--foreground);
+  --soft: var(--muted);
+  --silver-a: #8d8d96;
+  --silver-b: #5a5a60;
+  --blue-a: #55a0f2;
+  --blue-b: #2b7ce2;
+  margin-top: 18px;
+}
+:root[data-theme="light"] .in-wrap {
+  --silver-a: #d6d6dc;
+  --silver-b: #a9a9b2;
+}
+.in-figures {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 48px;
+  margin: 0;
+}
+.in-figures dd {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.in-figures dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.in-figures dt::before {
+  content: "";
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.in-figures [data-kind="visitors"] {
+  --line: linear-gradient(90deg, var(--blue-a), var(--blue-b));
+}
+.in-figures [data-kind="views"] {
+  --line: linear-gradient(90deg, var(--silver-a), var(--silver-b));
+}
+.in-figures [data-kind="visitors"] dd {
+  color: #3a8af0;
+}
+
+/* The graph: two smooth lines over faint fills, a hairline baseline, and a
+   cursor that follows the pointer (resting on today). */
+.in-graph {
+  position: relative;
+  height: 190px;
+  margin-top: 26px;
+  border-bottom: 1px solid var(--border);
+  touch-action: pan-y;
+}
+.in-graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.in-graph path {
+  vector-effect: non-scaling-stroke;
+}
+.in-area-p {
+  fill: url(#in-fill-p);
+}
+.in-area-v {
+  fill: url(#in-fill-v);
+}
+.in-line-p,
+.in-line-v {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.in-line-p {
+  stroke: var(--silver-a);
+  stroke-width: 1.75px;
+}
+.in-line-v {
+  stroke: var(--blue-a);
+  stroke-width: 2.25px;
+  filter: drop-shadow(0 0 5px rgb(58 138 240 / 55%));
+}
+:root[data-theme="light"] .in-line-v {
+  filter: none;
+}
+.in-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--border);
+  pointer-events: none;
+  transition: left 90ms ease-out;
+}
+.in-cursor[data-live="true"] {
+  opacity: 0;
+}
+.in-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--background);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    left 90ms ease-out,
+    top 90ms ease-out;
+}
+.in-dot[data-kind="visitors"] {
+  background: var(--blue-a);
+}
+.in-dot[data-kind="views"] {
+  background: var(--silver-a);
+}
+/* Resting on today, the blue dot has a soft pulse: the site is live. */
+.in-dot[data-kind="visitors"][data-live="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blue-a);
+  animation: in-pulse 2.2s ease-out infinite;
+}
+@keyframes in-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.in-tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%),
+    0 6px 14px -4px rgb(10 80 200 / 45%);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-dot[data-kind="visitors"][data-live="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+  .in-cursor,
+  .in-dot {
+    transition: none;
+  }
+}

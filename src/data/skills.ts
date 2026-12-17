@@ -42,3 +42,119 @@ export const skills: Skill[] = [
   ["Product Validation"],
   ["Stakeholder Communication"],
 ];
+
+export type SkillGroup = { id: string; name: string; items: Skill[] };
+
+const byName = new Map(skills.map((skill) => [skill[0], skill]));
+const pick = (names: string[]) => names.map((name) => byName.get(name)!);
+
+/** The same skills, sorted into five families for the desktop designs. */
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "languages",
+    name: "Languages",
+    items: pick(["Python", "TypeScript", "JavaScript", "Java", "C++", "SQL"]),
+  },
+  {
+    id: "ai",
+    name: "AI & ML",
+    items: pick([
+      "PyTorch",
+      "Scikit-learn",
+      "Transformers",
+      "LangChain",
+      "LangGraph",
+      "Codex",
+      "Claude Code",
+      "Agentic Workflows",
+      "RAG",
+      "pgvector",
+      "Retrieval Evaluation",
+    ]),
+  },
+  {
+    id: "web",
+    name: "Web & apps",
+    items: pick([
+      "FastAPI",
+      "Node.js",
+      "Express.js",
+      "React",
+      "Next.js",
+      "Framer Motion",
+      "Flutter",
+      "GSAP",
+      "shadcn/ui",
+      "REST APIs",
+    ]),
+  },
+  {
+    id: "infra",
+    name: "Data & infra",
+    items: pick([
+      "PostgreSQL",
+      "Supabase",
+      "Redis",
+      "MongoDB",
+      "Firebase",
+      "Docker",
+      "Linux",
+      "CI/CD",
+      "Cloud Deployment",
+      "System Design",
+    ]),
+  },
+  {
+    id: "product",
+    name: "Product",
+    items: pick([
+      "Customer Discovery",
+      "Product Validation",
+      "Stakeholder Communication",
+    ]),
+  },
+];
+
+/** Two-letter "element symbols" for the periodic-table design. */
+export const skillSymbols: Record<string, string> = {
+  Python: "Py",
+  TypeScript: "Ts",
+  JavaScript: "Js",
+  Java: "Jv",
+  "C++": "C+",
+  SQL: "Sq",
+  PyTorch: "Pt",
+  "Scikit-learn": "Sk",
+  Transformers: "Tf",
+  LangChain: "Lc",
+  LangGraph: "Lg",
+  Codex: "Cx",
+  "Claude Code": "Cc",
+  FastAPI: "Fa",
+  "Node.js": "No",
+  "Express.js": "Ex",
+  React: "Re",
+  "Next.js": "Nx",
+  "Framer Motion": "Fm",
+  Flutter: "Fl",
+  GSAP: "Gs",
+  "shadcn/ui": "Sh",
+  PostgreSQL: "Pg",
+  Supabase: "Sb",
+  Redis: "Rd",
+  MongoDB: "Mg",
+  Firebase: "Fb",
+  Docker: "Dk",
+  Linux: "Lx",
+  "Agentic Workflows": "Ag",
+  RAG: "Rg",
+  "REST APIs": "Rs",
+  pgvector: "Pv",
+  "CI/CD": "Ci",
+  "Cloud Deployment": "Cl",
+  "System Design": "Sd",
+  "Retrieval Evaluation": "Ev",
+  "Customer Discovery": "Cd",
+  "Product Validation": "Pr",
+  "Stakeholder Communication": "St",
+};

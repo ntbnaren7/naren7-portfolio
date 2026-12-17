@@ -31,341 +31,290 @@
 .mobile-bio,
 .mobile-resume,
 .section-callout,
-.label-short {
+.label-short,
+.me-lede-short {
   display: none;
 }
 
+/* Phones get the same design as the desktop, set in one narrow column: SF
+   Pro type, the silver bezels, the bento tiles and the bottom dock. Every
+   rule below sits inside the phone query, so nothing here can reach a
+   laptop or desktop. */
 @media (max-width: 767px) {
   :root {
-    --serif: "Instrument Serif", Georgia, serif;
-    --sans: "Instrument Sans", Geist, system-ui, sans-serif;
-    --hairline: rgb(255 255 255 / 10%);
-    --hatch: rgb(255 255 255 / 9%);
-    --callout-bg: rgb(255 255 255 / 3%);
-    --nav-bg: rgb(10 10 10 / 72%);
-    --column-padding: 30px;
-    --rail-width: 22px;
-    --full-divider-rule: linear-gradient(var(--hairline), var(--hairline))
-      center / 100% 1px no-repeat;
-    --local-divider-rule: var(--full-divider-rule);
-    --dotted-rule: linear-gradient(var(--hairline), var(--hairline));
+    --column-width: 100%;
+    --column-padding: 20px;
+    --desk: var(--background);
   }
-  :root[data-theme="light"] {
-    --hairline: rgb(0 0 0 / 9%);
-    --hatch: rgb(0 0 0 / 10%);
-    --callout-bg: #f4f4f5;
-    --nav-bg: rgb(250 250 250 / 80%);
+  :root[data-nav="dock"] {
+    --column-width: 100%;
   }
-
   body {
-    font-family: var(--sans);
     font-size: 15px;
   }
 
-  /* ---------- Top bar ---------- */
-  .mobile-nav {
-    position: fixed;
-    z-index: 40;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-inline: auto;
-    padding: 10px 14px 10px 16px;
-    border: 1px solid transparent;
-    border-radius: 0;
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    transition:
-      width 450ms cubic-bezier(0.34, 1.3, 0.64, 1),
-      top 450ms cubic-bezier(0.34, 1.3, 0.64, 1),
-      border-radius 450ms ease,
-      border-color 300ms ease,
-      box-shadow 300ms ease;
+  /* The dock replaces the old top bar and the menu bar. */
+  .mobile-nav,
+  .menu-bar,
+  .section-callout {
+    display: none !important;
   }
-  .mobile-nav[data-scrolled] {
-    top: 12px;
-    width: calc(100% - 28px);
-    border-color: var(--hairline);
-    border-radius: 40px;
-    box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
-  }
-  :root[data-theme="light"] .mobile-nav[data-scrolled] {
-    box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
-  }
-  .mobile-nav-avatar img {
-    display: block;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: grayscale(1);
-  }
-  .mobile-nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .mobile-nav-links a {
-    padding: 8px 9px;
-    border-radius: 8px;
-    color: var(--body-text);
-    font-family: var(--serif);
-    font-size: 17px;
-    line-height: 1;
-    text-decoration: none;
-    transition:
-      color 0.2s,
-      background 0.2s;
-  }
-  .mobile-nav-links a:active,
-  .mobile-nav-links a:focus-visible {
-    background: var(--hairline);
-    color: var(--foreground);
-  }
-  .mobile-nav-divider {
-    width: 1px;
-    height: 20px;
-    margin-inline: 6px;
-    background: var(--hairline);
-  }
-  .mobile-nav-theme {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--foreground);
-  }
-
-  /* ---------- Column and hatched rails ---------- */
   .portfolio-column {
-    width: 100%;
-    padding-top: 72px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
   .portfolio-column::before,
   .portfolio-column::after {
-    display: block;
-    width: var(--rail-width);
-    border-inline: 1px solid var(--hairline);
-    background: repeating-linear-gradient(
-        315deg,
-        var(--hatch) 0 1px,
-        transparent 0 50%
-      )
-      0 0 / 10px 10px fixed;
+    display: none;
   }
-  /* Full-width dividers run between the rails' inner edges. */
-  .full-divider::after,
-  .portfolio-section::before {
-    left: calc(var(--rail-width) - var(--column-padding));
-    width: calc(100% + 2 * (var(--column-padding) - var(--rail-width)));
+  .dock-nav {
+    --dock-size: 40px;
+    --dock-gap: 6px;
+    --btn-radius: 12px;
+    --dock-radius: 19px;
   }
-  .local-divider::after {
-    left: 0;
-    right: 0;
+  :root[data-nav="dock"] .dock-nav {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 20px);
   }
-
-  /* Subpage and phone headers: the top bar replaces the clock banner, the
-     ⌘K chip and the theme button. */
-  .hero-banner,
-  .blog-dot-banner,
-  .profile-controls,
-  .avatar-frame,
-  .profile-name p,
-  .socials {
+  .dock-nav [data-label]:hover::after {
     display: none;
   }
 
-  /* ---------- Hero ---------- */
-  .profile-header {
-    height: auto;
-    flex-wrap: nowrap;
-    gap: 12px 16px;
-    padding-block: 28px 4px;
-  }
-  .profile-header::before {
-    display: none;
-  }
-  .profile-header.full-divider::after {
-    display: none;
-  }
-  .profile-identity {
-    gap: 0;
-  }
-  .profile-name {
+  /* ---------- About me ---------- */
+  .me {
     padding-top: 0;
   }
-  .profile-name h1 {
-    font-family: var(--serif);
-    font-size: 36px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.05;
-    text-shadow: none;
+  /* The banner runs edge to edge; the picture sits on its lower edge in the
+     middle, with the zap and sound buttons either side, then the status,
+     name and one-line intro centred beneath it. */
+  .me-top {
+    margin-inline: calc(-1 * var(--column-padding));
   }
-  .mobile-socials {
+  .me-banner {
+    aspect-ratio: 2.4 / 1;
+    border-radius: 0;
+  }
+  .me-body {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 2px;
-    margin-right: -6px;
+    text-align: center;
   }
-  .mobile-socials :is(a, button) {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--foreground);
-    opacity: 0.72;
-    transition: opacity 0.2s;
+  .me-avatar {
+    order: 1;
+    margin: -58px 0 0;
   }
-  .mobile-socials :is(a, button):active {
-    opacity: 1;
-    background: var(--hairline);
+  .me-controls {
+    left: 0;
+    right: 0;
+    top: -14px;
+    justify-content: center;
+    gap: 144px;
   }
-
-  .introduction {
-    padding-block: 2px 24px;
+  .me-status {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: 14px;
   }
-  .introduction .desktop-bio {
-    display: none;
+  .me-name {
+    order: 3;
+    justify-content: center;
+    margin-top: 12px;
   }
-  .mobile-bio {
-    display: block;
-    color: var(--body-text);
-    font-size: 15px;
-    line-height: 1.45;
+  .me-handle {
+    order: 4;
   }
-  .mobile-bio strong {
-    color: var(--foreground);
-    font-weight: 600;
-  }
-  /* Book a call, email and resume share one line. */
-  .contact-actions {
-    flex-wrap: nowrap;
-    gap: 6px;
-    margin-top: 20px;
-  }
-  .mobile-resume {
-    display: contents;
-  }
-  /* Shorter button labels so the three fit on one line. */
-  .label-long {
-    display: none;
-  }
-  .label-short {
-    display: inline;
-  }
-  .contact-actions .small-button {
+  /* On a phone the intro is shorter and sits on one line. */
+  .me-lede {
+    order: 5;
+    margin-top: 14px;
+    font-size: clamp(13px, 4.2vw, 21px);
     white-space: nowrap;
   }
-
-  /* ---------- Section titles and dashed intros ---------- */
-  .section-heading {
-    padding-block: 10px 8px;
+  .me-lede-long {
+    display: none;
   }
+  .me-lede-short {
+    display: inline;
+  }
+  .me-bio-label,
+  .me-bio,
+  .me-actions {
+    order: 6;
+    align-self: stretch;
+    text-align: left;
+  }
+  .me-actions {
+    justify-content: center;
+  }
+  /* The social icons take a row of their own; Book a call and Resume share
+     the row below, side by side. */
+  .me-actions .me-socials {
+    flex: 0 0 100%;
+    justify-content: center;
+  }
+  .me-contact,
+  .me-actions {
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Section titles ---------- */
   .section-heading h2 {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-  .section-callout {
-    display: block;
-    margin-top: 18px;
-    margin-bottom: 4px;
-    padding: 8px 12px;
-    border: 1px dashed var(--border);
-    background: var(--callout-bg);
-    color: var(--body-text);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .experience-section,
-  .skills-section,
-  .blog-section,
-  .highlights-section,
-  .activity-section {
-    margin-top: 32px;
-  }
-
-  /* ---------- Experience: dates stay on the right ---------- */
-  .experience-row .experience-summary {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .experience-meta {
-    padding-left: 0;
-    align-items: flex-end;
-    text-align: right;
-    font-size: 12px;
-  }
-  .experience-main h3 {
-    font-size: 16px;
-  }
-  .experience-main p {
-    font-size: 13px;
+    font-size: 17px;
   }
 
   /* ---------- Projects: one card per row ---------- */
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 24px 0 40px;
+  .pj-mac-grid,
+  .pj-grid,
+  .projects-showcase .pj-list {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
-  .projects-grid::before,
-  .project-card::before {
-    display: none;
+
+  /* ---------- Hackathons: the desktop bento, scaled down ---------- */
+  .hk-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 66px;
+    gap: 6px;
   }
-  .project-title h3 {
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: 0;
+  .hk-bento.hk-bento-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 62px;
+    margin-top: 6px;
   }
-  .project-copy > p {
-    font-size: 15px;
+  .hk-tile {
+    gap: 2px;
+    padding: 7px;
+    border-radius: 6px;
+  }
+  .hk-tile-big {
+    padding: 11px;
+    border-radius: 8px;
+  }
+  .hk-tile strong {
+    font-size: 9.5px;
+    line-height: 1.18;
+  }
+  .hk-tile-big strong {
+    font-size: 13px;
+  }
+  .hk-tile-note,
+  .hk-tile-kicker,
+  .hk-tile-venue {
+    font-size: 8px;
+  }
+  .hk-tile-big .hk-tile-note {
+    font-size: 9.5px;
+  }
+  :root .hk-tile-chip,
+  :root .hk-tile-chip[data-kind] {
+    padding: 1px 4px;
+    font-size: 6px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    border-radius: 2.5px;
+  }
+  .hk-tile-mark {
+    width: 52px;
+    height: 15px;
+  }
+  .hk-tile-mark .hk-mark-img {
+    max-width: 52px;
+    max-height: 15px;
+  }
+  .hk-tile-mark .hk-mark-mono {
+    font-size: 11px;
+  }
+  .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img {
+    max-height: 14px;
+    max-width: 50px;
+  }
+  .hk-tile-big .hk-tile-mark {
+    width: 64px;
+    height: 22px;
+  }
+  .hk-tile-big .hk-tile-mark .hk-mark-img {
+    max-width: 64px;
+  }
+  .hk-tile-big .hk-tile-marks .hk-mark-img {
+    max-width: 70px;
+  }
+  .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+    gap: 4px;
+  }
+  .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
+    max-height: 14px;
+    max-width: 30px;
+  }
+  .hk-cross,
+  .hk-tile:not(.hk-tile-big) .hk-cross {
+    font-size: 10px;
   }
 
   /* ---------- GitHub: swipe through the year, newest first ---------- */
-  .activity-calendar {
+  .calendar-scroll {
     overflow-x: auto;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
-  .activity-calendar::-webkit-scrollbar {
+  .calendar-scroll::-webkit-scrollbar {
     display: none;
   }
   .calendar-months,
   .calendar-grid {
     min-width: 640px;
   }
-  .calendar-legend {
-    position: sticky;
-    left: 0;
+
+  /* ---------- Skills: the desktop marquee, scaled down ---------- */
+  .sk-mq-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 6px 0;
+  }
+  .sk-mq-row h3 {
+    padding: 0;
+    border-right: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+  }
+  .sk-mq-lane {
+    padding-block: 4px 6px;
+  }
+  /* The coloured overlay must sit exactly over the lane's row. */
+  .sk-mq-lit {
+    inset: 4px 0 6px;
+  }
+  .sk-mq-item[data-plain] {
+    padding-left: 10px;
+  }
+  .sk-mq-set {
+    gap: 4px;
+    padding-right: 4px;
+  }
+  .sk-mq-item {
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px 0 3px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+  .sk-mq-mark {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+  }
+  .sk-mq-mark svg {
+    width: 10px;
+    height: 10px;
   }
 
-  .activity-total {
-    max-width: none;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .activity-total-long {
-    display: none;
+  /* ---------- Quote ---------- */
+  .qd blockquote p {
+    font-size: 30px;
+    line-height: 1.22;
   }
 
   /* ---------- Hackathon details: one readable column ---------- */
@@ -373,84 +322,385 @@
     width: calc(100% - 20px);
     height: calc(100dvh - 20px);
   }
-  .hackathon-dialog h3 {
-    font-family: var(--serif);
-    font-size: 30px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-  .hackathon-showcase-details {
-    gap: 18px;
-    font-size: 14.5px;
-    line-height: 1.6;
-  }
   .hackathon-showcase-overview {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .hackathon-showcase-overview > div:last-child {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-  .hackathon-showcase-overview p,
-  .hackathon-showcase-work li {
-    text-align: left;
-    hyphens: manual;
-  }
-  .hackathon-showcase-details h4 {
-    font-size: 16px;
-  }
-  .hackathon-showcase-work ul {
-    gap: 6px;
   }
 
-  /* ---------- Highlights: the same moving marquee, phone-sized cards ---------- */
-  .highlight-card {
-    width: min(72vw, 280px) !important;
-  }
-  /* Holding a finger on it pauses the scroll so a card can be read or tapped. */
-  .highlights-window:active .highlights-track {
-    animation-play-state: paused;
+  /* ---------- About me actions ---------- */
+  .me-actions {
+    gap: 8px;
   }
 
-  /* ---------- Blogs and subpages ---------- */
-  /* The subpage shell sets its own padding; match the phone column. */
-  .blog-shell {
-    --column-padding: 30px;
-  }
-  .blog-post-header h1 {
-    font-family: var(--serif);
-    font-size: 38px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-  .blog-post-body h2 {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.2;
-  }
-  .blog-page-label :is(strong, h1) {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    text-shadow: none;
+  /* ---------- Projects: the desk is one column ---------- */
+  .pj-desk {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* ---------- Footer quote ---------- */
-  .quote blockquote {
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.35;
+  /* ---------- Footer ---------- */
+  .sf-inner h3 {
+    font-size: 26px;
+  }
+  .sf-inner {
+    padding-inline: 20px;
+  }
+
+  .me {
+    padding-bottom: 28px;
+  }
+
+  /* ---------- Seams between sections ---------- */
+  :root:not([data-theme="light"]) {
+    --seam-dark: #000;
+    --seam-light: rgb(255 255 255 / 8%);
+  }
+  :root[data-theme="light"] {
+    --seam-dark: rgb(0 0 0 / 10%);
+    --seam-light: #fff;
+  }
+  .full-divider::after,
+  .local-divider::after,
+  .profile-header::before,
+  .project-card::before {
+    display: none;
+  }
+  :root :is(.me, .portfolio-section) + .portfolio-section,
+  :root footer > :is(.quote, .qd) {
+    position: relative;
+    margin-top: 40px;
+  }
+  :root :is(.me, .portfolio-section) + .portfolio-section::before,
+  :root footer > :is(.quote, .qd)::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -20px;
+    left: calc(-1 * var(--column-padding));
+    right: calc(-1 * var(--column-padding));
+    width: auto;
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    pointer-events: none;
+  }
+  .footer-dots {
+    display: none;
+  }
+  .sf {
+    padding-top: 0;
+  }
+  .sf-inner {
+    padding-top: 28px;
+  }
+
+  /* ---------- Subpage header ---------- */
+  .sp-crumb-label p {
+    display: none;
+  }
+
+  /* ---------- Details windows: the footer wraps on a narrow screen ---------- */
+  .xp-win-foot {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .xp-win-foot > span {
+    white-space: nowrap;
+  }
+  .xp-dialog {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .mobile-nav {
-    transition: none;
+/* Experience descriptions: smaller on phones only. */
+@media (max-width: 767px) {
+  .xp-lead .xp-headline {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+}
+
+/* Echo's description fits on two lines on phones. */
+@media (max-width: 767px) {
+  .xp-item:has(img[src*="echo-logo"]) .xp-lead .xp-headline {
+    max-width: none;
+  }
+  .xp-item:has(img[src*="echo-logo"]) .xp-lead {
+    gap: 10px;
+  }
+}
+
+.xp-phone {
+  display: none;
+}
+@media (max-width: 767px) {
+  .xp-desk {
+    display: none;
+  }
+  .xp-phone {
+    display: inline;
+  }
+}
+
+/* Experience dates and location: smaller on phones only. */
+@media (max-width: 767px) {
+  .xp-when time {
+    font-size: 11.5px;
+  }
+  .xp-when span {
+    font-size: 10.5px;
+  }
+}
+
+/* Projects: on phones the GitHub card is just a centred "View my GitHub" button. */
+@media (max-width: 767px) {
+  :root :is(.gh-card, .gh-mac) {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  :root :is(.gh-card, .gh-mac) .gh-panel {
+    min-height: 0;
+    width: auto;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  :root :is(.gh-card, .gh-mac) :is(.gh-bar, .gh-repos, .gh-note) {
+    display: none;
+  }
+  :root :is(.gh-card, .gh-mac) .gh-foot {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* Activity total: drop the word "GitHub" beside the count on phones. */
+@media (max-width: 767px) {
+  .activity-total-long {
+    display: none;
+  }
+}
+
+/* "View my GitHub" matches the "View All" button size on phones. */
+@media (max-width: 767px) {
+  :root .gh-foot .gh-button {
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px 0 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :root .gh-foot .gh-button svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* Hackathons archive on phones: one full-size card per event. */
+@media (max-width: 767px) {
+  :root .hackathons-archive .hk-bento,
+  :root .hackathons-archive .hk-bento.hk-bento-three {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+  :root .hackathons-archive .hk-bento-three {
+    margin-top: 12px;
+  }
+  :root .hackathons-archive .hk-tile,
+  :root .hackathons-archive .hk-tile-big {
+    grid-column: auto;
+    grid-row: auto;
+    gap: 10px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  :root .hackathons-archive .hk-tile strong,
+  :root .hackathons-archive .hk-tile-big strong {
+    display: block;
+    overflow: visible;
+    font-size: 17px;
+    line-height: 1.25;
+    -webkit-line-clamp: unset;
+  }
+  :root .hackathons-archive .hk-tile-note,
+  :root .hackathons-archive .hk-tile-kicker,
+  :root .hackathons-archive .hk-tile-venue,
+  :root .hackathons-archive .hk-tile-big .hk-tile-note {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  :root .hackathons-archive .hk-tile-venue {
+    white-space: normal;
+  }
+  :root .hackathons-archive .hk-tile-mark,
+  :root .hackathons-archive .hk-tile-big .hk-tile-mark {
+    width: auto;
+    height: 28px;
+  }
+  :root .hackathons-archive .hk-tile-mark .hk-mark-img,
+  :root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
+  :root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
+    max-width: 120px;
+    max-height: 28px;
+  }
+  :root .hackathons-archive .hk-tile-marks,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+    gap: 10px;
+  }
+  :root .hackathons-archive .hk-cross,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
+    font-size: 15px;
+  }
+  :root .hackathons-archive .hk-tile-chip,
+  :root .hackathons-archive .hk-tile-chip[data-kind] {
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    border-radius: 4px;
+  }
+}
+
+/* Hackathons archive: enough room under the last card for the dock to rest. */
+@media (max-width: 767px) {
+  :root .portfolio-column.blog-column:has(.hackathons-archive) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Hackathons archive: the back button stays in view while scrolling. */
+@media (max-width: 767px) {
+  :root .blog-column:has(.hackathons-archive) .sp-crumb {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    pointer-events: none;
+  }
+  :root .blog-column:has(.hackathons-archive) .sp-crumb a {
+    pointer-events: auto;
+  }
+}
+
+/* Blog titles: smaller on phones only. */
+@media (max-width: 767px) {
+  .bd-toc-line strong {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* "Popular" tag: smaller on phones only. */
+@media (max-width: 767px) {
+  .bd-popular {
+    gap: 3px;
+    padding: 2px 8px 2px 6px;
+    font-size: 9px;
+  }
+  .bd-popular > svg {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* Blog titles stay on one line on phones. */
+@media (max-width: 767px) {
+  .bd-toc-line {
+    gap: 8px;
+  }
+  .bd-toc-line strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bd-toc-line i {
+    display: none;
+  }
+  .bd-toc-line .bd-popular,
+  .bd-toc-line .lucide {
+    flex: none;
+  }
+  .bd-toc-line strong {
+    flex: 0 1 auto;
+  }
+  .bd-toc-line {
+    align-items: center;
+  }
+}
+
+/* Blog titles: small enough to fit on one line on phones. */
+@media (max-width: 767px) {
+  .bd-toc-line strong {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* "Popular" moves to the right end of the date line on phones. */
+.bd-popular-slot {
+  display: none;
+}
+@media (max-width: 767px) {
+  :root .bd-toc-line > .bd-popular {
+    display: none !important;
+  }
+  .bd-toc .bd-meta {
+    display: flex;
+    width: 100%;
+  }
+  .bd-toc .bd-popular-slot {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}
+
+/* No animated flames behind the Popular tag on phones. */
+@media (max-width: 767px) {
+  .bd-popular-slot .bd-fire {
+    display: none;
+  }
+}
+
+/* Footer links: Blogs starts a new line on phones. */
+.sf-break {
+  display: none;
+}
+@media (max-width: 767px) {
+  .sf-break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+}
+
+/* Blog dates read "24 Nov, '26" on phones. */
+.bd-date-short {
+  display: none;
+}
+@media (max-width: 767px) {
+  .bd-date-full {
+    display: none;
+  }
+  .bd-date-short {
+    display: inline;
   }
 }

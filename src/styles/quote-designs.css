@@ -1,0 +1,134 @@
+/* The closing quote (desktop; design lab, `data-quote`). */
+.qd {
+  padding: 40px 0 44px;
+  text-align: left;
+}
+.qd figure {
+  margin: 0;
+}
+.qd blockquote {
+  max-width: none;
+  margin: 0;
+  font-style: normal;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.qd blockquote p {
+  margin: 0;
+  font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.qd figcaption {
+  margin: 0;
+  color: var(--foreground);
+  font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+  /* Instrument Serif has one weight, so the semi bold is drawn with a stroke. */
+  -webkit-text-stroke: 0.6px currentColor;
+  text-align: right;
+}
+.qd figcaption::before {
+  content: "- ";
+}
+/* Brushed silver for the quote and its byline, the retro Apple colours,
+   blended smoothly, for the phrase "we create it.". */
+:root {
+  --silver: linear-gradient(
+    180deg,
+    #fbfbfd 0%,
+    #9a9aa4 38%,
+    #f1f1f5 58%,
+    #7c7c86 100%
+  );
+  --retro: linear-gradient(
+    90deg,
+    #b6e83c,
+    #ffd60a 24%,
+    #ff9f0a 48%,
+    #ff375f 74%,
+    #d63bf0
+  );
+}
+:root[data-theme="light"] {
+  --silver: linear-gradient(
+    180deg,
+    #8d8d96 0%,
+    #3c3c44 40%,
+    #a9a9b3 60%,
+    #2c2c33 100%
+  );
+}
+.qd blockquote p {
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.qd em {
+  font-style: italic;
+  background: var(--retro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The quotation marks, in the same silver. */
+.qd blockquote p:first-child::before,
+.qd blockquote p:last-child::after {
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+  font-size: 1.35em;
+  line-height: 0;
+  vertical-align: -0.12em;
+}
+.qd blockquote p:first-child::before {
+  content: "\201C";
+  margin-right: 0.04em;
+}
+.qd blockquote p:last-child::after {
+  content: "\201D";
+  margin-left: 0.04em;
+}
+
+/* ---------- Reveal ---------- */
+.qd-reveal blockquote p {
+  font-size: 44px;
+  line-height: 1.1;
+}
+.qd-reveal span {
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.18;
+  transition: opacity 260ms ease;
+}
+.qd-reveal span[data-lit="true"] {
+  opacity: 1;
+}
+.qd-reveal span[data-key="true"][data-lit="true"] {
+  background: var(--retro);
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--k) / (var(--n) - 1) * 100%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.qd-reveal figcaption {
+  margin-top: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qd-reveal span {
+    transition: none;
+  }
+}

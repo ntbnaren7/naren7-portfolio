@@ -6,6 +6,8 @@ import { VercelTelemetry } from "./components/VercelTelemetry";
 import { blogReturnUrl, scrollBackToBlogs } from "./lib/blog-scroll";
 import "./styles/shadcn.css";
 import "./styles/global.css";
+import "./styles/light.css";
+import "./styles/mobile-shared.css";
 import "./styles/mobile.css";
 
 const root = createRoot(document.getElementById("root")!);

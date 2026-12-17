@@ -1,0 +1,232 @@
+/* The desktop footer. */
+.sf {
+  display: none;
+}
+/* Its own hero, below the column: the column's edges and their moving glint
+   end with the quote above, so the footer sits on the same desk without them. */
+@media (min-width: 768px) {
+  .sf {
+    position: relative;
+    display: block;
+    overflow-x: clip;
+    padding-top: 24px;
+  }
+  .sf::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--column-width) / 2);
+    width: var(--column-width);
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+  }
+  :root .footer-dots {
+    display: none;
+  }
+}
+/* The top bar's look, opening the page-ending hero: copyright and the time. */
+.sf-bar {
+  position: relative;
+  top: auto;
+  z-index: 1;
+  justify-content: space-between;
+  width: var(--column-width);
+  margin-inline: auto;
+  padding-inline: 10px;
+}
+/* The dock hides the top bar; this one stays in either mode. */
+:root[data-nav="dock"] .menu-bar.sf-bar {
+  display: flex;
+}
+.sf-bar .menu-bar-clock {
+  margin-left: 0;
+}
+@media (min-width: 768px) {
+  .sf ~ .footer-dots {
+    display: none;
+  }
+}
+.sf-inner {
+  width: var(--column-width);
+  margin-inline: auto;
+  padding-top: 40px;
+  text-align: center;
+}
+.sf-inner h3 {
+  margin: 0;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.sf-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-top: 18px;
+}
+.sf-inline a {
+  color: var(--foreground);
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+.sf-inline a:hover {
+  color: #0a84ff;
+}
+:root[data-theme="light"] .sf-inline a:hover {
+  color: #0071e3;
+}
+.sf-inner .sf-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* Sits over the bottom of the city, which runs to the very bottom. */
+  margin-top: -48px;
+  padding-bottom: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 6px #000;
+  text-align: left;
+}
+/* The bar's own glow gives way to the line along the screen's edge. */
+.sf-bar::before,
+.sf-bar::after {
+  display: none;
+}
+.sf-inner .sf-city {
+  width: calc(100% + 240px);
+  max-width: none;
+  margin: 28px -120px 0;
+}
+.sf-city {
+  display: block;
+  /* A little wider than the column, melting into the desk at the sides. */
+  width: calc(var(--column-width) + 240px);
+  max-width: 100%;
+  height: auto;
+  margin: 30px auto 0;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* The dock's retro line, arrived at the bottom of the screen. It starts as
+   narrow as the dock and a dock's height up, then widens and drops to the
+   floor as the dock lets go of it. */
+.sf-edge {
+  position: relative;
+  width: 100vw;
+  height: 6px;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+}
+.sf-edge::before,
+.sf-edge::after {
+  content: "";
+  /* Fixed to the screen's bottom, so it fades in right there instead of
+     scrolling in with the page. */
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: var(--crt-line);
+  -webkit-mask-image: var(--crt-peak);
+  mask-image: var(--crt-peak);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.sf-edge::before {
+  bottom: 0;
+  height: 2px;
+}
+.sf-edge::after {
+  bottom: -2px;
+  height: 8px;
+  filter: blur(8px);
+}
+:root[data-end="true"] .sf-edge::before {
+  opacity: 1;
+}
+:root[data-end="true"] .sf-edge::after {
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-edge::before,
+  .sf-edge::after {
+    transition: none;
+  }
+}
+
+.sf-socials {
+  display: flex;
+  gap: 12px;
+}
+.sf-socials a {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 6px 14px -8px rgb(0 0 0 / 60%);
+  transition: transform 0.2s;
+}
+.sf-socials img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sf-socials a:hover {
+  transform: translateY(-2px);
+}
+.sf-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f1f1f5;
+  color: #1d1d1f;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+.sf-social-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}

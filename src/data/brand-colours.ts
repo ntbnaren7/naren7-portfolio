@@ -1,0 +1,21 @@
+// Each tool in its own colour, as its logo has it. Next.js is black or white,
+// so it is left out and keeps the text colour.
+export const brandColours: Record<string, string> = {
+  python: "#4b8bbe",
+  typescript: "#3178c6",
+  node: "#68a063",
+  react: "#61dafb",
+  tailwind: "#06b6d4",
+  fastapi: "#05998b",
+  langchain: "#2fb08f",
+  langgraph: "#2fb08f",
+  gemini: "#6c8cff",
+  pytorch: "#ee4c2c",
+  "scikit-learn": "#f7931e",
+  numpy: "#4dabcf",
+  postgresql: "#4f8ec5",
+  sqlalchemy: "#e04b2d",
+  pydantic: "#e92063",
+  razorpay: "#3395ff",
+  supabase: "#3ecf8e",
+};

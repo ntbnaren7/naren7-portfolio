@@ -1,0 +1,113 @@
+/* TEMPORARY: the design lab switcher. */
+.design-lab {
+  position: fixed;
+  z-index: 60;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 10px;
+  max-width: 214px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgb(28 28 30 / 82%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 10%),
+    0 10px 30px rgb(0 0 0 / 35%);
+  color: #f5f5f7;
+  font:
+    500 11.5px/1.3 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+}
+.design-lab:not([data-open]) {
+  padding: 0;
+}
+.design-lab-toggle {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.design-lab-group {
+  display: grid;
+  gap: 5px;
+  padding: 0 2px;
+}
+.design-lab-group p {
+  margin: 0;
+  color: #98989d;
+  font-size: 10.5px;
+}
+.design-lab-group [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.design-lab-group [role="radio"] {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 8%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.design-lab-group [role="radio"][aria-checked="true"] {
+  background: #0a84ff;
+  color: #fff;
+}
+@media (max-width: 767px) {
+  .design-lab {
+    display: none;
+  }
+}
+
+/* Replays the hello intro without a refresh. */
+.design-lab-play {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px 9px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(28 28 30 / 82%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 10%),
+    0 10px 30px rgb(0 0 0 / 35%);
+  color: #f5f5f7;
+  font:
+    600 12px/1 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.design-lab-play svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+.design-lab-play:hover {
+  background: #0a84ff;
+}
+@media (max-width: 767px) {
+  .design-lab-play {
+    display: none;
+  }
+}

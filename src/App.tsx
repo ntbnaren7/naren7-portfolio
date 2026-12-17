@@ -1,32 +1,40 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CommandMenu } from "./components/CommandMenu";
-import { SectionIndex } from "./components/SectionIndex";
+import { DockNav } from "./components/DockNav";
+import { MenuBar } from "./components/MenuBar";
 import { MobileNav } from "./components/MobileNav";
 import { BlogSection } from "./components/sections/BlogSection";
 import { ExperienceSection } from "./components/sections/ExperienceSection";
+import { ExperienceTimeline } from "./components/sections/ExperienceTimeline";
 import { HighlightsSection } from "./components/sections/HighlightsSection";
 import { GitHubActivitySection } from "./components/sections/GitHubActivitySection";
 import { HackathonsSection } from "./components/sections/HackathonsSection";
 // import { OpenSourceSection } from "./components/sections/OpenSourceSection";
 import { ProfileHeader } from "./components/sections/ProfileHeader";
+import { AboutSection } from "./components/about/AboutSection";
+import { HelloIntro, shouldPlayIntro } from "./components/intro/HelloIntro";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { InsightsSection } from "./components/sections/InsightsSection";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
+import { QuoteSection } from "./components/sections/QuoteSection";
+import { SiteFooter } from "./components/sections/SiteFooter";
 import { SkillsSection } from "./components/sections/SkillsSection";
-import { profile } from "./data/portfolio";
 import { ResumeDialog } from "./components/ResumeDialog";
-import { Icon } from "./components/ui/Icon";
-import {
-  getVisibleSurveyPoints,
-  ThemeSurveyPoints,
-  type SurveyPoint,
-} from "./components/ui/ThemeSurveyPoints";
+import { DesignLab } from "./components/DesignLab";
 import { transitionTheme } from "./lib/theme-transition";
 
 export function App() {
   const [commandsOpen, setCommandsOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [surveyPoints, setSurveyPoints] = useState<SurveyPoint[]>([]);
-  const surveyTimer = useRef<number | undefined>(undefined);
+  // Desktop is getting the new About me; phones keep their own header for now.
+  const desktop = useMediaQuery("(min-width: 0px)");
+  const [intro, setIntro] = useState(
+    () =>
+      !document.documentElement.classList.contains("blog-return") &&
+      shouldPlayIntro(),
+  );
+  const endIntro = useCallback(() => setIntro(false), []);
   const [light, setLight] = useState(() => {
     try {
       return localStorage.getItem("portfolio-theme") === "light";
@@ -34,40 +42,21 @@ export function App() {
       return false;
     }
   });
+  const switching = useRef(false);
   const toggleTheme = () => {
-    if (surveyTimer.current !== undefined) return;
+    // Ignore repeat clicks until the wipe has finished.
+    if (switching.current) return;
+    switching.current = true;
+    window.setTimeout(() => {
+      switching.current = false;
+    }, 700);
 
     const nextLight = !light;
-    const theme = nextLight ? "light" : "dark";
-    const updateTheme = () => {
-      document.documentElement.dataset.theme = theme;
+    transitionTheme(() => {
+      document.documentElement.dataset.theme = nextLight ? "light" : "dark";
       flushSync(() => setLight(nextLight));
-    };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      transitionTheme(updateTheme);
-      return;
-    }
-
-    const settleTheme = () => {
-      transitionTheme(updateTheme);
-      // Ignore repeat clicks until the crossfade has finished.
-      surveyTimer.current = window.setTimeout(() => {
-        surveyTimer.current = undefined;
-      }, 400);
-    };
-    const points = getVisibleSurveyPoints();
-    if (points.length === 0) {
-      settleTheme();
-      return;
-    }
-
-    setSurveyPoints(points);
-    surveyTimer.current = window.setTimeout(() => {
-      flushSync(() => setSurveyPoints([]));
-      settleTheme();
-    }, 600);
+    });
   };
-  useEffect(() => () => window.clearTimeout(surveyTimer.current), []);
   useEffect(() => {
     const theme = light ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
@@ -96,16 +85,30 @@ export function App() {
       <a className="skip-link" href="#experience">
         Skip to experience
       </a>
-      <SectionIndex />
       <MobileNav light={light} onToggleTheme={toggleTheme} />
-      <main className="portfolio-column">
-        <ProfileHeader
-          onOpenCommands={() => setCommandsOpen(true)}
+      {desktop && (
+        <DockNav
           light={light}
           onToggleTheme={toggleTheme}
+          onOpenCommands={() => setCommandsOpen(true)}
           onOpenResume={() => setResumeOpen(true)}
         />
-        <ExperienceSection />
+      )}
+      <main id="top" className="portfolio-column">
+        <MenuBar
+          light={light}
+          onToggleTheme={toggleTheme}
+          onOpenCommands={() => setCommandsOpen(true)}
+        />
+        {desktop ? (
+          <AboutSection
+            onOpenResume={() => setResumeOpen(true)}
+            onSayHello={() => setIntro(true)}
+          />
+        ) : (
+          <ProfileHeader onOpenResume={() => setResumeOpen(true)} />
+        )}
+        {desktop ? <ExperienceTimeline /> : <ExperienceSection />}
         <ProjectsSection />
         <HackathonsSection />
         <GitHubActivitySection />
@@ -113,29 +116,15 @@ export function App() {
         <SkillsSection />
         <BlogSection />
         <HighlightsSection />
+        <InsightsSection />
         <footer>
-          <div className="quote full-divider">
-            <blockquote>"{profile.quote}"</blockquote>
-            <p>
-              <span />
-              {profile.quoteAuthor}
-              <span />
-            </p>
-          </div>
-          <div className="footer-dots">
-            <a
-              className="design-credit"
-              href="https://www.ashutoshx7.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Design by ashutoshx7
-              <Icon name="arrow-up-right" size={13} />
-            </a>
-          </div>
+          <QuoteSection />
+          <div className="footer-dots"></div>
         </footer>
       </main>
-      <ThemeSurveyPoints points={surveyPoints} />
+      <SiteFooter onOpenResume={() => setResumeOpen(true)} />
+      {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
+      {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu
         open={commandsOpen}
         onClose={() => setCommandsOpen(false)}

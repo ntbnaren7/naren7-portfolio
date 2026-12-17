@@ -1,7 +1,8 @@
 :root {
   /* Fixed reading width (what a 1920px screen got from the old 40%), so
      smaller laptops keep the same layout instead of squeezing it. */
-  --column-width: min(768px, 100% - 64px);
+  --column-width: min(880px, 100% - 64px);
+  --edge-width: 3px;
 }
 .portfolio-shell {
   position: relative;
@@ -14,25 +15,75 @@
   margin-inline: auto;
   padding-inline: var(--column-padding);
 }
+/* ---------- Side edges ---------- */
+/* A polished aluminium edge on desktop. Phones restyle these
+   pseudo-elements as hatched rails in mobile.css. */
 .portfolio-column::before,
 .portfolio-column::after {
   content: "";
   position: absolute;
+  z-index: 1;
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--divider) 0 1px,
-    transparent 1px 6px
-  );
+  width: var(--edge-width);
   pointer-events: none;
 }
 .portfolio-column::before {
-  left: 0;
+  left: calc(-1 * var(--edge-width));
 }
 .portfolio-column::after {
-  right: 0;
+  right: calc(-1 * var(--edge-width));
+}
+
+@media (min-width: 768px) {
+  /* Polished: the edge itself melts into the page, and only its
+     reflection shows: a streak of light that slides down the side as the
+     page scrolls. */
+  .portfolio-column::before,
+  .portfolio-column::after {
+    background-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--edge-glint) 50%,
+      transparent
+    );
+    background-size: 100% 38vh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: 0 30%;
+    /* At the end of the column the glint fades out rather than being cut. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 260px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 260px),
+      transparent
+    );
+  }
+  @supports (animation-timeline: scroll()) {
+    .portfolio-column::before,
+    .portfolio-column::after {
+      animation: edge-glint linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-column::before,
+    .portfolio-column::after {
+      animation: none;
+    }
+  }
+}
+@keyframes edge-glint {
+  from {
+    background-position: 0 -20%;
+  }
+  to {
+    background-position: 0 120%;
+  }
 }
 .full-divider,
 .local-divider {
@@ -55,6 +106,16 @@
   left: -18px;
   right: -18px;
   background: var(--local-divider-rule);
+}
+/* Desktop drops the dotted page-wide rules; phones restyle them as
+   hairlines in mobile.css. */
+@media (min-width: 768px) {
+  .full-divider::after,
+  .profile-header::before,
+  .portfolio-section::before,
+  .project-card::before {
+    display: none;
+  }
 }
 .section-heading {
   display: flex;
@@ -109,127 +170,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.section-index {
-  position: fixed;
-  z-index: 10;
-  top: calc(22vh + 8px);
-  left: calc(50% + var(--column-width) / 2 + 12px);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.section-index h2 {
-  margin-bottom: 4px;
-  font-size: 10px;
-  line-height: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--quiet);
-}
-.section-index a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  letter-spacing: 0.05em;
-  color: var(--quiet);
-  transition: color 0.3s;
-}
-.section-index-line {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 12px;
-  height: 1px;
-  background: var(--quiet);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.section-index-label {
-  margin-left: 12px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.section-index a.active .section-index-line {
-  transform: scaleX(1);
-}
-.section-index a.active .section-index-label {
-  transform: translateX(12px);
-}
-.section-index a.active {
-  color: var(--body-text);
-}
-.section-index a:hover {
-  color: var(--muted);
-}
-.hero-banner {
-  position: relative;
-  height: 22vh;
-  margin-inline: -16px;
-  overflow: hidden;
-  background: #081b37;
-}
-.hero-banner > img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: center 65%;
-}
-.hero-banner-day {
-  opacity: 0;
-  transition: opacity 520ms ease;
-}
-:root[data-theme="light"] .hero-banner-day {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-banner-day {
-    transition: none;
-  }
-}
-.hero-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, #0006, transparent 40%),
-    linear-gradient(to right, #0005, transparent 8%, transparent 92%, #0005);
-  pointer-events: none;
-}
-.banner-atmosphere {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-.hero-clock {
-  position: absolute;
-  right: 8px;
-  bottom: 12px;
-  z-index: 2;
-  font-family: Doto, monospace;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: #a1a1aa99;
-}
-:root[data-theme="light"] .hero-banner {
-  background: #8bc4f5;
-}
-:root[data-theme="light"] .hero-banner::after {
-  opacity: 0.35;
-}
-:root[data-theme="light"] .hero-clock {
-  color: #1e293be6;
-  text-shadow: 0 1px 2px #ffffffb3;
 }
 .profile-header {
   height: 112px;
@@ -422,30 +362,6 @@
   background-size: 16px 16px;
   mask-image: linear-gradient(to bottom, #0008, transparent);
 }
-.design-credit {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 12px;
-  text-underline-offset: 4px;
-  transition: color 150ms ease;
-}
-.design-credit:hover {
-  color: var(--foreground);
-  text-decoration: underline;
-}
-.design-credit:focus-visible {
-  outline: 2px solid var(--muted);
-  outline-offset: 6px;
-}
-/* Only shown when it fits beside the column; ⌘K covers smaller windows. */
-@media (max-width: 1179px) {
-  .section-index {
-    display: none;
-  }
-}
 @media (max-width: 767px) {
   :root {
     --column-width: 100%;
@@ -463,5 +379,123 @@
   }
   .profile-controls {
     gap: 12px;
+  }
+}
+
+/* ---------- Desk, screen and seams (desktop) ---------- */
+/* The column is a solid panel in the page colour, black in dark and white
+   in light, set on a desk whose finish the design lab picks. The panel has
+   no hard edge: it melts into the desk over about 200px each side, on an
+   eased curve so there is no visible band. Sections are parted by engraved seams that
+   fade out towards the sides. */
+@media (min-width: 768px) {
+  :root:not([data-theme="light"]) {
+    --surface: #111113;
+    --surface-hover: #18181b;
+    --desk: #020203;
+    --seam-dark: #000;
+    --seam-light: rgb(255 255 255 / 7%);
+  }
+  :root[data-theme="light"] {
+    --desk: #f0f0f2;
+    --seam-dark: rgb(0 0 0 / 10%);
+    --seam-light: #fff;
+  }
+  :root {
+    --panel-in: calc(50% - var(--column-width) / 2);
+    --panel-out: calc(50% + var(--column-width) / 2);
+    --panel-fade: linear-gradient(
+      to right,
+      transparent calc(var(--panel-in) - 200px),
+      color-mix(in srgb, var(--background) 16%, transparent)
+        calc(var(--panel-in) - 150px),
+      color-mix(in srgb, var(--background) 50%, transparent)
+        calc(var(--panel-in) - 98px),
+      color-mix(in srgb, var(--background) 84%, transparent)
+        calc(var(--panel-in) - 45px),
+      var(--background) var(--panel-in),
+      var(--background) var(--panel-out),
+      color-mix(in srgb, var(--background) 84%, transparent)
+        calc(var(--panel-out) + 45px),
+      color-mix(in srgb, var(--background) 50%, transparent)
+        calc(var(--panel-out) + 98px),
+      color-mix(in srgb, var(--background) 16%, transparent)
+        calc(var(--panel-out) + 150px),
+      transparent calc(var(--panel-out) + 200px)
+    );
+  }
+  body {
+    background: var(--panel-fade), var(--desk);
+    background-attachment: fixed;
+  }
+  .portfolio-column {
+    min-height: 100vh;
+  }
+
+  :root :is(.me, .portfolio-section) + .portfolio-section,
+  :root footer > :is(.quote, .qd) {
+    margin-top: 48px;
+  }
+  :root :is(.me, .portfolio-section) + .portfolio-section::before,
+  :root footer > :is(.quote, .qd)::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -24px;
+    left: calc(-1 * var(--column-padding));
+    right: calc(-1 * var(--column-padding));
+    width: auto;
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    /* The seam fades out at both ends, into the panel's soft edge. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    pointer-events: none;
+  }
+  :root footer > :is(.quote, .qd) {
+    position: relative;
+  }
+  .me {
+    padding-bottom: 24px;
+  }
+  /* No dotted field under the footer either. */
+  .footer-dots::before {
+    display: none;
+  }
+}
+
+/* ---------- The desk ---------- */
+/* The fine pinstripe of the first Mac OS X, on the sides only: the column
+   stays solid black (white in light), and the stripes melt into it under the
+   panel's soft fade. It stays put while the page scrolls. */
+@media (min-width: 768px) {
+  /* Pinstripe: the fine horizontal stripes of the first Mac OS X. */
+  :root body {
+    background:
+      var(--panel-fade),
+      repeating-linear-gradient(to bottom, #111114 0 2px, #050506 2px 4px);
+    background-attachment: fixed;
+  }
+  :root[data-theme="light"] body {
+    background:
+      var(--panel-fade),
+      repeating-linear-gradient(to bottom, #f7f7f9 0 2px, #e7e7eb 2px 4px);
+    background-attachment: fixed;
   }
 }

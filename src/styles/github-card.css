@@ -1,0 +1,212 @@
+/* The GitHub cell next to the projects (desktop and tablet only). */
+.gh-card,
+.gh-mac {
+  display: none;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .gh-card {
+    display: block;
+  }
+  .gh-mac {
+    display: flex;
+  }
+  .gh-card .gh-panel {
+    min-height: 100%;
+  }
+}
+.gh-panel {
+  --gh-line: color-mix(in srgb, var(--foreground) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--soft-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+.gh-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--gh-line);
+}
+.gh-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--gh-line);
+  font-size: 12px;
+}
+.gh-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.gh-bar a {
+  color: var(--muted);
+}
+.gh-bar a:hover {
+  color: var(--foreground);
+}
+.gh-repos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gh-repos li {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--gh-line);
+}
+.gh-repos li:last-child {
+  border-bottom: 0;
+}
+.gh-repo-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gh-repo-top a {
+  overflow: hidden;
+  color: #4493f8;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gh-repo-top a:hover {
+  text-decoration: underline;
+}
+:root[data-theme="light"] .gh-repo-top a {
+  color: #0969da;
+}
+.gh-public {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--gh-line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 17px;
+}
+.gh-repos p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.gh-repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.gh-repo-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gh-repo-meta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.gh-skeleton::before {
+  content: "";
+  width: 45%;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--gh-line);
+}
+.gh-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.gh-foot .gh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.gh-foot .gh-button:hover {
+  filter: brightness(1.06);
+  color: #fff;
+}
+
+/* Inside the desktop window: no frame of its own, on the window's colours. */
+.gh-mac .gh-panel {
+  flex: 1;
+  margin: 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--win-ink);
+  --gh-line: color-mix(in srgb, var(--win-ink) 12%, transparent);
+}
+.gh-mac .gh-bar a,
+.gh-mac .gh-repos p,
+.gh-mac .gh-repo-meta,
+.gh-mac .gh-note {
+  color: var(--win-title);
+}
+.gh-mac .gh-repos li {
+  padding-block: 7px;
+}
+.gh-mac .gh-repos p {
+  line-height: 1.5;
+}
+.gh-side {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.gh-side span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gh-side i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.gh-mac .gh-side {
+  color: var(--win-title);
+}

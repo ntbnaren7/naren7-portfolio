@@ -7,8 +7,9 @@ import {
   MousePointerClick,
   ShieldCheck,
   X,
+  Bell,
 } from "lucide-react";
-import { BellIcon } from "./ui/BellIcon";
+import "../styles/subscribe-dialog.css";
 import { blogs } from "../data/portfolio";
 import {
   isValidEmail,
@@ -127,29 +128,37 @@ export function BlogSubscribeDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="subscribe-banner" aria-hidden="true">
-        <span
-          className="subscribe-raven"
-          data-done={done || undefined}
-          key={done ? "done" : "idle"}
+      <div className="sd-bar">
+        <button
+          type="button"
+          className="sd-light"
+          onClick={onClose}
+          aria-label="Close"
         >
-          <img src="/images/raven/raven.png" alt="" width={96} height={96} />
-        </span>
+          <X size={8} strokeWidth={3.2} aria-hidden="true" />
+        </button>
+        <span className="sd-light sd-light-y" aria-hidden="true" />
+        <span className="sd-light sd-light-g" aria-hidden="true" />
+        <span className="sd-title">Notify me</span>
       </div>
-      <button
-        type="button"
-        className="subscribe-close"
-        onClick={onClose}
-        aria-label="Close"
-      >
-        <X size={16} aria-hidden="true" />
-      </button>
 
       <div className="subscribe-body">
         {done ? (
           <div className="subscribe-done" role="status">
-            <p className="subscribe-eyebrow">One last step</p>
-            <h2 id={titleId}>Check your inbox</h2>
+            <div className="sd-head">
+              <span className="sd-raven" data-done aria-hidden="true">
+                <img
+                  src="/images/raven/raven.png"
+                  alt=""
+                  width={44}
+                  height={44}
+                />
+              </span>
+              <div>
+                <p className="subscribe-eyebrow">One last step</p>
+                <h2 id={titleId}>Check your inbox</h2>
+              </div>
+            </div>
             <p id={noteId} className="subscribe-note">
               The raven just flew a confirmation link to{" "}
               <strong>{sentTo}</strong>. Tap it and you’re in.
@@ -161,7 +170,7 @@ export function BlogSubscribeDialog({
             <div className="subscribe-done-actions">
               {inbox && (
                 <a
-                  className="small-button tactile-button tactile-button-primary"
+                  className="sd-key"
                   href={inbox.href}
                   target="_blank"
                   rel="noreferrer"
@@ -170,18 +179,35 @@ export function BlogSubscribeDialog({
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}
-              <button type="button" className="framed-button" onClick={onClose}>
+              <button
+                type="button"
+                className="sd-key sd-key-quiet"
+                onClick={onClose}
+              >
                 Done
               </button>
             </div>
           </div>
         ) : (
           <form className="subscribe-form" onSubmit={onSubmit} noValidate>
-            <p className="subscribe-eyebrow">
-              <span className="subscribe-live-dot" aria-hidden="true" />
-              naren7’s raven
-            </p>
-            <h2 id={titleId}>Never miss a new blog</h2>
+            <div className="sd-head">
+              <span
+                className="sd-raven"
+                data-done={done || undefined}
+                aria-hidden="true"
+              >
+                <img
+                  src="/images/raven/raven.png"
+                  alt=""
+                  width={44}
+                  height={44}
+                />
+              </span>
+              <div>
+                <p className="subscribe-eyebrow">naren7’s raven</p>
+                <h2 id={titleId}>Never miss a new blog</h2>
+              </div>
+            </div>
             <p id={noteId} className="subscribe-note">
               Every time I publish, a raven lands in your inbox with a link
               straight to it. That’s it. No newsletters, nothing else.
@@ -243,7 +269,7 @@ export function BlogSubscribeDialog({
               />
               <button
                 type="submit"
-                className="small-button tactile-button tactile-button-primary subscribe-submit"
+                className="sd-key subscribe-submit"
                 disabled={status === "submitting"}
               >
                 {status === "submitting" ? (
@@ -253,7 +279,12 @@ export function BlogSubscribeDialog({
                     aria-hidden="true"
                   />
                 ) : (
-                  <BellIcon size={14} />
+                  <Bell
+                    className="bell-icon-body"
+                    size={14}
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
                 )}
                 {status === "submitting" ? "Sending…" : "Notify me"}
               </button>

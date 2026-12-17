@@ -4,20 +4,20 @@ export const highlights = [
       "Selected in the top 1% of applicants for the Cashfree × Sarvam Buildathon",
     image: "/images/highlights/cashfree-sarvam-selection-email.webp",
     label: "Cashfree × Sarvam",
-    width: 255,
+    width: 280,
   },
   {
     title:
       "Ranked #816 globally and first on campus at Amazon ML Challenge 2025",
-    image: "/images/hackathons/amazon-ml-challenge/results.webp",
+    image: "/images/highlights/amazon-ml-rank-centered.webp",
     label: "Amazon MLC",
     width: 300,
   },
   {
-    title: "One of 10 selected to represent CSE PSNACET at Google Ananta",
+    title: "1 of 10 selected to represent PSNACET at Google Ananta",
     image: "/images/highlights/google-ananta-visit.webp",
     label: "Google Ananta",
-    width: 285,
+    width: 236,
     url: "https://www.linkedin.com/posts/naren-tech_googleananta-googleindia-techecosystem-activity-7399704158330793985-nmLR",
   },
   {
@@ -32,14 +32,14 @@ export const highlights = [
     title: "Invited by WSAudiology’s VP of R&D to discuss echo",
     image: "/images/highlights/wsaudiology-team-photo.webp",
     label: "WSAudiology",
-    width: 300,
+    width: 392,
     url: "https://www.linkedin.com/posts/naren-tech_still-low-key-buzzing-from-this-day-a-huge-activity-7391838128782630912-4GRj",
   },
   {
     title:
-      "Completed Blitz with echo. 40 selected from 1,000+ college applications.",
+      "Completed Blitz with echo.\n40 selected from 1,000+ college applications.",
     image: "/images/highlights/t-hub-blitz-portrait.webp",
     label: "T-Hub",
-    width: 300,
+    width: 230,
   },
 ];

@@ -11,6 +11,8 @@ export const profile = {
   philosophy:
     "I think beyond code - combining tech, design, and business to bring ideas to life.",
   currentProjects: ["ECHO", "Scribe"],
+  // The invite link to the Madly server. Empty hides the Join button's link.
+  madlyUrl: "",
   bookingUrl: "https://calendly.com/a-naren1308",
   contactUrl: "mailto:community.naren1308@gmail.com",
   githubUrl: "https://github.com/ntbnaren7",
@@ -48,8 +50,8 @@ export const experiences: typeof reference.experiences = [
   {
     id: "hyle-global",
     title: "Hyle Global",
-    role: "AI Engineer Intern",
-    date: "Jun 2026 - Aug 2026",
+    role: "Founding Engineer",
+    date: "Jun 2026 - Present",
     location: "Remote · Chennai",
     image: "/images/experience/hyle-global-logo.png",
     stats: [

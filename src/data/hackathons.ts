@@ -28,6 +28,42 @@ type HackathonItem = {
 
 export const hackathons: HackathonItem[] = [
   {
+    name: "Stripe × The Product Folks: Make It Count",
+    project: "ColdProof",
+    location: "Chennai",
+    solution:
+      "ColdProof turns signed temperature evidence from air shipments into Stripe invoice adjustments or carrier claims. A logger in the box signs every reading into a hash chain, and each warm spell is placed on the leg where it happened.",
+    role: "Builder",
+    tech: [
+      "Python",
+      "PostgreSQL",
+      "Stripe Billing",
+      "Stripe Invoicing",
+      "Stripe Checkout",
+      "Webhooks",
+      "Hash chain",
+    ],
+    showcase: {
+      title: "Stripe Make It Count, Chennai",
+      rationale:
+        "When a box of chilled seafood arrives warm, nobody can say whose leg it happened on, and the airline claim deadline passes during the argument. Signed evidence decides who pays, and quickly.",
+      linkedinPreview: {
+        author: "Naren A",
+        summary:
+          "Spent the weekend at Make it Count, Chennai, by Stripe x The Product Folks. We built ColdProof: a system that turns verifiable temperature evidence from air shipments into invoice adjustments or carrier claims using Stripe. Somehow ended up with 690 automated tests for a hackathon project.",
+      },
+      images: [],
+    },
+    whatIBuilt: [
+      "Signed every temperature reading into a hash chain, so the log is hard to fake.",
+      "Placed each warm spell on the exporter, airline or importer leg, then reduced the invoice or prepared a carrier claim.",
+      "Wired Stripe Quotes, Checkout, Invoicing, credit notes and usage meters, driven by webhooks.",
+      "Wrote 690 automated tests.",
+    ],
+    githubUrl: "https://github.com/ntbnaren7/coldproof",
+    linkedinUrl: "https://lnkd.in/p/gCMB_FiP",
+  },
+  {
     name: "Cerebral Valley × DeepMind Hackathon",
     project: "Conclave",
     location: "WeWork Roshni Tech Hub, Bangalore",

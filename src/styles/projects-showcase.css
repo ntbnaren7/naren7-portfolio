@@ -1,0 +1,589 @@
+/* The Projects designs under review (design lab, `data-projects`). They share
+   the Experience section's surfaces, so only what is new lives here: the
+   status pill, the logo crop, and the project details window. */
+
+/* The status: a dot and a word, like "Live" or "Building". */
+.pj-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--about-grey);
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+}
+.pj-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+.pj-status-live i {
+  background: #30d158;
+  box-shadow: 0 0 6px rgb(48 209 88 / 60%);
+}
+.pj-status-building i {
+  background: #ff9f0a;
+  box-shadow: 0 0 6px rgb(255 159 10 / 55%);
+}
+
+/* A project with no logo image shows a monogram tile in the bezel: its letters
+   in the project's own colours, until a real logo is supplied. */
+.pj-mark {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: calc(var(--xp-logo) * 0.62);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  padding-bottom: 0.08em;
+}
+.pj-win .xp-logo {
+  --xp-logo: 64px;
+}
+
+/* The shelf's rows: the company name line becomes the project name, with the
+   status where the dates sit. */
+.pj-shelf .xp-head h3 {
+  font-size: 18px;
+}
+.pj-shelf .pj-status {
+  padding-top: 4px;
+}
+
+/* ---------- The project details window ---------- */
+.pj-dialog {
+  width: min(660px, calc(100vw - 48px));
+}
+.pj-win {
+  padding-top: 0;
+}
+/* The screenshot, across the top, inside the window's rounded corners. */
+.pj-win-shot {
+  margin: 0 -32px 22px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #0b0b0c;
+  aspect-ratio: 16 / 6.2;
+  box-shadow: inset 0 -1px 0 var(--about-hairline);
+}
+.pj-win-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.pj-win .xp-win-head .pj-status {
+  margin-top: 6px;
+}
+.pj-win-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Visit: the same blue key as the rest of the site. */
+.xp-win-foot .pj-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  height: 30px;
+  margin-right: 6px;
+  padding: 0 12px 0 14px;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
+}
+.xp-win-foot .pj-visit:hover {
+  filter: brightness(1.06);
+}
+.xp-win-foot .pj-visit:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+/* ---------- Design 2: the hero ---------- */
+/* The lead project: its screenshot in a silver bezel, the same chrome ring as
+   the profile picture and the logos, then the name, stack, headline and a
+   Visit key. */
+.pj-hero {
+  --pj-frame: 3px;
+  --xp-logo: 52px;
+  --xp-frame: 3px;
+  margin: 18px 0 0;
+  cursor: pointer;
+}
+.pj-hero-frame {
+  padding: var(--pj-frame);
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 40%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #fbfbfd,
+      #8d8d96 8%,
+      #f1f1f5 17%,
+      #64646d 28%,
+      #dcdce4 38%,
+      #cfdcff 45%,
+      #fbfbfd 52%,
+      #74747d 64%,
+      #eee4ff 73%,
+      #a0a0a8 84%,
+      #fbfbfd
+    );
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 75%),
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 18px 40px -14px rgb(0 0 0 / 60%);
+  position: relative;
+}
+:root[data-theme="light"] .pj-hero-frame {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 22%),
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 25%),
+    0 18px 40px -18px rgb(0 0 0 / 28%);
+}
+.pj-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--pj-frame);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 60%),
+    inset 0 1px 3px rgb(0 0 0 / 45%);
+  pointer-events: none;
+}
+.pj-hero-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7.4;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: #0b0b0c;
+}
+
+.pj-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}
+.pj-hero-name {
+  flex: 1;
+  min-width: 0;
+}
+.pj-hero-name h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.pj-hero-name .pj-status {
+  margin-top: 3px;
+}
+.pj-hero-stack {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-hero-stack li {
+  display: grid;
+  place-items: center;
+  color: var(--brand, var(--ink));
+}
+.pj-hero-headline {
+  max-width: 34em;
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 540;
+  line-height: 1.32;
+  letter-spacing: -0.022em;
+}
+.pj-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.pj-visit-solo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 13px 0 15px;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%),
+    0 1px 2px rgb(0 40 120 / 40%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
+}
+.pj-visit-solo:hover {
+  filter: brightness(1.06);
+}
+.pj-visit-solo:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+.pj-hero:hover .xp-arrow svg {
+  filter: brightness(1.12) drop-shadow(0 0 7px rgb(255 55 95 / 60%))
+    drop-shadow(0 3px 9px rgb(34 211 255 / 45%));
+}
+
+/* The compact rows under the hero. */
+.pj-rest {
+  margin-top: 38px;
+}
+
+/* ---------- The desktop ---------- */
+/* The projects as Mac windows on a pearlescent silver sky, inside a dark
+   rounded screen frame. Each window: a light grey title bar with the three
+   traffic lights and the name centred in grey, the content inset below it, a
+   dark outline with a bright inner edge, and a deep soft shadow. */
+.pj-desk {
+  --win: #f5f5f7;
+  --win-ink: #1d1d1f;
+  --win-bar-top: #ececee;
+  --win-bar-bottom: #d9d9dc;
+  --win-title: #8a8a8e;
+  --win-edge: rgb(0 0 0 / 22%);
+  --win-light: rgb(255 255 255 / 70%);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin: 18px 0 0;
+}
+:root:not([data-theme="light"]) .pj-desk {
+  --win: #1c1c1e;
+  --win-ink: #f5f5f7;
+  --win-bar-top: #3c3c3f;
+  --win-bar-bottom: #2d2d30;
+  --win-title: #a1a1a6;
+  --win-edge: rgb(255 255 255 / 12%);
+  --win-light: rgb(255 255 255 / 14%);
+}
+.pj-mac {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--win);
+  box-shadow:
+    0 0 0 1px var(--win-edge),
+    inset 0 0 0 1px var(--win-light),
+    0 22px 44px -12px rgb(0 0 0 / 55%);
+  color: var(--win-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The title bar: a light grey gradient, the lights on the left, the title
+   centred. The windows are fixed in place. */
+.pj-mac-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 70px;
+  background: linear-gradient(
+    180deg,
+    var(--win-bar-top),
+    var(--win-bar-bottom)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--win-light),
+    inset 0 -1px 0 rgb(0 0 0 / 28%);
+  cursor: default;
+}
+.pj-mac-title {
+  overflow: hidden;
+  color: var(--win-title);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The traffic lights: colour only. They are decoration, not buttons. */
+.pj-mac-lights {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  display: flex;
+  gap: 8px;
+}
+.pj-light {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 28%);
+}
+.pj-light-red {
+  background: #ff5f57;
+}
+.pj-light-yellow {
+  background: #febc2e;
+}
+.pj-light-green {
+  background: #28c840;
+}
+
+.pj-mac-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 6px 6px 12px;
+}
+/* The silver bezel belongs to the project's screenshot only, not the whole
+   window: the chrome runs edge to edge across the window under the title bar,
+   with the screenshot flush inside it. The text below sits on the plain
+   window. The GitHub window has no screenshot and no bezel. */
+.pj-mac:not(.gh-mac) .pj-mac-body {
+  padding: 0 0 12px;
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot {
+  --bezel: 2px;
+  padding: var(--bezel);
+  border-radius: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 40%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #fbfbfd,
+      #8d8d96 8%,
+      #f1f1f5 17%,
+      #64646d 28%,
+      #dcdce4 38%,
+      #cfdcff 45%,
+      #fbfbfd 52%,
+      #74747d 64%,
+      #eee4ff 73%,
+      #a0a0a8 84%,
+      #fbfbfd
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 45%),
+    0 1px 0 rgb(0 0 0 / 60%);
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot::after {
+  content: "";
+  position: absolute;
+  inset: var(--bezel);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 60%),
+    inset 0 1px 3px rgb(0 0 0 / 45%);
+  pointer-events: none;
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot {
+  position: relative;
+}
+/* The bezel is a rounded frame around the screenshot with the window showing
+   around it, so it does not touch the corners. */
+.pj-mac:not(.gh-mac) .pj-mac-body {
+  padding: 6px 6px 12px;
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot {
+  --bezel: 3px;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 70%),
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 10px 22px -12px rgb(0 0 0 / 55%);
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot::after {
+  border-radius: 4px;
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot img {
+  border-radius: 4px;
+}
+.pj-mac:not(.gh-mac) .pj-mac-info {
+  padding: 14px 6px 2px 8px;
+}
+.pj-mac-shot img {
+  display: block;
+  border-radius: 4px;
+  background: #0b0b0c;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+  pointer-events: none;
+}
+.pj-mac-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 6px 2px 8px;
+}
+.pj-mac-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.pj-mac-foot .pj-hero-stack {
+  margin: 0;
+}
+.pj-mac-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pj-mac-line h3 {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--win-ink);
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+}
+.pj-mac-info > p {
+  margin: 6px 0 0;
+  color: color-mix(in srgb, var(--win-ink) 78%, transparent);
+  font-size: 14px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+.pj-mac .pj-mac-line .pj-status {
+  line-height: 1.2;
+}
+.pj-mac .pj-status {
+  color: color-mix(in srgb, var(--win-ink) 55%, transparent);
+}
+.pj-mac .pj-hero-stack {
+  gap: 12px;
+}
+.pj-mac .pj-hero-stack li {
+  color: var(--brand, var(--win-ink));
+}
+
+.pj-mac .pj-visit-solo {
+  height: 28px;
+  font-size: 13px;
+}
+
+/* The tech icons as one layered stack: each chip sits on top of the one before
+   it, covering about a third of it, left to right, so TypeScript lies over
+   Next.js and Gemini over Python. A ring in the window colour separates the
+   layers. It stays tight when the window is hovered; only the icon under the
+   pointer rises to the front. */
+.pj-mac .pj-overlap {
+  gap: 0;
+  padding-left: 9px;
+}
+.pj-mac .pj-overlap li {
+  position: relative;
+  z-index: calc(1 + var(--i, 0));
+  width: 32px;
+  height: 32px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--win);
+  box-shadow:
+    0 0 0 2.5px var(--win),
+    inset 0 0 0 1px color-mix(in srgb, var(--win-ink) 14%, transparent),
+    -3px 2px 6px -1px rgb(0 0 0 / 38%);
+  transition:
+    transform 0.25s cubic-bezier(0.32, 1.3, 0.5, 1),
+    box-shadow 0.25s ease;
+}
+.pj-mac .pj-overlap li:hover {
+  z-index: 20;
+  transform: translateY(-3px) scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-mac .pj-overlap li {
+    transition: none;
+  }
+}
+
+/* ---------- Retro cards ---------- */
+/* The cards pick up the retro Apple screen's colours as a hairline along their
+   foot: one pixel, very faint, brightest in the middle and fading out to both
+   sides. The buttons stay blue. */
+.pj-mac::after,
+.pj-hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #b6e83c,
+    #ffd60a 20%,
+    #ff9f0a 40%,
+    #ff375f 62%,
+    #d63bf0 82%,
+    #22d3ff
+  );
+  opacity: 0.32;
+  -webkit-mask-image: var(--crt-peak);
+  mask-image: var(--crt-peak);
+  pointer-events: none;
+}
+/* On the hero's framed screenshot the line runs just under the bezel. */
+.pj-hero-frame::before {
+  inset: auto 0 -6px;
+}

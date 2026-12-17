@@ -1,0 +1,775 @@
+/* The desktop-only rules of these stylesheets, repeated for phones so the
+   phone layout can share the desktop designs. Generated from the
+   `@media (min-width: 768px)` blocks, which stay untouched in their own
+   files. Everything here is inside the phone query. */
+
+/* dock-nav.css */
+@media (max-width: 767px) {
+  /* With the dock the page is a little narrower: 824px, halfway between the
+     production site's 768px and the top bar's 880px column. */
+  :root[data-nav="dock"] {
+    --column-width: min(824px, 100% - 64px);
+  }
+
+  :root[data-nav="dock"] .menu-bar {
+    display: none;
+  }
+
+  /* One source of light. Dark by default, a light set for the light theme. */
+  .dock-nav {
+    --dock-surface: #101012;
+    --dock-outline: rgb(0 0 0 / 55%);
+    --dock-edge: rgb(255 255 255 / 7%);
+    --dock-top-light: rgb(255 255 255 / 9%);
+    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 75%);
+    --btn-top: #303034;
+    --btn-bottom: #232326;
+    --btn-light: rgb(255 255 255 / 7%);
+    --btn-shadow: 0 5px 10px -4px rgb(0 0 0 / 70%);
+    --btn-hover-top: #3a3a3f;
+    --btn-hover-bottom: #2b2b2f;
+    --icon: #e8e5df;
+    --icon-hover: #fffdf8;
+    --dock-stroke: 1.9;
+    --dock-star-fill: #0d0d0f;
+    --dock-size: 42px;
+    --dock-gap: 8px;
+    /* Less round: a rounded rectangle, with the dock's corners concentric
+       to the buttons' (button radius + the 8px padding). */
+    --btn-radius: 13px;
+    --dock-radius: 21px;
+  }
+  :root[data-theme="light"] .dock-nav {
+    --dock-surface: #f1f1f3;
+    --dock-outline: rgb(0 0 0 / 10%);
+    --dock-edge: rgb(0 0 0 / 8%);
+    --dock-top-light: rgb(255 255 255 / 80%);
+    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
+    --btn-top: #ffffff;
+    --btn-bottom: #e9e9ed;
+    --btn-light: rgb(255 255 255 / 90%);
+    --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
+    --btn-hover-top: #ffffff;
+    --btn-hover-bottom: #f1f1f4;
+    --icon: #3a3a3f;
+    --icon-hover: #111113;
+    --dock-star-fill: #f7f7f9;
+  }
+
+  :root[data-nav="dock"] .dock-nav {
+    position: fixed;
+    z-index: 40;
+    left: 50%;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: var(--dock-gap);
+    padding: 8px;
+    border-radius: var(--dock-radius);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 3%), transparent 45%),
+      var(--dock-surface);
+    box-shadow:
+      0 0 0 1px var(--dock-outline),
+      inset 0 0 0 1px var(--dock-edge),
+      inset 0 1px 0 var(--dock-top-light),
+      var(--dock-shadow);
+    color: var(--icon);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+      sans-serif;
+    transform: translateX(-50%);
+  }
+
+  /* One single horizontal line of the retro Apple rainbow along the dock's
+     foot only: brightest in the middle and dimming evenly towards both ends
+     until it fades into the dark, with a soft bloom spreading below it. The
+     rest of the dock stays plain black. */
+  .dock-nav::before,
+  .dock-nav::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    background: var(--crt-line);
+    -webkit-mask-image: var(--crt-peak);
+    mask-image: var(--crt-peak);
+    pointer-events: none;
+  }
+  .dock-nav::before,
+  .dock-nav::after {
+    transition: opacity 0.5s ease;
+  }
+  /* At the very bottom of the page the line moves to the screen's edge (see
+     SiteFooter). */
+  :root[data-end="true"] .dock-nav::before,
+  :root[data-end="true"] .dock-nav::after {
+    opacity: 0;
+  }
+  .dock-nav::before {
+    bottom: -1px;
+    height: 2px;
+  }
+  .dock-nav::after {
+    bottom: -3px;
+    height: 6px;
+    filter: blur(6px);
+    opacity: 0.8;
+    z-index: -1;
+  }
+  :root[data-theme="light"] .dock-nav::after {
+    opacity: 0.5;
+  }
+
+  /* The round, raised buttons. */
+  .dock-nav a,
+  .dock-nav button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--dock-size);
+    height: var(--dock-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--btn-radius);
+    background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+    box-shadow:
+      inset 0 1px 0 var(--btn-light),
+      inset 0 -1px 0 rgb(0 0 0 / 28%),
+      inset 0 0 0 1px var(--dock-edge),
+      var(--btn-shadow);
+    color: var(--icon);
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      background 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dock-nav .dock-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+  }
+
+  /* Hover: a touch brighter and a hair higher. The current section is held
+     one step brighter, so you can see where you are. */
+  .dock-nav a:hover,
+  .dock-nav button:hover,
+  .dock-nav a[aria-current="location"] {
+    background: linear-gradient(
+      180deg,
+      var(--btn-hover-top),
+      var(--btn-hover-bottom)
+    );
+    color: var(--icon-hover);
+  }
+  .dock-nav a:hover,
+  .dock-nav button:hover {
+    transform: translateY(-1px);
+  }
+  .dock-nav a[aria-current="location"] {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      inset 0 0 0 1px rgb(255 255 255 / 16%),
+      var(--btn-shadow);
+  }
+  :root[data-theme="light"] .dock-nav a[aria-current="location"] {
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgb(0 0 0 / 22%),
+      var(--btn-shadow);
+  }
+  .dock-nav a:active,
+  .dock-nav button:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+  }
+  .dock-nav a:focus-visible,
+  .dock-nav button:focus-visible {
+    outline: 2px solid var(--icon-hover);
+    outline-offset: 2px;
+  }
+
+  /* The divider before the utilities, fading out towards both ends. */
+  .dock-nav-divider {
+    width: 1px;
+    height: 26px;
+    margin: 0 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--icon) 38%, transparent) 30% 70%,
+      transparent
+    );
+  }
+
+  /* A name floats above whichever button is under the pointer. */
+  .dock-nav [data-label]:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--dock-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--dock-edge),
+      0 8px 18px -8px rgb(0 0 0 / 60%);
+    color: var(--icon-hover);
+    font-size: 12px;
+    font-weight: 560;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dock-nav a,
+    .dock-nav button {
+      transition: none;
+    }
+    .dock-nav a:hover,
+    .dock-nav button:hover,
+    .dock-nav a:active,
+    .dock-nav button:active {
+      transform: none;
+    }
+  }
+}
+
+/* github-card.css */
+@media (max-width: 767px) {
+  .gh-card {
+    display: block;
+  }
+  .gh-mac {
+    display: flex;
+  }
+  .gh-card .gh-panel {
+    min-height: 100%;
+  }
+}
+
+/* github-designs.css */
+@media (max-width: 767px) {
+  :root {
+    --gr0: rgb(255 255 255 / 7%);
+  }
+  :root[data-theme="light"] {
+    --gr0: #ececf0;
+  }
+  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
+    border-radius: 3px;
+    opacity: 1;
+    box-shadow: none;
+  }
+  :root :is(.calendar-grid, .calendar-legend) .level-0 {
+    background: var(--gr0);
+    box-shadow: none;
+  }
+
+  /* Apple blue, pale to deep. */
+  :root :is(.calendar-grid, .calendar-legend) .level-1 {
+    background: #cfe5ff;
+  }
+  :root :is(.calendar-grid, .calendar-legend) .level-2 {
+    background: #8bc0ff;
+  }
+  :root :is(.calendar-grid, .calendar-legend) .level-3 {
+    background: #3a8af0;
+  }
+  :root :is(.calendar-grid, .calendar-legend) .level-4 {
+    background: #0f56c9;
+  }
+}
+
+/* github-designs.css */
+@media (max-width: 767px) {
+  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
+    position: relative;
+    overflow: hidden;
+  }
+  :root :is(.calendar-day, .calendar-legend i)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 22%) 0 1px,
+      rgb(0 0 0 / 14%) 1px 2px
+    );
+    pointer-events: none;
+  }
+  :root :is(.calendar-grid, .calendar-legend) .level-0::before {
+    opacity: 0.35;
+  }
+}
+
+/* highlights-bento.css */
+@media (max-width: 767px) {
+  /* Cards keep one picture height; only the caption below takes its own, and
+     the cards sit centred on one line with each other. */
+  :root .highlights-group {
+    align-items: center;
+  }
+  :root .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: stretch !important;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 4px 2px 10px;
+  }
+  :root .highlights-archive.hl-grid {
+    padding: 24px 4px;
+  }
+  :root .highlight-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 8%),
+      rgb(255 255 255 / 3.5%)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 12%),
+      inset 0 0 0 1px var(--about-hairline),
+      0 14px 30px -20px rgb(0 0 0 / 90%);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  :root .hl-grid .highlight-card {
+    grid-column: span 6;
+    width: auto !important;
+  }
+  :root .highlight-card::before {
+    display: none;
+  }
+  :root .hl-grid .highlight-card:nth-child(4n + 1) {
+    grid-column: span 7;
+  }
+  :root .hl-grid .highlight-card:nth-child(4n + 2) {
+    grid-column: span 5;
+  }
+  :root .hl-grid .highlight-card:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+  :root .hl-grid .highlight-card:nth-child(4n + 4) {
+    grid-column: span 7;
+  }
+  :root .hl-grid .highlight-card:nth-child(5),
+  :root .hl-grid .highlight-card:nth-child(6) {
+    grid-column: span 6;
+  }
+  :root .highlight-card:hover,
+  :root .highlight-card:focus-within {
+    transform: translateY(-3px);
+  }
+  :root[data-theme="light"] .highlight-card {
+    background: linear-gradient(160deg, #fff, #f0f0f3);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 8%),
+      0 6px 16px rgb(0 0 0 / 7%);
+  }
+
+  /* The screen: an inset well with a sheen and fine scan lines. */
+  :root .highlight-image {
+    position: relative;
+    width: auto;
+    height: 210px;
+    margin: 8px 8px 0;
+    border-radius: 7px;
+    background: #050506;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 9%),
+      inset 0 2px 8px rgb(0 0 0 / 70%);
+  }
+  :root[data-theme="light"] .highlight-image {
+    background: #e9e9ed;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 10%),
+      inset 0 2px 8px rgb(0 0 0 / 14%);
+  }
+  :root .highlight-image img {
+    border-radius: 7px;
+    object-fit: cover;
+    object-position: center 28%;
+  }
+  /* Brushed silver instead of plain grey: the picture is desaturated, a cool
+     silver tint is multiplied over it, and fine horizontal brushing with a
+     slanted sheen sits on top. Resting on a card brings the colour back. */
+  :root .highlight-image {
+    isolation: isolate;
+  }
+  :root .highlight-image img {
+    filter: grayscale(1) contrast(1.06) brightness(1.04);
+  }
+  :root .highlight-card:hover .highlight-image img,
+  :root .highlight-card:focus-within .highlight-image img {
+    filter: none;
+  }
+  /* The Google photo is tall: sit it low so the whole logo shows, with a
+     little of the lights above it. */
+  :root .highlight-card[data-focus="low"] .highlight-image img {
+    object-position: center 66%;
+  }
+  :root .highlight-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      135deg,
+      #c9d0dc,
+      #eef0f5 38%,
+      #b8c0ce 62%,
+      #dfe3ea
+    );
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  :root .highlight-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgb(255 255 255 / 9%) 0 1px,
+        rgb(0 0 0 / 7%) 1px 2px,
+        transparent 2px 3px
+      ),
+      linear-gradient(
+        112deg,
+        transparent 28%,
+        rgb(255 255 255 / 26%) 46%,
+        transparent 62%
+      );
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  :root .highlight-card:hover .highlight-image::before,
+  :root .highlight-card:focus-within .highlight-image::before {
+    opacity: 0;
+  }
+  :root .highlight-card:hover .highlight-image::after,
+  :root .highlight-card:focus-within .highlight-image::after {
+    opacity: 0.4;
+  }
+
+  :root .highlight-caption {
+    height: auto;
+    min-height: 0;
+    padding: 12px 14px 12px;
+  }
+  :root .highlight-caption::before {
+    display: none;
+  }
+  :root .highlight-caption-row {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  :root .highlight-label {
+    padding: 2px 9px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 8%);
+    box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 14%);
+  }
+  :root[data-theme="light"] .highlight-label {
+    background: rgb(0 0 0 / 5%);
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 10%);
+  }
+  /* A round raised key for the link, like the dock's buttons. */
+  :root .highlight-direct-link {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 14%),
+      rgb(255 255 255 / 5%)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 22%),
+      inset 0 0 0 0.5px rgb(255 255 255 / 12%),
+      0 1px 2px rgb(0 0 0 / 40%);
+    color: var(--foreground);
+  }
+  :root[data-theme="light"] .highlight-direct-link {
+    background: linear-gradient(180deg, #fff, #f2f2f4);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(0 0 0 / 14%),
+      0 1px 2px rgb(0 0 0 / 10%);
+  }
+  :root .highlight-caption p {
+    white-space: pre-line;
+    -webkit-line-clamp: 3;
+    display: block;
+    margin: 8px 0 0;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 560;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* insights.css */
+@media (max-width: 767px) {
+  .insights-section {
+    display: block;
+  }
+}
+
+/* site-footer.css */
+@media (max-width: 767px) {
+  .sf {
+    position: relative;
+    display: block;
+    overflow-x: clip;
+    padding-top: 24px;
+  }
+  .sf::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--column-width) / 2);
+    width: var(--column-width);
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+  }
+  :root .footer-dots {
+    display: none;
+  }
+}
+
+/* site-footer.css */
+@media (max-width: 767px) {
+  .sf ~ .footer-dots {
+    display: none;
+  }
+}
+
+/* subpage.css */
+@media (max-width: 767px) {
+  .blog-dot-banner,
+  .blog-page-header {
+    display: none;
+  }
+  /* Room for the floating dock under the last line of the page. */
+  .blog-column {
+    padding-bottom: 110px;
+  }
+  .sp-crumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 0 6px;
+  }
+  .sp-crumb a {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #303034, #232326);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 7%),
+      inset 0 0 0 1px rgb(255 255 255 / 7%),
+      0 0 0 1px rgb(0 0 0 / 55%),
+      0 5px 10px -4px rgb(0 0 0 / 70%);
+    color: #e8e5df;
+    transition:
+      transform 0.2s,
+      color 0.2s;
+  }
+  :root[data-theme="light"] .sp-crumb a {
+    background: linear-gradient(180deg, #fff, #e9e9ed);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgb(0 0 0 / 8%),
+      0 0 0 1px rgb(0 0 0 / 10%),
+      0 5px 10px -5px rgb(0 0 0 / 28%);
+    color: #3a3a3f;
+  }
+  .sp-crumb a:hover {
+    color: #fff;
+    transform: translateX(-2px);
+  }
+  :root[data-theme="light"] .sp-crumb a:hover {
+    color: #111113;
+  }
+  .sp-crumb-label {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .sp-crumb-label strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .sp-crumb-label p {
+    display: inline;
+    margin: 0 0 0 8px;
+  }
+  /* The page's own heading already says where you are. */
+  .sp-crumb-label h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* blog-post.css */
+@media (max-width: 767px) {
+  .blog-post-tags .tag {
+    padding: 2px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .blog-post-meta {
+    gap: 6px 10px;
+  }
+  .blog-post-meta > span > svg {
+    display: none;
+  }
+  .blog-post-meta > span + span::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--subtle);
+  }
+  article .blog-cover {
+    padding: 3px;
+    border: 0;
+    border-radius: 13px;
+    background:
+      linear-gradient(
+        135deg,
+        rgb(255 255 255 / 70%),
+        transparent 30%,
+        rgb(255 255 255 / 30%) 100%
+      ),
+      conic-gradient(
+        from 220deg,
+        #f5f5f8,
+        #8e8e98,
+        #fafafc,
+        #6a6a74,
+        #e9e9ee,
+        #f5f5f8
+      );
+    box-shadow: 0 18px 36px -16px rgb(0 0 0 / 55%);
+  }
+  article .blog-outline-toggle {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
+    font-weight: 500;
+  }
+  .blog-post-footer .framed-button {
+    height: 30px;
+    padding: 0 14px 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgb(255 255 255 / 6%) 0 1px,
+        transparent 1px 2px
+      ),
+      linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 32%),
+      inset 0 -1px 0 rgb(0 40 120 / 25%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .blog-post-footer .framed-button::before {
+    display: none;
+  }
+  .blog-post-footer .framed-button:hover {
+    filter: brightness(1.06);
+    color: #fff;
+  }
+}
+
+/* light.css */
+@media (max-width: 767px) {
+  :root[data-theme="light"] :is(.calendar-grid, .calendar-legend) .level-0 {
+    background: #e4e7ee;
+  }
+  :root[data-theme="light"] :is(.calendar-grid, .calendar-legend) .level-1 {
+    background: #bcd8ff;
+  }
+  :root[data-theme="light"] :is(.calendar-grid, .calendar-legend) .level-2 {
+    background: #7db6fb;
+  }
+  :root[data-theme="light"] :is(.calendar-grid, .calendar-legend) .level-3 {
+    background: #3a8af0;
+  }
+  :root[data-theme="light"] :is(.calendar-grid, .calendar-legend) .level-4 {
+    background: #0f56c9;
+  }
+  :root[data-theme="light"]
+    :is(.calendar-grid .calendar-day, .calendar-legend i) {
+    opacity: 1;
+  }
+}
+
+/* light.css */
+@media (max-width: 767px) {
+  :root[data-theme="light"] .in-wrap {
+    --silver-a: #aab0be;
+    --silver-b: #727887;
+    padding: 18px 20px 14px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #f4f5f8, #eaebf0);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 0 0 1px rgb(0 0 0 / 10%),
+      0 8px 18px -12px rgb(0 0 0 / 25%);
+  }
+}

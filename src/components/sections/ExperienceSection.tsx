@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { experiences, sectionIntros } from "../../data/portfolio";
 import { SectionHeading } from "../ui/SectionHeading";
 // import { ViewAllLink } from "../ui/ViewAllLink";
@@ -72,18 +73,12 @@ export function ExperienceSection() {
                   <span>
                     {experience.date}
                     {hasDetails && (
-                      <svg
-                        viewBox="0 0 24 24"
-                        width={14}
-                        height={14}
-                        className="experience-chevron"
-                        fill="none"
-                        stroke="currentColor"
+                      <ChevronDown
+                        size={14}
                         strokeWidth={2.5}
+                        className="experience-chevron"
                         aria-hidden="true"
-                      >
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
+                      />
                     )}
                   </span>
                   <p>{experience.location}</p>

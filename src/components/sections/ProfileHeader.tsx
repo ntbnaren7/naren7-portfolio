@@ -1,67 +1,12 @@
-import { useEffect, useState } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { Icon } from "../ui/Icon";
-import { LiveClock } from "../ui/LiveClock";
 import { SocialHoverCard } from "../ui/SocialHoverCard";
 import { ResumeButton } from "../ui/ResumeButton";
 import { BookingLink } from "../ui/BookingLink";
-import { BannerAtmosphere } from "../ui/BannerAtmosphere";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
 
-export function ProfileHeader({
-  onOpenCommands,
-  light,
-  onToggleTheme,
-  onOpenResume,
-}: {
-  onOpenCommands: () => void;
-  light: boolean;
-  onToggleTheme: () => void;
-  onOpenResume: () => void;
-}) {
-  // Only the active theme's banner is needed for first paint. The other one
-  // loads after the page has finished so the theme crossfade still works.
-  const [bothBanners, setBothBanners] = useState(false);
-  // Phones get a text-first header, so the banner isn't rendered (or downloaded).
-  const showBanner = useMediaQuery("(min-width: 768px)");
-  useEffect(() => {
-    const load = () => setBothBanners(true);
-    if (document.readyState === "complete") {
-      load();
-      return;
-    }
-    window.addEventListener("load", load, { once: true });
-    return () => window.removeEventListener("load", load);
-  }, []);
-
+export function ProfileHeader({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <>
-      {showBanner && (
-        <div className="hero-banner">
-          {(!light || bothBanners) && (
-            <img
-              src="/images/hero/knight-banner-dark.webp"
-              alt="A pixel-art knight resting in a flower meadow"
-              width={1376}
-              height={768}
-              fetchPriority={light ? "low" : "high"}
-            />
-          )}
-          {(light || bothBanners) && (
-            <img
-              className="hero-banner-day"
-              src="/images/hero/knight-banner-light.webp"
-              alt=""
-              aria-hidden="true"
-              width={1376}
-              height={768}
-              fetchPriority={light ? "high" : "low"}
-            />
-          )}
-          <BannerAtmosphere light={light} />
-          <LiveClock />
-        </div>
-      )}
       <header className="profile-header full-divider">
         <div className="profile-identity">
           <div className="avatar-frame">
@@ -93,22 +38,6 @@ export function ProfileHeader({
           <a href={profile.contactUrl} aria-label="Email">
             <Icon name="mail" size={20} />
           </a>
-        </div>
-        <div className="profile-controls">
-          <button
-            className="command-trigger framed-button"
-            onClick={onOpenCommands}
-            aria-label="Open command menu"
-          >
-            <span>⌘</span> K
-          </button>
-          <button
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${light ? "dark" : "light"} theme`}
-          >
-            <Icon name={light ? "moon" : "sun"} size={18} />
-          </button>
         </div>
       </header>
       <section className="introduction" aria-label="About me">

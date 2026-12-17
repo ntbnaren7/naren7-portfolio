@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Clock,
 } from "lucide-react";
+import "./styles/blog-post.css";
 import { PortfolioSubpage } from "./components/PortfolioSubpage";
 import { VercelTelemetry } from "./components/VercelTelemetry";
 import { BlogSection } from "./components/sections/BlogSection";
@@ -109,6 +110,7 @@ function BlogPage() {
       }
       backHref={backHref}
       backLabel={backLabel}
+      current="blogs"
       accent={editorial?.accent}
       layout={editorial?.layout}
     >

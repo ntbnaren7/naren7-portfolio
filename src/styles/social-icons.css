@@ -1,0 +1,132 @@
+/* Social icons on the profile: bare glyphs that magnify like the Dock. They
+   keep the 38px height of the buttons beside them. */
+
+.me-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.me-socials a {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  isolation: isolate;
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.me-socials a .icon {
+  position: relative;
+  display: block;
+}
+
+/* Brand accents, used for glows and hovers. */
+.me-socials a[data-brand="github"] {
+  --accent: #e6edf3;
+}
+.me-socials a[data-brand="twitter"] {
+  --accent: #ffffff;
+}
+.me-socials a[data-brand="linkedin"] {
+  --accent: #4ea4ff;
+}
+.me-socials a[data-brand="discord"] {
+  --accent: #9aa2ff;
+}
+.me-socials a[data-brand="mail"] {
+  --accent: #409cff;
+}
+:root[data-theme="light"] .me-socials a[data-brand="mail"] {
+  --accent: #007aff;
+}
+:root[data-theme="light"] .me-socials a[data-brand="github"] {
+  --accent: #1f2328;
+}
+:root[data-theme="light"] .me-socials a[data-brand="twitter"] {
+  --accent: #000;
+}
+:root[data-theme="light"] .me-socials a[data-brand="linkedin"] {
+  --accent: #0a66c2;
+}
+:root[data-theme="light"] .me-socials a[data-brand="discord"] {
+  --accent: #5865f2;
+}
+
+/* ---------- Dock: bare glyphs that magnify like the Dock ---------- */
+/* Just the marks, in grey. The one under the pointer swells and lifts, its
+   neighbours swell a little, and its name floats above in a frosted tag. */
+.me-socials {
+  gap: 2px;
+  margin-inline: -6px;
+}
+.me-socials a {
+  width: 36px;
+  color: var(--about-grey);
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
+    color 0.2s ease;
+}
+.me-socials a .icon {
+  width: 20px;
+  height: 20px;
+}
+.me-socials a:hover {
+  z-index: 1;
+  color: var(--accent);
+  transform: translateY(-5px) scale(1.42);
+}
+.me-socials a:hover .icon {
+  filter: drop-shadow(
+    0 3px 6px color-mix(in srgb, var(--accent) 40%, transparent)
+  );
+}
+.me-socials a:hover + a,
+.me-socials a:has(+ a:hover) {
+  color: var(--ink);
+  transform: translateY(-2px) scale(1.16);
+}
+.me-socials a::after {
+  content: attr(data-handle);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--peek-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 0 0 1px var(--about-hairline),
+    0 4px 12px rgb(0 0 0 / 25%);
+  color: #0a84ff;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 3px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+.me-socials a:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-socials a,
+  .me-socials a::before,
+  .me-socials a::after {
+    transition: none !important;
+  }
+}
+
+/* The handle on hover is set in the blue of the Resume key. */
+:root[data-theme="light"] .me-socials a::after {
+  color: #0071e3;
+}

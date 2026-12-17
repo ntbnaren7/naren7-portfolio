@@ -1,0 +1,529 @@
+/* The career timeline (desktop). Each role hangs off a spine: its logo in the
+   same silver bezel as the profile picture on the left, a hairline running
+   down to the next one, and on the right the company, role and dates, one
+   line on what it achieved, a few facts, and the long list behind "Read
+   more". No boxes around anything: just type on the page. */
+.xp {
+  --xp-logo: 54px;
+  --xp-frame: 3px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-item {
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--xp-logo) minmax(0, 1fr);
+  column-gap: 22px;
+  padding-bottom: 34px;
+}
+.xp-item:last-child {
+  padding-bottom: 0;
+}
+/* The spine: a hairline from this logo down to the next. */
+.xp-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--xp-logo) + 8px);
+  bottom: 8px;
+  left: calc(var(--xp-logo) / 2);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--about-hairline),
+    var(--about-hairline) 70%,
+    transparent
+  );
+}
+:root[data-theme="light"] .xp-item:not(:last-child)::before {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 16%), transparent);
+}
+
+/* The logo in a polished silver bezel: a chrome ring whose bands of light
+   run round it, a dark groove where it meets the logo, square corners like
+   the profile picture's. */
+.xp-logo {
+  position: relative;
+  width: var(--xp-logo);
+  height: var(--xp-logo);
+  padding: var(--xp-frame);
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 40%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #fbfbfd,
+      #8d8d96 8%,
+      #f1f1f5 17%,
+      #64646d 28%,
+      #dcdce4 38%,
+      #cfdcff 45%,
+      #fbfbfd 52%,
+      #74747d 64%,
+      #eee4ff 73%,
+      #a0a0a8 84%,
+      #fbfbfd
+    );
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 75%),
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 8px 18px -6px rgb(0 0 0 / 55%);
+}
+:root[data-theme="light"] .xp-logo {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 22%),
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 25%),
+    0 8px 18px -8px rgb(0 0 0 / 22%);
+}
+.xp-logo::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: var(--xp-frame);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 60%),
+    inset 0 1px 3px rgb(0 0 0 / 45%);
+  pointer-events: none;
+}
+/* Each logo carries its own background, so it fills the bezel edge to edge
+   with nothing added around it. */
+.xp-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.xp-body {
+  min-width: 0;
+  padding-top: 2px;
+}
+.xp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+/* The company leads in semi-bold and the role follows at a readable size in
+   a softer ink: two clear tiers, not one big and one tiny. Two of the roles
+   share a title, so it is the company that tells them apart. */
+.xp-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.xp-head p {
+  margin: 3px 0 0;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  font-size: 16px;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+}
+/* Dates and place, on the right. */
+.xp-when {
+  flex: none;
+  text-align: right;
+}
+.xp-when time {
+  display: block;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+}
+.xp-when span {
+  display: block;
+  margin-top: 3px;
+  color: var(--about-grey);
+  font-size: 12.5px;
+}
+
+/* The point of the role, set like an Apple headline: larger, tighter, in the
+   system display face, with the supporting text quieter beneath. */
+.xp-headline {
+  max-width: 34em;
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 540;
+  line-height: 1.32;
+  letter-spacing: -0.022em;
+}
+
+/* The headline on the left, the toggle at the far right. */
+.xp-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.xp-lead .xp-headline {
+  flex: 1;
+}
+
+/* The toggle: a small round badge with a blended retro Apple sheen under a
+   silver rim, and a dark arrow. */
+.xp-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.xp-arrow svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 35%))
+    drop-shadow(0 0 5px rgb(255 160 70 / 28%));
+  transition: filter 0.2s ease;
+}
+.xp-arrow-glyph {
+  transform-origin: 14px 14px;
+  transition: transform 0.25s ease;
+}
+.xp-arrow:hover svg {
+  filter: brightness(1.1) drop-shadow(0 1px 3px rgb(0 0 0 / 35%))
+    drop-shadow(0 0 8px rgb(255 160 70 / 50%));
+}
+.xp-arrow:active svg {
+  transform: scale(0.94);
+}
+.xp-arrow:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+:root[data-theme="light"] .xp-arrow svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 22%))
+    drop-shadow(0 3px 7px rgb(255 160 70 / 22%));
+}
+
+/* ---------- The details window ---------- */
+/* A spotlight over the page: one role, set minimally. The logo in its silver
+   bezel, the company, role and dates, a one-line summary and four precise
+   points. */
+.xp-dialog {
+  --xp-logo: 64px;
+  --xp-frame: 3px;
+  width: min(620px, calc(100vw - 48px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--about-card);
+  box-shadow:
+    inset 0 0 0 1px var(--about-hairline),
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    0 40px 90px -20px rgb(0 0 0 / 75%);
+  color: var(--ink);
+  font-family: var(--font-text);
+  overflow: visible;
+}
+:root[data-theme="light"] .xp-dialog {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 8%),
+    0 40px 90px -24px rgb(0 0 0 / 35%);
+}
+.xp-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+}
+:root[data-theme="light"] .xp-dialog::backdrop {
+  background: rgb(255 255 255 / 45%);
+}
+/* Entry and exit: the window rises and settles in on a soft curve while the
+   backdrop fades, and on close it sinks and fades the same way back. The
+   transitions run on `display` and the top layer too, so closing animates
+   before the window goes. */
+.xp-dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.26s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
+}
+.xp-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+.xp-dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
+}
+.xp-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .xp-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  .xp-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+/* Moving between roles: the new one fades in and settles. */
+.xp-win {
+  animation: xp-swap 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes xp-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.xp-win {
+  position: relative;
+  padding: 30px 32px 22px;
+}
+.xp-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 7%);
+  color: var(--about-grey);
+  cursor: pointer;
+}
+:root[data-theme="light"] .xp-close {
+  background: rgb(0 0 0 / 5%);
+}
+.xp-close:hover {
+  color: var(--ink);
+}
+.xp-close svg,
+.xp-win-foot svg {
+  display: block;
+}
+.xp-close:focus-visible,
+.xp-win-foot button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.xp-win-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 36px;
+}
+.xp-win-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.xp-win-head p {
+  margin: 2px 0 0;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  font-size: 16px;
+  font-weight: 560;
+}
+.xp-win-head .xp-win-meta {
+  margin-top: 4px;
+  color: var(--about-grey);
+  font-size: 13.5px;
+  font-weight: 450;
+}
+
+.xp-win-summary {
+  margin: 24px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--about-hairline);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 540;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+}
+
+.xp-win-points {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-win-points li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: baseline;
+  padding: 9px 0;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+  font-size: 15.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.xp-win-points li + li {
+  border-top: 1px dashed var(--about-hairline);
+}
+.xp-win-points span {
+  color: var(--about-grey);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
+/* The tools used, each with its icon. */
+.xp-win-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--about-hairline);
+}
+.xp-win-block h4 {
+  margin: 0 0 10px;
+  color: var(--about-grey);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.xp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--about-hairline);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 560;
+}
+.xp-stack svg {
+  width: 17px;
+  height: 17px;
+  color: var(--brand, currentColor);
+}
+
+.xp-win-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--about-hairline);
+  color: var(--about-grey);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.xp-win-foot div {
+  display: flex;
+  gap: 6px;
+}
+.xp-win-foot button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--ink);
+  cursor: pointer;
+}
+:root[data-theme="light"] .xp-win-foot button {
+  background: rgb(0 0 0 / 5%);
+}
+.xp-win-foot button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+:root[data-theme="light"] .xp-win-foot button:hover {
+  background: rgb(0 0 0 / 9%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-arrow-glyph {
+    transition: none;
+  }
+  .xp-dialog,
+  .xp-dialog::backdrop {
+    transition: none;
+  }
+  .xp-win {
+    animation: none;
+  }
+}
+
+/* A link inside a line of text: only the name is the link, with a small raised
+   arrow after it. No underline: on hover the name and its arrow turn blue,
+   which is what says it is a link. */
+.xp-link {
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.xp-link svg {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: -1px;
+  vertical-align: 0.55em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+.xp-link:hover,
+.xp-link:focus-visible {
+  color: #2997ff;
+}
+:root[data-theme="light"] .xp-link:hover,
+:root[data-theme="light"] .xp-link:focus-visible {
+  color: #0066cc;
+}
+.xp-link:hover svg,
+.xp-link:focus-visible svg {
+  opacity: 1;
+}
+.xp-link:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  border-radius: 3px;
+}

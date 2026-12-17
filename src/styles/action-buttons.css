@@ -1,0 +1,307 @@
+/* The profile's actions. Book a call is a quiet glass key, the same glass as
+   the social discs, and carries the only animation in the row; Resume is
+   the one filled key, a sheet of Apple-blue paper. */
+
+.me-button,
+.me-resume {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.me-button:focus-visible,
+.me-resume:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}
+.me-button:active {
+  filter: brightness(0.95);
+}
+
+/* ---------- Glass key ---------- */
+.me-button {
+  color: #f5f5f7;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 12%),
+    rgb(255 255 255 / 5%)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 26%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
+    inset 0 -1px 0.5px rgb(255 255 255 / 6%),
+    0 1px 2px rgb(0 0 0 / 40%),
+    0 10px 20px -12px rgb(0 0 0 / 90%);
+}
+.me-button:hover {
+  background-color: rgb(255 255 255 / 6%);
+}
+:root[data-theme="light"] .me-button {
+  color: #1d1d1f;
+  background: linear-gradient(to bottom, #fff, #f5f5f7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 0.5px rgb(0 0 0 / 14%),
+    inset 0 -1px 0 rgb(0 0 0 / 4%),
+    0 1px 2px rgb(0 0 0 / 7%),
+    0 10px 20px -12px rgb(0 0 0 / 30%);
+}
+:root[data-theme="light"] .me-button:hover {
+  background: linear-gradient(to bottom, #fff, #efeff2);
+}
+
+/* ---------- Book a call: the desk calendar ---------- */
+/* A tiny iCal tile: a red band with the month over a white page with the
+   day. Pressing the key works like a key: it sinks, with a soft click. */
+.me-calendar {
+  position: relative;
+  display: grid;
+  grid-template-rows: 7px 1fr;
+  width: 19px;
+  height: 21px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #fff 60%, #f2f2f4);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 35%),
+    0 1px 2px rgb(0 0 0 / 35%);
+  color: #1d1d1f;
+  font-family: var(--font-display);
+  text-align: center;
+}
+.me-calendar-month {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to bottom, #ff6159, #e0251b);
+  box-shadow: inset 0 -0.5px 0 rgb(0 0 0 / 25%);
+  color: #fff;
+  font-size: 5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.me-calendar-day {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Press: the key sinks 1px, loses its lift and dims a little, and comes
+   back up on release. */
+.me-book {
+  transition:
+    transform 0.09s ease-out,
+    box-shadow 0.09s ease-out,
+    filter 0.09s ease-out;
+}
+.me-book:active {
+  transform: translateY(1px);
+  filter: brightness(0.93);
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 28%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 10%),
+    0 0 1px rgb(0 0 0 / 40%);
+  transition-duration: 0.04s;
+}
+:root[data-theme="light"] .me-book:active {
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 16%),
+    inset 0 0 0 0.5px rgb(0 0 0 / 14%),
+    0 0 1px rgb(0 0 0 / 14%);
+}
+
+/* ---------- Book a call: the lid ---------- */
+/* The key's face is a lid hinged along its bottom edge. On hover it swings
+   open on a slow, slightly overshooting curve and lies forward; under it is
+   a dark well with where the key leads, and the lid's own underside says
+   what to do there. */
+.me-book-lid {
+  display: contents;
+}
+.me-book-inside,
+.me-book-back {
+  display: none;
+}
+.me-book {
+  padding: 0;
+  perspective: 320px;
+  background: #060607;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 90%),
+    inset 0 3px 10px rgb(0 0 0 / 60%),
+    0 -1px 2px rgb(255 255 255 / 9%);
+}
+.me-book:hover {
+  background-color: #0b0b0d;
+}
+.me-book-lid {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  /* Held as its own layer even when flat, so the text isn't re-rasterised
+     (and nudged up a pixel) the moment the lid finishes closing. */
+  transform: rotateX(0deg);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* The default key's black glass, made opaque so the well never shows
+     through the lid. */
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 12%), rgb(255 255 255 / 5%)),
+    #0a0a0b;
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 26%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
+    0 1px 2px rgb(0 0 0 / 40%);
+  /* Closing settles straight onto the key with no overshoot, so the lid never
+     dips past flat and creeps back up. */
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+/* The underside, a screen with a line of type that reads as it lies open. */
+.me-book-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #0a0a0b, #1d1d20);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 10%);
+  color: #f5f5f7;
+  transform: rotateX(180deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.me-book:hover .me-book-lid,
+.me-book:focus-visible .me-book-lid {
+  transform: rotateX(-118deg);
+  /* Opening keeps its slight overshoot. */
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1.1);
+  transition-duration: 0.6s;
+}
+.me-book-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #f5f5f7;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.1, 1.1);
+}
+.me-book:hover .me-book-inside,
+.me-book:focus-visible .me-book-inside {
+  opacity: 1;
+}
+:root[data-theme="light"] .me-book {
+  background: #b9bdc6;
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 28%),
+    inset 0 3px 10px rgb(0 0 0 / 14%),
+    0 -1px 2px #fff;
+}
+:root[data-theme="light"] .me-book:hover {
+  background-color: #ebeff2;
+}
+:root[data-theme="light"] .me-book-lid {
+  background: linear-gradient(to bottom, #fff, #f5f5f7);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 0.5px rgb(0 0 0 / 14%),
+    0 1px 2px rgb(0 0 0 / 12%);
+}
+:root[data-theme="light"] .me-book-back {
+  background: linear-gradient(to bottom, #e4e6eb, #f3f4f7);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 10%);
+  color: #1d1d1f;
+}
+:root[data-theme="light"] .me-book-inside {
+  color: #1d1d1f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .me-book-lid,
+  .me-book-inside {
+    transition: none;
+  }
+}
+
+/* ---------- Resume: the one blue key ---------- */
+/* The same Aqua blue as the menu bar's highlight and the dock's: a smooth
+   blue with hairline pinstripes, a bright top edge and a deeper foot, and a
+   small page glyph in front of the word. It presses like Book a call. */
+.me-resume-wrap {
+  display: inline-flex;
+}
+.me-resume {
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  border-radius: 10px;
+  color: #fff;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 32%),
+    inset 0 -1px 0 rgb(0 40 120 / 25%),
+    0 1px 2px rgb(0 40 120 / 40%),
+    0 10px 18px -10px rgb(10 113 234 / 70%);
+  text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
+  transition:
+    transform 0.09s ease-out,
+    box-shadow 0.09s ease-out,
+    filter 0.09s ease-out;
+}
+.me-resume svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 -0.5px 0 rgb(0 40 120 / 30%));
+}
+.me-resume:hover {
+  filter: brightness(1.06);
+}
+.me-resume:active {
+  transform: translateY(1px);
+  filter: brightness(0.94);
+  box-shadow:
+    inset 0 1px 1px rgb(0 40 120 / 45%),
+    0 0 1px rgb(0 40 120 / 50%);
+  transition-duration: 0.04s;
+}

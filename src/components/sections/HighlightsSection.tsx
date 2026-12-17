@@ -1,8 +1,10 @@
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { highlights } from "../../data/highlights";
 import { sectionIntros } from "../../data/portfolio";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ViewAllLink } from "../ui/ViewAllLink";
+import "../../styles/highlights-bento.css";
 
 function HighlightCard({
   highlight,
@@ -14,11 +16,15 @@ function HighlightCard({
   duplicate?: boolean;
 }) {
   return (
-    <article className="highlight-card" style={{ width }}>
+    <article
+      className="highlight-card"
+      style={{ width }}
+      data-focus={highlight.label === "Google Ananta" ? "low" : undefined}
+    >
       <div className="highlight-image">
         <img
           src={highlight.image}
-          alt={highlight.title}
+          alt={highlight.title.replace("\n", " ")}
           loading="lazy"
           decoding="async"
         />
@@ -46,9 +52,13 @@ function HighlightCard({
 }
 
 export function HighlightsSection({ archive = false }: { archive?: boolean }) {
+  const desktop = useMediaQuery("(min-width: 0px)");
   if (archive) {
     return (
-      <section className="highlights-archive" aria-label="All highlights">
+      <section
+        className="highlights-archive hl-grid"
+        aria-label="All highlights"
+      >
         {highlights.map((highlight) => (
           <HighlightCard highlight={highlight} key={highlight.title} />
         ))}
@@ -59,7 +69,7 @@ export function HighlightsSection({ archive = false }: { archive?: boolean }) {
   return (
     <section id="highlights" className="portfolio-section highlights-section">
       <SectionHeading intro={sectionIntros.highlights}>
-        Highlights
+        {desktop ? "what I'm proud of / highlights." : "Highlights"}
       </SectionHeading>
       <div className="highlights-window" aria-label="Highlights gallery">
         <div className="highlights-track">
