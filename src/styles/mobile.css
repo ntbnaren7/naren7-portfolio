@@ -618,3 +618,29 @@
     height: 9px;
   }
 }
+
+/* Blog titles stay on one line on phones. */
+@media (max-width: 767px) {
+  .bd-toc-line {
+    gap: 8px;
+  }
+  .bd-toc-line strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bd-toc-line i {
+    display: none;
+  }
+  .bd-toc-line .bd-popular,
+  .bd-toc-line .lucide {
+    flex: none;
+  }
+  .bd-toc-line strong {
+    flex: 0 1 auto;
+  }
+  .bd-toc-line {
+    align-items: center;
+  }
+}
