@@ -691,3 +691,16 @@
     height: 0;
   }
 }
+
+/* Blog dates read "24 Nov, '26" on phones. */
+.bd-date-short {
+  display: none;
+}
+@media (max-width: 767px) {
+  .bd-date-full {
+    display: none;
+  }
+  .bd-date-short {
+    display: inline;
+  }
+}

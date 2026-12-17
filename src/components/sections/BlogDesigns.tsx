@@ -27,11 +27,18 @@ function Popular({ post }: { post: Post }) {
   );
 }
 
+// "Nov 24, 2026" becomes "24 Nov, '26" for phones.
+function shortDate(date: string) {
+  const match = /^(\w+) (\d+), \d\d(\d\d)$/.exec(date);
+  return match ? `${match[2]} ${match[1]}, '${match[3]}` : date;
+}
+
 function Meta({ post, likes }: { post: Post; likes: DesignProps["likes"] }) {
   const count = likes[post.slug]?.count ?? 0;
   return (
     <span className="bd-meta">
-      {post.date}
+      <span className="bd-date-full">{post.date}</span>
+      <span className="bd-date-short">{shortDate(post.date)}</span>
       <i />
       {post.readingTime}
       <i />
