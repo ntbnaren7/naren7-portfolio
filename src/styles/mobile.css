@@ -307,3 +307,11 @@
     overscroll-behavior: contain;
   }
 }
+
+/* Experience descriptions: smaller on phones only. */
+@media (max-width: 767px) {
+  .xp-lead .xp-headline {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+}
