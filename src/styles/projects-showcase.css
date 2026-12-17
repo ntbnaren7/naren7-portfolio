@@ -437,6 +437,30 @@
 .pj-mac:not(.gh-mac) .pj-mac-info {
   padding: 14px 14px 2px;
 }
+/* Design lab, `data-pbezel="inset"`: the first version, the bezel as a rounded
+   frame around the screenshot with the window showing around it, so it does
+   not touch the corners. */
+:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-body {
+  padding: 6px 6px 12px;
+}
+:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot {
+  --bezel: 3px;
+  border-radius: 7px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 70%),
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 10px 22px -12px rgb(0 0 0 / 55%);
+}
+:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot::after {
+  border-radius: 4px;
+}
+:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot img {
+  border-radius: 4px;
+}
+:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-info {
+  padding: 14px 6px 2px 8px;
+}
 .pj-mac-shot img {
   display: block;
   border-radius: 4px;

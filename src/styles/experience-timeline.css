@@ -173,9 +173,8 @@
   flex: 1;
 }
 
-/* The toggle: a small round badge in the glowing rainbow of a retro Apple
-   screen, with a dark arrow. The
-   bloom around it is the glow of the tube. */
+/* The toggle: a small round badge with a blended retro Apple sheen under a
+   silver rim, and a dark arrow. */
 .xp-arrow {
   flex: none;
   display: grid;
@@ -193,35 +192,17 @@
   width: 21px;
   height: 21px;
   overflow: visible;
-  filter: drop-shadow(0 0 3px rgb(255 55 95 / 45%))
-    drop-shadow(0 2px 4px rgb(34 211 255 / 30%));
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 35%))
+    drop-shadow(0 0 5px rgb(255 160 70 / 28%));
   transition: filter 0.2s ease;
-}
-/* Two designs, switched by the design lab: retro (default) and modern blue. */
-.xp-modern {
-  display: none;
-}
-:root[data-arrow="modern"] .xp-retro {
-  display: none;
-}
-:root[data-arrow="modern"] .xp-modern {
-  display: inline;
-}
-:root[data-arrow="modern"] .xp-arrow svg {
-  filter: drop-shadow(0 0 0 transparent)
-    drop-shadow(0 2px 5px rgb(10 111 230 / 45%));
-}
-:root[data-arrow="modern"] .xp-item:hover .xp-arrow svg,
-.xp-arrow:hover svg {
-  filter: brightness(1.08) drop-shadow(0 2px 7px rgb(10 111 230 / 60%));
 }
 .xp-arrow-glyph {
   transform-origin: 14px 14px;
   transition: transform 0.25s ease;
 }
 .xp-arrow:hover svg {
-  filter: brightness(1.12) drop-shadow(0 0 7px rgb(255 55 95 / 60%))
-    drop-shadow(0 3px 9px rgb(34 211 255 / 45%));
+  filter: brightness(1.1) drop-shadow(0 1px 3px rgb(0 0 0 / 35%))
+    drop-shadow(0 0 8px rgb(255 160 70 / 50%));
 }
 .xp-arrow:active svg {
   transform: scale(0.94);
@@ -233,7 +214,7 @@
 }
 :root[data-theme="light"] .xp-arrow svg {
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 22%))
-    drop-shadow(0 3px 7px rgb(255 55 95 / 25%));
+    drop-shadow(0 3px 7px rgb(255 160 70 / 22%));
 }
 
 /* ---------- The details window ---------- */

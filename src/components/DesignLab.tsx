@@ -16,6 +16,14 @@ const groups = [
     ],
   },
   {
+    key: "pbezel",
+    label: "Project bezel",
+    options: [
+      ["edge", "Edge to edge"],
+      ["inset", "Inset"],
+    ],
+  },
+  {
     key: "pbtn",
     label: "Project buttons",
     options: [
@@ -29,14 +37,6 @@ const groups = [
     options: [
       ["top", "Top bar"],
       ["dock", "Bottom dock"],
-    ],
-  },
-  {
-    key: "arrow",
-    label: "Details arrow",
-    options: [
-      ["retro", "Retro rainbow"],
-      ["modern", "Modern blue"],
     ],
   },
   {
@@ -79,7 +79,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
-    arrow: read("arrow", "retro"),
+    pbezel: read("pbezel", "edge"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),

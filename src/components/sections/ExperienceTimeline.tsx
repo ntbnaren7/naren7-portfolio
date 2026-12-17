@@ -108,13 +108,22 @@ function Linked({ text }: { text: string }) {
   });
 }
 
+// Soft pools of colour in the retro Apple logo's hues, blended under a blur
+// into one holographic sheen (not bands): [x, y, radius, colour].
+const arrowPools = [
+  [6, 7, 10, "#8fd14f"],
+  [21, 5, 9, "#ffd23f"],
+  [22, 15, 10, "#ff8f2e"],
+  [10, 20, 10, "#f2545b"],
+  [20, 24, 9, "#b455d6"],
+  [5, 16, 8, "#4aa8ff"],
+] as const;
+
 /**
- * The toggle, in two designs the design lab switches between (`data-arrow`):
- * a small round badge in the glowing rainbow of a retro Apple screen, or a
- * modern blue circle with a white arrow, like the one on the Mac's login
- * screen. The retro one:  A smooth, saturated gradient from lime and yellow through orange and
- * hot pink to violet and cyan, scan lines across it, a bloom around it, and a
- * dark arrow that turns to point down when the details are open.
+ * The details toggle: a small round badge with a smooth, blended sheen in the
+ * hues of the retro Apple logo under a silver rim, scan lines across it, a soft
+ * bloom around it, and a dark arrow that turns to point down when the details
+ * are open.
  */
 export function DetailsArrow() {
   return (
@@ -126,75 +135,54 @@ export function DetailsArrow() {
     >
       <svg viewBox="0 0 28 28" aria-hidden="true">
         <defs>
-          <linearGradient id="xp-crt" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#b6e83c" />
-            <stop offset="0.2" stopColor="#ffd60a" />
-            <stop offset="0.4" stopColor="#ff9f0a" />
-            <stop offset="0.58" stopColor="#ff375f" />
-            <stop offset="0.76" stopColor="#d63bf0" />
-            <stop offset="1" stopColor="#22d3ff" />
+          <linearGradient id="xp-crt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#9bd85a" />
+            <stop offset="0.3" stopColor="#ffcf3a" />
+            <stop offset="0.55" stopColor="#ff8d3a" />
+            <stop offset="0.78" stopColor="#e8508a" />
+            <stop offset="1" stopColor="#7c7bff" />
           </linearGradient>
+          <linearGradient id="xp-rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.35" stopColor="#a9a9b4" />
+            <stop offset="0.6" stopColor="#f4f4f8" />
+            <stop offset="1" stopColor="#8c8c97" />
+          </linearGradient>
+          <filter id="xp-blend" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.2" />
+          </filter>
           <pattern
             id="xp-scan"
             width="28"
             height="2"
             patternUnits="userSpaceOnUse"
           >
-            <rect width="28" height="1" fill="#000" opacity="0.24" />
+            <rect width="28" height="1" fill="#000" opacity="0.2" />
           </pattern>
           <clipPath id="xp-disc">
-            <circle cx="14" cy="14" r="13" />
+            <circle cx="14" cy="14" r="12" />
           </clipPath>
         </defs>
-        <g className="xp-retro">
-          <g clipPath="url(#xp-disc)">
-            <rect width="28" height="28" fill="url(#xp-crt)" />
-            <rect width="28" height="28" fill="url(#xp-scan)" />
-            <ellipse cx="11" cy="5" rx="12" ry="6" fill="#fff" opacity="0.2" />
+        <circle cx="14" cy="14" r="13.2" fill="url(#xp-rim)" />
+        <g clipPath="url(#xp-disc)">
+          <rect width="28" height="28" fill="url(#xp-crt)" />
+          <g filter="url(#xp-blend)" opacity="0.75">
+            {arrowPools.map(([x, y, r, colour]) => (
+              <circle key={colour} cx={x} cy={y} r={r} fill={colour} />
+            ))}
           </g>
-          <g className="xp-arrow-glyph">
-            <path
-              d="M8.6 14h10.8M15.2 9.6 19.6 14l-4.4 4.4"
-              fill="none"
-              stroke="#0e0e10"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
+          <rect width="28" height="28" fill="url(#xp-scan)" />
+          <ellipse cx="11" cy="5" rx="12" ry="6" fill="#fff" opacity="0.28" />
         </g>
-        <g className="xp-modern">
-          <defs>
-            <linearGradient id="xp-blue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#5eb2ff" />
-              <stop offset="1" stopColor="#0a6fe6" />
-            </linearGradient>
-            <clipPath id="xp-blue-disc">
-              <circle cx="14" cy="14" r="13" />
-            </clipPath>
-          </defs>
-          <g clipPath="url(#xp-blue-disc)">
-            <rect width="28" height="28" fill="url(#xp-blue)" />
-            <ellipse cx="11" cy="5" rx="12" ry="6" fill="#fff" opacity="0.24" />
-          </g>
-          <circle
-            cx="14"
-            cy="14"
-            r="12.6"
+        <g className="xp-arrow-glyph">
+          <path
+            d="M8.6 14h10.8M15.2 9.6 19.6 14l-4.4 4.4"
             fill="none"
-            stroke="rgb(255 255 255 / 35%)"
-            strokeWidth="0.8"
+            stroke="#0e0e10"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <g className="xp-arrow-glyph">
-            <path
-              d="M8.6 14h10.8M15.2 9.6 19.6 14l-4.4 4.4"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
         </g>
       </svg>
     </button>
