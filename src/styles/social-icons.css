@@ -101,7 +101,7 @@
   box-shadow:
     inset 0 0 0 1px var(--about-hairline),
     0 4px 12px rgb(0 0 0 / 25%);
-  color: var(--ink);
+  color: #0a84ff;
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0;
@@ -124,4 +124,9 @@
   .me-socials a::after {
     transition: none !important;
   }
+}
+
+/* The handle on hover is set in the blue of the Resume key. */
+:root[data-theme="light"] .me-socials a::after {
+  color: #0071e3;
 }

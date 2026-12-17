@@ -88,9 +88,15 @@ export function PixelCity({
           let l = lum[y * COLS + x] * streak[y];
           if (still) l += 0;
           else l += Math.max(0, 0.14 - Math.abs(x / COLS - band) * 0.9) * l;
-          const v = light ? 1 - l : l;
+          // On the light page the picture sits on a dark backing, and its foot
+          // dims here (the dark page does it with a mask) so the line of text
+          // over it stays readable.
+          if (light && y / ROWS > 0.62) {
+            l *= 1 - Math.min(1, (y / ROWS - 0.62) / 0.3) * 0.78;
+          }
+          const v = l;
           if (v <= BAYER[y % 4][x % 4]) continue;
-          ctx.fillStyle = light ? colour(0.15 + l * 0.7) : colour(l);
+          ctx.fillStyle = colour(l);
           ctx.fillRect(x * CELL, y * CELL, CELL - 0.6, CELL - 0.6);
         }
       }
