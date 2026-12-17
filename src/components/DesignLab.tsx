@@ -21,7 +21,6 @@ const groups = [
     options: [
       ["keynote", "1 · Keynote"],
       ["reveal", "2 · Reveal"],
-      ["bezel", "3 · Bezel"],
     ],
   },
   {

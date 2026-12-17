@@ -351,24 +351,6 @@
   background-size: 16px 16px;
   mask-image: linear-gradient(to bottom, #0008, transparent);
 }
-.design-credit {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 12px;
-  text-underline-offset: 4px;
-  transition: color 150ms ease;
-}
-.design-credit:hover {
-  color: var(--foreground);
-  text-decoration: underline;
-}
-.design-credit:focus-visible {
-  outline: 2px solid var(--muted);
-  outline-offset: 6px;
-}
 @media (max-width: 767px) {
   :root {
     --column-width: 100%;
@@ -440,11 +422,11 @@
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,
-  :root footer > :is(.quote, .qd) {
+  :root footer > :is(.quote, .qd, .sf) {
     margin-top: 48px;
   }
   :root :is(.me, .portfolio-section) + .portfolio-section::before,
-  :root footer > :is(.quote, .qd)::before {
+  :root footer > :is(.quote, .qd, .sf)::before {
     content: "";
     display: block;
     position: absolute;
@@ -475,7 +457,7 @@
     );
     pointer-events: none;
   }
-  :root footer > :is(.quote, .qd) {
+  :root footer > :is(.quote, .qd, .sf) {
     position: relative;
   }
   .me {

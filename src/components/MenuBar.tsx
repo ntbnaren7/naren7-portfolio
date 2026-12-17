@@ -28,7 +28,7 @@ function menuDay(date: Date) {
 }
 
 /** The visitor's local date and time, updated on the minute. */
-function MenuClock() {
+export function MenuClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     let timer: number;

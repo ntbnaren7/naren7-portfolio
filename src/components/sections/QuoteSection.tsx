@@ -25,23 +25,6 @@ function Keynote() {
   );
 }
 
-/** 3 · Bezel: the quote inside a brushed-silver frame. */
-function Bezel() {
-  return (
-    <div className="qd-bezel">
-      <figure className="qd-bezel-in">
-        <span className="qd-bezel-art" aria-hidden="true" />
-        <blockquote>
-          <p>
-            {lead} <em>{key}</em> {tail}
-          </p>
-        </blockquote>
-        <figcaption>{profile.quoteAuthor}</figcaption>
-      </figure>
-    </div>
-  );
-}
-
 /** 2 · Reveal: the words light up one by one as it scrolls into view. */
 function Reveal() {
   const ref = useRef<HTMLElement>(null);
@@ -93,7 +76,6 @@ function Reveal() {
 const designs: Record<string, () => React.JSX.Element> = {
   keynote: Keynote,
   reveal: Reveal,
-  bezel: Bezel,
 };
 
 /** The closing quote. Desktop picks a design in the lab; phones keep theirs. */

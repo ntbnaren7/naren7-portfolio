@@ -22,7 +22,6 @@ import { QuoteSection } from "./components/sections/QuoteSection";
 import { SiteFooter } from "./components/sections/SiteFooter";
 import { SkillsSection } from "./components/sections/SkillsSection";
 import { ResumeDialog } from "./components/ResumeDialog";
-import { Icon } from "./components/ui/Icon";
 import {
   getVisibleSurveyPoints,
   ThemeSurveyPoints,
@@ -148,17 +147,7 @@ export function App() {
         <footer>
           <QuoteSection />
           <SiteFooter />
-          <div className="footer-dots">
-            <a
-              className="design-credit"
-              href="https://www.ashutoshx7.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Design by ashutoshx7
-              <Icon name="arrow-up-right" size={13} />
-            </a>
-          </div>
+          <div className="footer-dots"></div>
         </footer>
       </main>
       <ThemeSurveyPoints points={surveyPoints} />
