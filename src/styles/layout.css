@@ -51,6 +51,17 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-position: 0 30%;
+    /* At the end of the column the glint fades out rather than being cut. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 260px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - 260px),
+      transparent
+    );
   }
   @supports (animation-timeline: scroll()) {
     .portfolio-column::before,
@@ -422,11 +433,11 @@
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,
-  :root footer > :is(.quote, .qd, .sf) {
+  :root footer > :is(.quote, .qd) {
     margin-top: 48px;
   }
   :root :is(.me, .portfolio-section) + .portfolio-section::before,
-  :root footer > :is(.quote, .qd, .sf)::before {
+  :root footer > :is(.quote, .qd)::before {
     content: "";
     display: block;
     position: absolute;
@@ -457,7 +468,7 @@
     );
     pointer-events: none;
   }
-  :root footer > :is(.quote, .qd, .sf) {
+  :root footer > :is(.quote, .qd) {
     position: relative;
   }
   .me {

@@ -146,10 +146,10 @@ export function App() {
         <InsightsSection />
         <footer>
           <QuoteSection />
-          <SiteFooter />
           <div className="footer-dots"></div>
         </footer>
       </main>
+      <SiteFooter />
       <ThemeSurveyPoints points={surveyPoints} />
       {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu

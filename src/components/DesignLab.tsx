@@ -5,17 +5,6 @@ import "../styles/design-lab.css";
 // `data-*` attribute on <html>, kept in localStorage. Remove once decided.
 const groups = [
   {
-    key: "banner",
-    label: "Banner",
-    options: [
-      ["random", "Random"],
-      ["chrome-city", "Chrome city"],
-      ["mercury", "Mercury"],
-      ["silver-taillight", "Taillight"],
-      ["i-will-win", "I will win"],
-    ],
-  },
-  {
     key: "quote",
     label: "Quote",
     options: [
@@ -23,54 +12,11 @@ const groups = [
       ["reveal", "2 · Reveal"],
     ],
   },
-  {
-    key: "pbezel",
-    label: "Project bezel",
-    options: [
-      ["edge", "Edge to edge"],
-      ["inset", "Inset"],
-    ],
-  },
-  {
-    key: "pbtn",
-    label: "Project buttons",
-    options: [
-      ["blue", "Blue"],
-      ["cards", "Retro cards"],
-    ],
-  },
-  {
-    key: "nav",
-    label: "Navigation",
-    options: [
-      ["top", "Top bar"],
-      ["dock", "Bottom dock"],
-    ],
-  },
-  {
-    key: "sticker",
-    label: "Hello sticker",
-    options: [
-      ["on", "On"],
-      ["off", "Off"],
-    ],
-  },
-  {
-    key: "frame",
-    label: "Avatar frame",
-    options: [
-      ["3", "3px"],
-      ["4", "4px"],
-    ],
-  },
 ] as const;
 
 type Key = (typeof groups)[number]["key"];
 
-// The banner changed its default (random), so it uses a fresh key and an old
-// saved pick does not hold it back.
-const storageKey = (key: Key) =>
-  `portfolio-lab-${key === "banner" ? `${key}2` : key}`;
+const storageKey = (key: Key) => `portfolio-lab-${key}`;
 
 function read(key: Key, fallback: string) {
   const options: readonly (readonly string[])[] =
@@ -86,13 +32,7 @@ function read(key: Key, fallback: string) {
 export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
-    banner: read("banner", "random"),
     quote: read("quote", "keynote"),
-    pbezel: read("pbezel", "edge"),
-    pbtn: read("pbtn", "blue"),
-    nav: read("nav", "top"),
-    sticker: read("sticker", "on"),
-    frame: read("frame", "3"),
   }));
 
   useEffect(() => {

@@ -13,7 +13,6 @@ import { socialOwner, socials, type SocialProfile } from "../../data/socials";
 import { useMinuteClock } from "./content";
 import { BookCallButton, ResumeButton } from "./ActionButtons";
 import { RenameRole } from "./RenameRole";
-import { useRootData } from "../../hooks/useRootData";
 import {
   playSound,
   setSoundEnabled,
@@ -271,7 +270,7 @@ const screenLines = [
   ["ideas find", "me. i give", "them a home."],
 ];
 
-const banners = ["chrome-city", "mercury", "silver-taillight", "i-will-win"];
+const banner = "i-will-win";
 
 const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.hidden = true;
@@ -292,13 +291,6 @@ export function AboutSection({
   onSayHello: () => void;
 }) {
   const now = useMinuteClock();
-  // Every visit draws one of the banners at random; the design lab can pin one.
-  const [drawn] = useState(
-    () => banners[Math.floor(Math.random() * banners.length)],
-  );
-  const pinned = useRootData("banner");
-  const banner = pinned && pinned !== "random" ? pinned : drawn;
-
   // The lightning button flips the profile picture to a quiet abstract poster and
   // back. The banner is never touched. `zapping` runs the effect, and the
   // picture swaps at 120ms, mid-glitch (all done by 350ms).

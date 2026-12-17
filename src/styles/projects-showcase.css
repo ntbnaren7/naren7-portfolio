@@ -434,22 +434,12 @@
 .pj-mac:not(.gh-mac) .pj-mac-shot {
   position: relative;
 }
-.pj-mac:not(.gh-mac) .pj-mac-info {
-  padding: 14px 14px 2px;
-}
-/* Edge to edge: the bezel meets the window's top corners square; only the
-   bottom corners are rounded. */
-:root:not([data-pbezel="inset"]) .pj-mac:not(.gh-mac) {
-  border-radius: 0 0 10px 10px;
-}
-
-/* Design lab, `data-pbezel="inset"`: the first version, the bezel as a rounded
-   frame around the screenshot with the window showing around it, so it does
-   not touch the corners. */
-:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-body {
+/* The bezel is a rounded frame around the screenshot with the window showing
+   around it, so it does not touch the corners. */
+.pj-mac:not(.gh-mac) .pj-mac-body {
   padding: 6px 6px 12px;
 }
-:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot {
+.pj-mac:not(.gh-mac) .pj-mac-shot {
   --bezel: 3px;
   border-radius: 7px;
   box-shadow:
@@ -458,13 +448,13 @@
     inset 0 -1px 0 rgb(0 0 0 / 40%),
     0 10px 22px -12px rgb(0 0 0 / 55%);
 }
-:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot::after {
+.pj-mac:not(.gh-mac) .pj-mac-shot::after {
   border-radius: 4px;
 }
-:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-shot img {
+.pj-mac:not(.gh-mac) .pj-mac-shot img {
   border-radius: 4px;
 }
-:root[data-pbezel="inset"] .pj-mac:not(.gh-mac) .pj-mac-info {
+.pj-mac:not(.gh-mac) .pj-mac-info {
   padding: 14px 6px 2px 8px;
 }
 .pj-mac-shot img {
@@ -568,12 +558,12 @@
   }
 }
 
-/* ---------- Retro cards (design lab, `data-pbtn="cards"`) ---------- */
+/* ---------- Retro cards ---------- */
 /* The cards pick up the retro Apple screen's colours as a hairline along their
    foot: one pixel, very faint, brightest in the middle and fading out to both
    sides. The buttons stay blue. */
-:root[data-pbtn="cards"] .pj-mac::after,
-:root[data-pbtn="cards"] .pj-hero-frame::before {
+.pj-mac::after,
+.pj-hero-frame::before {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -594,6 +584,6 @@
   pointer-events: none;
 }
 /* On the hero's framed screenshot the line runs just under the bezel. */
-:root[data-pbtn="cards"] .pj-hero-frame::before {
+.pj-hero-frame::before {
   inset: auto 0 -6px;
 }

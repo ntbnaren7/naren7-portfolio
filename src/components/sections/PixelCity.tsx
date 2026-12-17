@@ -1,8 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRootData } from "../../hooks/useRootData";
 
-const COLS = 294;
-const ROWS = 98;
 const CELL = 3;
 const BAYER = [
   [0, 8, 2, 10],
@@ -11,11 +9,11 @@ const BAYER = [
   [15, 7, 13, 5],
 ].map((row) => row.map((v) => (v + 0.5) / 16));
 
-// Luminance stops from deep blue up to white, like a lit CRT.
+// Luminance stops for brushed silver: cool grey up to bright white.
 const ramp: [number, number, number][] = [
-  [28, 88, 190],
-  [64, 150, 240],
-  [150, 205, 255],
+  [78, 80, 90],
+  [136, 139, 150],
+  [206, 209, 218],
   [255, 255, 255],
 ];
 const colour = (t: number) => {
@@ -34,23 +32,45 @@ const colour = (t: number) => {
 export function PixelCity({ src }: { src: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const theme = useRootData("theme");
+  // The grid follows the width of the page, so the city can run edge to edge.
+  const [grid, setGrid] = useState({ cols: 294, rows: 98 });
+
+  useEffect(() => {
+    const measure = () => {
+      const width = ref.current?.clientWidth || 880;
+      const cols = Math.ceil(width / CELL / 8) * 8;
+      const rows = Math.round(Math.min(width / 5.6, 240) / CELL);
+      setGrid((g) => (g.cols === cols && g.rows === rows ? g : { cols, rows }));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const { cols: COLS, rows: ROWS } = grid;
     const light = theme === "light";
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = COLS * CELL * dpr;
     canvas.height = ROWS * CELL * dpr;
     ctx.scale(dpr, dpr);
 
+    let cancelled = false;
     let lum: Float32Array | null = null;
     let raf = 0;
     let visible = true;
     let last = 0;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Fine horizontal grain, like brushed metal.
+    const streak = Array.from(
+      { length: ROWS },
+      (_, y) => 0.9 + 0.1 * Math.abs((Math.sin(y * 12.9898) * 43758.5453) % 1),
+    );
 
     const draw = (time: number) => {
       if (!lum) return;
@@ -58,7 +78,7 @@ export function PixelCity({ src }: { src: string }) {
       const band = ((time / 5200) % 1.6) - 0.3;
       for (let y = 0; y < ROWS; y++) {
         for (let x = 0; x < COLS; x++) {
-          let l = lum[y * COLS + x];
+          let l = lum[y * COLS + x] * streak[y];
           if (still) l += 0;
           else l += Math.max(0, 0.14 - Math.abs(x / COLS - band) * 0.9) * l;
           const v = light ? 1 - l : l;
@@ -70,6 +90,7 @@ export function PixelCity({ src }: { src: string }) {
     };
 
     const loop = (time: number) => {
+      if (cancelled) return;
       raf = requestAnimationFrame(loop);
       if (!visible || time - last < 70) return;
       last = time;
@@ -78,6 +99,7 @@ export function PixelCity({ src }: { src: string }) {
 
     const image = new Image();
     image.onload = () => {
+      if (cancelled) return;
       const off = document.createElement("canvas");
       off.width = COLS;
       off.height = ROWS;
@@ -87,7 +109,8 @@ export function PixelCity({ src }: { src: string }) {
       const scale = Math.max(COLS / image.width, ROWS / image.height);
       const w = image.width * scale;
       const h = image.height * scale;
-      o.drawImage(image, (COLS - w) / 2, (ROWS - h) / 2, w, h);
+      // Weighted towards the ground, so a wide screen trims sky, not the city.
+      o.drawImage(image, (COLS - w) / 2, (ROWS - h) * 0.62, w, h);
       const data = o.getImageData(0, 0, COLS, ROWS).data;
       lum = new Float32Array(COLS * ROWS);
       for (let i = 0; i < lum.length; i++) {
@@ -108,10 +131,19 @@ export function PixelCity({ src }: { src: string }) {
     });
     observer.observe(canvas);
     return () => {
+      cancelled = true;
+      image.onload = null;
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [src, theme]);
+  }, [src, theme, grid]);
 
-  return <canvas ref={ref} className="sf-city" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      className="sf-city"
+      style={{ aspectRatio: `${grid.cols} / ${grid.rows}` }}
+      aria-hidden="true"
+    />
+  );
 }

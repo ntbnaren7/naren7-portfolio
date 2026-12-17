@@ -2,13 +2,44 @@
 .sf {
   display: none;
 }
+/* Its own hero, below the column: the column's edges and their moving glint
+   end with the quote above, so the footer sits on the same desk without them. */
 @media (min-width: 768px) {
   .sf {
+    position: relative;
     display: block;
-    padding-top: 40px;
+    overflow-x: clip;
+    padding-top: 24px;
   }
-  .sf ~ .footer-dots {
-    height: 60px;
+  .sf::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--column-width) / 2);
+    width: var(--column-width);
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+  }
+  :root .footer-dots {
+    display: none;
   }
 }
 /* The top bar's look, opening the page-ending hero: copyright and the time. */
@@ -17,13 +48,13 @@
   top: auto;
   z-index: 1;
   justify-content: space-between;
+  width: var(--column-width);
+  margin-inline: auto;
+  padding-inline: 10px;
 }
 /* The dock hides the top bar; this one stays in either mode. */
 :root[data-nav="dock"] .menu-bar.sf-bar {
   display: flex;
-}
-.sf-bar-copy {
-  padding-left: 10px;
 }
 .sf-bar .menu-bar-clock {
   margin-left: 0;
@@ -37,6 +68,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: var(--column-width);
+  margin-inline: auto;
   padding: 72px 0 0;
   text-align: center;
 }
@@ -135,15 +168,17 @@
 }
 .sf-city {
   display: block;
-  width: 100%;
+  /* A little wider than the column, melting into the desk at the sides. */
+  width: calc(var(--column-width) + 240px);
+  max-width: 100%;
   height: auto;
-  margin-top: 30px;
+  margin: 30px auto 0;
   -webkit-mask-image:
     linear-gradient(to bottom, transparent, #000 22%),
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to bottom, transparent, #000 22%),
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   mask-composite: intersect;
 }
