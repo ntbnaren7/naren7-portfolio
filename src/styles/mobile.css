@@ -267,11 +267,40 @@
     min-width: 640px;
   }
 
-  /* ---------- Skills: the label sits above its row ---------- */
+  /* ---------- Skills: the desktop marquee, scaled down ---------- */
   .sk-mq-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding-block: 12px;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0;
+  }
+  .sk-mq-row h3 {
+    padding-right: 6px;
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+  }
+  .sk-mq-lane {
+    padding-block: 9px;
+  }
+  .sk-mq-set {
+    gap: 5px;
+    padding-right: 5px;
+  }
+  .sk-mq-item {
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px 0 4px;
+    border-radius: 8px;
+    font-size: 10.5px;
+  }
+  .sk-mq-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+  }
+  .sk-mq-mark svg {
+    width: 11px;
+    height: 11px;
   }
 
   /* ---------- Quote ---------- */
