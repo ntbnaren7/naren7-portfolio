@@ -271,7 +271,7 @@
   .sk-mq-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-block: 8px 0;
+    padding-block: 6px 0;
   }
   .sk-mq-row h3 {
     padding: 0;
@@ -281,27 +281,34 @@
     line-height: 1.25;
   }
   .sk-mq-lane {
-    padding-block: 6px 9px;
+    padding-block: 4px 6px;
+  }
+  /* The coloured overlay must sit exactly over the lane's row. */
+  .sk-mq-lit {
+    inset: 4px 0 6px;
+  }
+  .sk-mq-item[data-plain] {
+    padding-left: 10px;
   }
   .sk-mq-set {
-    gap: 5px;
-    padding-right: 5px;
+    gap: 4px;
+    padding-right: 4px;
   }
   .sk-mq-item {
-    gap: 6px;
-    height: 28px;
-    padding: 0 10px 0 4px;
-    border-radius: 8px;
-    font-size: 10.5px;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px 0 3px;
+    border-radius: 7px;
+    font-size: 10px;
   }
   .sk-mq-mark {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border-radius: 5px;
   }
   .sk-mq-mark svg {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
 
   /* ---------- Quote ---------- */
