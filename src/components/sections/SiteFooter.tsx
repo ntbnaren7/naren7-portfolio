@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { socialOwner } from "../../data/socials";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -43,9 +43,12 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
   const links = (
     <nav className="sf-inline" aria-label="Footer">
       {pages.map(([label, href]) => (
-        <a key={label} href={href}>
-          {label}
-        </a>
+        <Fragment key={label}>
+          {label === "Blogs" && (
+            <span className="sf-break" aria-hidden="true" />
+          )}
+          <a href={href}>{label}</a>
+        </Fragment>
       ))}
       <a
         href="/resume/"
