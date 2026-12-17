@@ -30,6 +30,7 @@
   text-transform: uppercase;
 }
 .sk-mq-lane {
+  position: relative;
   overflow: hidden;
   padding-block: 14px;
   -webkit-mask-image: linear-gradient(
@@ -137,4 +138,68 @@
   .sk-mq-track {
     animation: none;
   }
+}
+
+/* The quiet layer: everything drifts past dimmed. The lit layer repeats the
+   same row exactly on top, in colour, and is only visible through a soft
+   window at --spot, so each skill takes its colours as it passes through. */
+.sk-mq-lane > .sk-mq-track .sk-mq-item {
+  opacity: 0.62;
+}
+.sk-mq-lit {
+  position: absolute;
+  inset: 14px 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--spot) - 15%),
+    #000 calc(var(--spot) - 7%),
+    #000 calc(var(--spot) + 7%),
+    transparent calc(var(--spot) + 15%)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--spot) - 15%),
+    #000 calc(var(--spot) - 7%),
+    #000 calc(var(--spot) + 7%),
+    transparent calc(var(--spot) + 15%)
+  );
+}
+.sk-mq-row:hover .sk-mq-lit .sk-mq-track {
+  animation-play-state: paused;
+}
+.sk-mq-lit .sk-mq-item {
+  --brand: #8e8e93;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 8px 18px -8px color-mix(in srgb, var(--brand) 60%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand) 22%, transparent),
+    color-mix(in srgb, var(--brand) 8%, transparent)
+  );
+}
+.sk-mq-lit .sk-mq-mark {
+  color: var(--brand, #f2f2f4);
+}
+.sk-mq-lit .sk-mq-item {
+  color: var(--foreground);
+}
+:root[data-theme="light"] .sk-mq-lit .sk-mq-item {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand) 16%, #fff),
+    color-mix(in srgb, var(--brand) 6%, #fff)
+  );
+}
+
+/* A skill with no logo is just its name, with even padding. */
+.sk-mq-item[data-plain] {
+  padding-left: 15px;
+}
+
+:root[data-theme="light"] .sk-mq-lit .sk-mq-mark {
+  color: var(--brand, #1d1d1f);
 }

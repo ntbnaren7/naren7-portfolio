@@ -32,6 +32,14 @@ const groups = [
     options: [["cells", "Bento + cells"]],
   },
   {
+    key: "skills",
+    label: "Skills colour patch",
+    options: [
+      ["center", "Centre"],
+      ["scatter", "Scattered"],
+    ],
+  },
+  {
     key: "bentoline",
     label: "Bento borders",
     options: [
@@ -107,6 +115,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     projects: read("projects", "cards"),
     hackathons: read("hackathons", "cells"),
     bentoline: read("bentoline", "plain"),
+    skills: read("skills", "center"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
