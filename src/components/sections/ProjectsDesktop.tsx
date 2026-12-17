@@ -12,7 +12,7 @@ import "../../styles/projects-showcase.css";
 
 /**
  * Design 4, the desktop: the projects as Mac windows in a two-column grid
- * on a pearlescent silver sky inside a dark screen frame. Each window
+ * across the full width of the column, with no backdrop. Each window
  * has the three traffic-light buttons and a centred grey title; red and yellow
  * roll it up to its title bar, green opens its full details. Laid out like a production card: name and
  * status on one line, the description, then the stack on the left with the Visit
@@ -33,16 +33,6 @@ export function ProjectsDesktop() {
     >
       <SectionHeading>what I&rsquo;ve built / projects.</SectionHeading>
       <div className="pj-desk">
-        <img
-          className="pj-wall"
-          src="/images/projects/desk-sky.webp"
-          alt=""
-          width={1254}
-          height={1254}
-          loading="lazy"
-          decoding="async"
-          aria-hidden="true"
-        />
         {projects.map((project, index) => {
           const detail = projectDetails[project.name];
           const isRolled = Boolean(rolled[project.name]);
@@ -123,16 +113,17 @@ export function ProjectsDesktop() {
                         className="pj-hero-stack pj-overlap"
                         aria-label="Built with"
                       >
-                        {detail?.stack.map((tool) => (
+                        {detail?.stack.map((tool, i) => (
                           <li
                             key={tool.name}
                             title={tool.name}
                             style={
-                              brandColours[tool.icon]
-                                ? ({
-                                    "--brand": brandColours[tool.icon],
-                                  } as CSSProperties)
-                                : undefined
+                              {
+                                "--i": i,
+                                ...(brandColours[tool.icon]
+                                  ? { "--brand": brandColours[tool.icon] }
+                                  : {}),
+                              } as CSSProperties
                             }
                           >
                             <Icon name={tool.icon} size={17} />
