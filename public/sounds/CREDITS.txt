@@ -1,1 +1,1 @@
-Click sounds: switch recordings from Clicking (https://useclicking.vercel.app), used with the permission of its maker.
+Click sound: click.wav from Mohan's portfolio (https://github.com/igmoni/devfolio-v2), used with his permission.

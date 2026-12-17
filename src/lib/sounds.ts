@@ -46,43 +46,20 @@ function unlock() {
   void loadClicks();
 }
 
-// The button click is a real recording of a keyboard switch (see
-// public/sounds/LICENSE.txt), three takes so repeated presses differ.
-const presetKey = "portfolio-lab-click";
-let preset = "creme";
-try {
-  preset = localStorage.getItem(presetKey) || preset;
-} catch {
-  /* The default applies. */
-}
+// The button click is a recorded click sound (see
+// public/sounds/CREDITS.txt).
 let clicks: AudioBuffer[] = [];
 async function loadClicks() {
   const ctx = context;
   if (!ctx) return;
-  const wanted = preset;
-  const loaded: AudioBuffer[] = [];
-  for (const n of [1, 2, 3]) {
+  for (const file of ["click.wav"]) {
     try {
-      const response = await fetch(`/sounds/presets/${wanted}-${n}.mp3`);
-      loaded.push(await ctx.decodeAudioData(await response.arrayBuffer()));
+      const response = await fetch(`/sounds/${file}`);
+      clicks.push(await ctx.decodeAudioData(await response.arrayBuffer()));
     } catch {
       /* The synthesised tap below stands in. */
     }
   }
-  if (wanted === preset) clicks = loaded;
-}
-
-/** Switches the click recording (design lab) and plays it once. */
-export async function setClickPreset(id: string) {
-  preset = id;
-  try {
-    localStorage.setItem(presetKey, id);
-  } catch {
-    /* It still applies for this visit. */
-  }
-  clicks = [];
-  await loadClicks();
-  playSound("click");
 }
 let lastTake = -1;
 function sample({ ctx, out }: Out, rate: number, gain: number) {
@@ -204,7 +181,7 @@ export function score(b: Out, name: SoundName, pitch = 1) {
     // whisper of felt, with no pitched sweep, so it stays out of the way.
     case "click":
       if (clicks.length) {
-        sample(b, pitch, 1.5);
+        sample(b, pitch, 0.75);
         break;
       }
       noise(b, 0, 0.014, 1.2, 3000, 1800);
@@ -213,7 +190,7 @@ export function score(b: Out, name: SoundName, pitch = 1) {
     // The same tap, a little rounder, for toggles and cards.
     case "pop":
       if (clicks.length) {
-        sample(b, 0.9 * pitch, 1.5);
+        sample(b, 0.9 * pitch, 0.75);
         break;
       }
       noise(b, 0, 0.012, 0.7, 2400, 1400);
