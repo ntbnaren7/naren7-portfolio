@@ -16,7 +16,11 @@ function HighlightCard({
   duplicate?: boolean;
 }) {
   return (
-    <article className="highlight-card" style={{ width }}>
+    <article
+      className="highlight-card"
+      style={{ width }}
+      data-focus={highlight.label === "Google Ananta" ? "low" : undefined}
+    >
       <div className="highlight-image">
         <img
           src={highlight.image}

@@ -104,6 +104,11 @@
   :root .highlight-card:focus-within .highlight-image img {
     filter: none;
   }
+  /* The Google photo is tall: sit it low so the whole logo shows, with a
+     little of the lights above it. */
+  :root .highlight-card[data-focus="low"] .highlight-image img {
+    object-position: center 66%;
+  }
   :root .highlight-image::before {
     content: "";
     position: absolute;
