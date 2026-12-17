@@ -7,5 +7,4 @@ export const customDesigns: Record<
   ComponentType<{ onOpen: (index: number) => void }>
 > = {
   cells: HackathonBento,
-  rank: (props) => <HackathonBento {...props} rank />,
 };

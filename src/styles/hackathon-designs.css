@@ -419,11 +419,11 @@ button.hk-tile:focus-visible {
   --m-ink: #04281b;
 }
 .hk-tile-chip[data-kind="finalist"] {
-  --m1: #dcc2ff;
-  --m2: #9a5fe3;
-  --m3: #f1e4ff;
-  --m4: #7a40c8;
-  --m5: #bd8ff2;
-  --m-ring: #3d1a73;
+  --m1: #ffc2d4;
+  --m2: #f0709a;
+  --m3: #ffe3ec;
+  --m4: #e0507e;
+  --m5: #f896b6;
+  --m-ring: #8a1f45;
   --m-ink: #000;
 }

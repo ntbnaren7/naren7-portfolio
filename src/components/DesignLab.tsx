@@ -31,7 +31,6 @@ const groups = [
     label: "Hackathons",
     options: [
       ["cells", "Bento + cells"],
-      ["rank", "Bento + cells · #1 #2"],
     ],
   },
   {

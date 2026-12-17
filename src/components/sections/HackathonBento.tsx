@@ -8,23 +8,15 @@ import {
   whereOf,
 } from "./hackathon-shared";
 
-const rankLabel: Partial<Record<keyof typeof kindLabel, string>> = {
-  win: "#1",
-  "runner-up": "#2",
-};
-
 /**
  * The Hackathons design: a bento grid of the company hackathons, the latest as
  * the large tile with what was built, and the college events that placed as a
- * row of three tiles beneath it. With `rank`, a win reads "#1" and a runner-up
- * "#2" instead of "Winner" and "Runner-up".
+ * row of three tiles beneath it.
  */
 export function HackathonBento({
   onOpen,
-  rank = false,
 }: {
   onOpen: (index: number) => void;
-  rank?: boolean;
 }) {
   const [first, ...rest] = hackathons;
   const open = (index: number) => {
@@ -58,7 +50,7 @@ export function HackathonBento({
               data-kind={kind}
               aria-label={kindLabel[kind]}
             >
-              {(rank && rankLabel[kind]) || kindLabel[kind]}
+              {kindLabel[kind]}
             </span>
           )}
         </span>
