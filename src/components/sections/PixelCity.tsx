@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRootData } from "../../hooks/useRootData";
 
-const CELL = 3;
+const DEFAULT_CELL = 3;
 const BAYER = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -32,10 +32,13 @@ const colour = (t: number) => {
 export function PixelCity({
   src,
   ratio = 5.6,
+  cell: CELL = DEFAULT_CELL,
 }: {
   src: string;
   /** Width divided by height: higher is a thinner strip. */
   ratio?: number;
+  /** Size of one dot in CSS pixels: smaller is a finer picture. */
+  cell?: number;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const theme = useRootData("theme");
@@ -52,7 +55,7 @@ export function PixelCity({
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [ratio]);
+  }, [ratio, CELL]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -149,7 +152,7 @@ export function PixelCity({
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [src, theme, grid]);
+  }, [src, theme, grid, CELL]);
 
   return (
     <canvas
