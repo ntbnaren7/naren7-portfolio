@@ -88,15 +88,28 @@
   margin-top: 18px;
 }
 .sf-inline a {
-  color: var(--muted);
+  color: var(--foreground);
   font-size: 14px;
+  transition: color 0.2s ease;
 }
 .sf-inline a:hover {
-  color: var(--foreground);
+  color: #0a84ff;
+}
+:root[data-theme="light"] .sf-inline a:hover {
+  color: #0071e3;
 }
 .sf-inner .sf-bar {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  margin-top: 28px;
+  /* Sits over the bottom of the city, which runs to the very bottom. */
+  margin-top: -48px;
+  padding-bottom: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 6px #000;
   text-align: left;
 }
 /* The bar's own glow gives way to the line along the screen's edge. */
@@ -117,11 +130,11 @@
   height: auto;
   margin: 30px auto 0;
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 22%),
+    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
     linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent, #000 22%),
+    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
     linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   mask-composite: intersect;
 }
@@ -139,17 +152,17 @@
 .sf-edge::before,
 .sf-edge::after {
   content: "";
-  position: absolute;
+  /* Fixed to the screen's bottom, so it fades in right there instead of
+     scrolling in with the page. */
+  position: fixed;
   left: 0;
   right: 0;
+  pointer-events: none;
   background: var(--crt-line);
   -webkit-mask-image: var(--crt-peak);
   mask-image: var(--crt-peak);
   opacity: 0;
-  transform: translateY(-28px) scaleX(0.3);
-  transition:
-    opacity 0.7s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.5s ease;
 }
 .sf-edge::before {
   bottom: 0;
@@ -162,11 +175,9 @@
 }
 :root[data-end="true"] .sf-edge::before {
   opacity: 1;
-  transform: none;
 }
 :root[data-end="true"] .sf-edge::after {
   opacity: 0.75;
-  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .sf-edge::before,
@@ -175,34 +186,6 @@
   }
 }
 
-/* ---------- Last line: set like the quote above it ---------- */
-.sf-line {
-  text-align: left;
-}
-.sf-line-text {
-  margin: 0;
-  background: var(--silver);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: 52px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-.sf-line-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 28px;
-}
-.sf-line-foot .sf-inline {
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  white-space: nowrap;
-  margin-top: 0;
-}
 .sf-socials {
   display: flex;
   gap: 12px;

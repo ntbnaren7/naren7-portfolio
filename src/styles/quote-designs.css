@@ -23,17 +23,14 @@
 }
 .qd figcaption {
   margin: 0;
-  background: var(--silver);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
   font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
   font-size: 24px;
   font-style: normal;
   font-weight: 600;
   line-height: 1;
   /* Instrument Serif has one weight, so the semi bold is drawn with a stroke. */
-  -webkit-text-stroke: 0.6px var(--silver-stroke);
+  -webkit-text-stroke: 0.6px currentColor;
   text-align: right;
 }
 .qd figcaption::before {
@@ -49,7 +46,6 @@
     #f1f1f5 58%,
     #7c7c86 100%
   );
-  --silver-stroke: rgb(214 214 222 / 75%);
   --retro: linear-gradient(
     90deg,
     #b6e83c,
@@ -67,7 +63,6 @@
     #a9a9b3 60%,
     #2c2c33 100%
   );
-  --silver-stroke: rgb(60 60 68 / 70%);
 }
 .qd blockquote p {
   background: var(--silver);
@@ -104,21 +99,7 @@
   margin-left: 0.04em;
 }
 
-/* ---------- 1 · Keynote ---------- */
-.qd-key blockquote p {
-  font-size: 48px;
-  line-height: 1.08;
-}
-.qd-key blockquote .qd-key-tail {
-  margin-top: 14px;
-  font-size: 28px;
-  line-height: 1.2;
-}
-.qd-key figcaption {
-  margin-top: 22px;
-}
-
-/* ---------- 2 · Reveal ---------- */
+/* ---------- Reveal ---------- */
 .qd-reveal blockquote p {
   font-size: 44px;
   line-height: 1.1;

@@ -45,17 +45,24 @@ export function DockNav({
   onToggleTheme,
   onOpenCommands,
   onOpenResume,
+  base = "",
+  current,
 }: {
+  /** Where the sections live: "" on the home page, "/" from another page. */
+  base?: string;
+  /** Pins the highlighted section (for pages that are not the home page). */
+  current?: string;
   light: boolean;
   onToggleTheme: () => void;
   onOpenCommands: () => void;
   onOpenResume: () => void;
 }) {
-  const active = useActiveSection();
+  const scrolled = useActiveSection();
+  const active = current ?? scrolled;
   return (
     <nav className="dock-nav" aria-label="Page sections">
       <a
-        href="#top"
+        href={`${base}#top`}
         data-label="Home"
         aria-label="Back to top"
         onClick={() => playSound("click")}
@@ -66,7 +73,7 @@ export function DockNav({
         return (
           <a
             key={id}
-            href={`#${id}`}
+            href={`${base}#${id}`}
             data-label={label}
             aria-label={label}
             aria-current={active === id ? "location" : undefined}

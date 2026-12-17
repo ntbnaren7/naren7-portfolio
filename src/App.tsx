@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CommandMenu } from "./components/CommandMenu";
-import { DesignLab } from "./components/DesignLab";
 import { DockNav } from "./components/DockNav";
 import { MenuBar } from "./components/MenuBar";
 import { MobileNav } from "./components/MobileNav";
@@ -22,11 +21,7 @@ import { QuoteSection } from "./components/sections/QuoteSection";
 import { SiteFooter } from "./components/sections/SiteFooter";
 import { SkillsSection } from "./components/sections/SkillsSection";
 import { ResumeDialog } from "./components/ResumeDialog";
-import {
-  getVisibleSurveyPoints,
-  ThemeSurveyPoints,
-  type SurveyPoint,
-} from "./components/ui/ThemeSurveyPoints";
+import { DesignLab } from "./components/DesignLab";
 import { transitionTheme } from "./lib/theme-transition";
 
 export function App() {
@@ -40,8 +35,6 @@ export function App() {
       shouldPlayIntro(),
   );
   const endIntro = useCallback(() => setIntro(false), []);
-  const [surveyPoints, setSurveyPoints] = useState<SurveyPoint[]>([]);
-  const surveyTimer = useRef<number | undefined>(undefined);
   const [light, setLight] = useState(() => {
     try {
       return localStorage.getItem("portfolio-theme") === "light";
@@ -49,40 +42,21 @@ export function App() {
       return false;
     }
   });
+  const switching = useRef(false);
   const toggleTheme = () => {
-    if (surveyTimer.current !== undefined) return;
+    // Ignore repeat clicks until the wipe has finished.
+    if (switching.current) return;
+    switching.current = true;
+    window.setTimeout(() => {
+      switching.current = false;
+    }, 700);
 
     const nextLight = !light;
-    const theme = nextLight ? "light" : "dark";
-    const updateTheme = () => {
-      document.documentElement.dataset.theme = theme;
+    transitionTheme(() => {
+      document.documentElement.dataset.theme = nextLight ? "light" : "dark";
       flushSync(() => setLight(nextLight));
-    };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      transitionTheme(updateTheme);
-      return;
-    }
-
-    const settleTheme = () => {
-      transitionTheme(updateTheme);
-      // Ignore repeat clicks until the crossfade has finished.
-      surveyTimer.current = window.setTimeout(() => {
-        surveyTimer.current = undefined;
-      }, 400);
-    };
-    const points = getVisibleSurveyPoints();
-    if (points.length === 0) {
-      settleTheme();
-      return;
-    }
-
-    setSurveyPoints(points);
-    surveyTimer.current = window.setTimeout(() => {
-      flushSync(() => setSurveyPoints([]));
-      settleTheme();
-    }, 600);
+    });
   };
-  useEffect(() => () => window.clearTimeout(surveyTimer.current), []);
   useEffect(() => {
     const theme = light ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
@@ -112,7 +86,6 @@ export function App() {
         Skip to experience
       </a>
       <MobileNav light={light} onToggleTheme={toggleTheme} />
-      {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
       {desktop && (
         <DockNav
           light={light}
@@ -150,7 +123,7 @@ export function App() {
         </footer>
       </main>
       <SiteFooter onOpenResume={() => setResumeOpen(true)} />
-      <ThemeSurveyPoints points={surveyPoints} />
+      {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
       {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu
         open={commandsOpen}

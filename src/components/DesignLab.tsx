@@ -1,60 +1,32 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { clickPresets } from "../lib/click-presets";
+import { setClickPreset } from "../lib/sounds";
 import "../styles/design-lab.css";
 
-// TEMPORARY: switches between finishes still under review. Each choice is a
-// `data-*` attribute on <html>, kept in localStorage. Remove once decided.
-const groups = [
-  {
-    key: "footer",
-    label: "Footer",
-    options: [
-      ["horizon", "Horizon"],
-      ["line", "Last line"],
-    ],
-  },
-  {
-    key: "quote",
-    label: "Quote",
-    options: [
-      ["keynote", "1 · Keynote"],
-      ["reveal", "2 · Reveal"],
-    ],
-  },
-] as const;
-
-type Key = (typeof groups)[number]["key"];
-
-const storageKey = (key: Key) => `portfolio-lab-${key}`;
-
-function read(key: Key, fallback: string) {
-  const options: readonly (readonly string[])[] =
-    groups.find((group) => group.key === key)?.options ?? [];
+// TEMPORARY dev tool: replays the hello intro and auditions the click
+// recordings. Remove before launch.
+function saved() {
   try {
-    const saved = localStorage.getItem(storageKey(key));
-    return options.some(([value]) => value === saved) ? saved! : fallback;
+    const id = localStorage.getItem("portfolio-lab-click");
+    if (clickPresets.some(([value]) => value === id)) return id!;
   } catch {
-    return fallback;
+    /* The default applies. */
   }
+  return "creme";
 }
 
 export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
-  const [open, setOpen] = useState(true);
-  const [values, setValues] = useState<Record<Key, string>>(() => ({
-    footer: read("footer", "horizon"),
-    quote: read("quote", "keynote"),
-  }));
+  const [click, setClick] = useState(saved);
+  const index = clickPresets.findIndex(([id]) => id === click);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    for (const [key, value] of Object.entries(values)) {
-      root.dataset[key] = value;
-      try {
-        localStorage.setItem(storageKey(key as Key), value);
-      } catch {
-        /* Still applies for this visit. */
-      }
-    }
-  }, [values]);
+  const pick = (id: string) => {
+    setClick(id);
+    void setClickPreset(id);
+  };
+  const step = (by: number) =>
+    pick(
+      clickPresets[(index + by + clickPresets.length) % clickPresets.length][0],
+    );
 
   return (
     <>
@@ -69,39 +41,32 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
         </svg>
         Play intro
       </button>
-      <aside className="design-lab" data-open={open || undefined}>
-        <button
-          type="button"
-          className="design-lab-toggle"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-        >
-          Design lab
-        </button>
-        {open &&
-          groups.map((group) => (
-            <div key={group.key} className="design-lab-group">
-              <p>{group.label}</p>
-              <div role="radiogroup" aria-label={group.label}>
-                {group.options.map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    role="radio"
-                    aria-checked={values[group.key] === value}
-                    onClick={() =>
-                      setValues((current) => ({
-                        ...current,
-                        [group.key]: value,
-                      }))
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+      <aside className="design-lab" data-open>
+        <div className="design-lab-group">
+          <p>
+            Click sound · {index + 1} of {clickPresets.length}
+          </p>
+          <select
+            className="design-lab-select"
+            value={click}
+            onChange={(event) => pick(event.target.value)}
+            aria-label="Click sound"
+          >
+            {clickPresets.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <div role="group" aria-label="Step through the clicks">
+            <button type="button" onClick={() => step(-1)}>
+              ‹ Prev
+            </button>
+            <button type="button" onClick={() => step(1)}>
+              Next ›
+            </button>
+          </div>
+        </div>
       </aside>
     </>
   );

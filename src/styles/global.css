@@ -429,3 +429,49 @@
     transition: none;
   }
 }
+
+/* ---------- Page transitions ---------- */
+/* Moving between pages is a plain crossfade: the old page fades out as the
+   new one fades in, with no movement. The dock is its own layer, so it stays put
+   while the page behind it changes. Browsers without view transitions get
+   the same easing on arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  /* The old page stays put underneath and the new one fades in over it. The
+     default blend adds the two snapshots together, which flashes bright, so
+     it is switched to normal. */
+  :root:not(.theme-switching)::view-transition-group(root) {
+    background: var(--desk, var(--background));
+  }
+  :root:not(.theme-switching)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root:not(.theme-switching)::view-transition-new(root) {
+    animation: page-in 450ms ease-in-out both;
+    mix-blend-mode: normal;
+  }
+  .dock-nav {
+    view-transition-name: dock;
+  }
+  ::view-transition-group(dock) {
+    animation-duration: 0s;
+  }
+  @supports not (view-transition-name: none) {
+    .portfolio-shell {
+      animation: page-in 500ms ease-in-out both;
+    }
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}

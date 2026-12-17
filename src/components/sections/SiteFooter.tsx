@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { socialOwner } from "../../data/socials";
-import { useRootData } from "../../hooks/useRootData";
 import { MenuClock } from "../MenuBar";
 import { SocialIcon } from "../ui/SocialIcon";
 import { PixelCity } from "./PixelCity";
@@ -22,7 +21,6 @@ const pages = [
  * (`data-end` on <html>, see dock-nav.css and site-footer.css).
  */
 export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
-  const design = useRootData("footer");
   const edge = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,13 +38,9 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
     };
   }, []);
 
-  const shown =
-    design === "line"
-      ? pages.filter(([label]) => label === "Projects" || label === "Blogs")
-      : pages;
   const links = (
     <nav className="sf-inline" aria-label="Footer">
-      {shown.map(([label, href]) => (
+      {pages.map(([label, href]) => (
         <a key={label} href={href}>
           {label}
         </a>
@@ -97,24 +91,13 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
 
   return (
     <div className="sf">
-      {design === "line" ? (
-        <div className="sf-inner sf-line">
-          <p className="sf-line-text">Open to work worth doing.</p>
-          <div className="sf-line-foot">
-            {links}
-            {socialsEl}
-          </div>
-          {bar}
-        </div>
-      ) : (
-        <div className="sf-inner">
-          <h3>Open to work worth doing.</h3>
-          {links}
-          <div className="sf-social-row">{socialsEl}</div>
-          <PixelCity src="/images/about/banners/chrome-city.webp" ratio={6} />
-          {bar}
-        </div>
-      )}
+      <div className="sf-inner">
+        <h3>Open to work worth doing.</h3>
+        {links}
+        <div className="sf-social-row">{socialsEl}</div>
+        <PixelCity src="/images/about/banners/chrome-city.webp" ratio={3.7} />
+        {bar}
+      </div>
       <div className="sf-edge" ref={edge} aria-hidden="true" />
     </div>
   );

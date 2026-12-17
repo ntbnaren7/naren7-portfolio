@@ -46,7 +46,7 @@ export function PixelCity({
     const measure = () => {
       const width = ref.current?.clientWidth || 880;
       const cols = Math.ceil(width / CELL / 8) * 8;
-      const rows = Math.round(Math.min(width / ratio, 240) / CELL);
+      const rows = Math.round(Math.min(width / ratio, 360) / CELL);
       setGrid((g) => (g.cols === cols && g.rows === rows ? g : { cols, rows }));
     };
     measure();
@@ -117,7 +117,7 @@ export function PixelCity({
       const w = image.width * scale;
       const h = image.height * scale;
       // Weighted towards the ground, so a wide screen trims sky, not the city.
-      o.drawImage(image, (COLS - w) / 2, (ROWS - h) * 0.62, w, h);
+      o.drawImage(image, (COLS - w) / 2, (ROWS - h) * 0.3, w, h);
       const data = o.getImageData(0, 0, COLS, ROWS).data;
       lum = new Float32Array(COLS * ROWS);
       for (let i = 0; i < lum.length; i++) {

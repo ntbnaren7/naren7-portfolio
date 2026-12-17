@@ -1,14 +1,15 @@
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+  startViewTransition?: (update: () => void) => {
+    finished: Promise<void>;
+  };
 };
 
 /**
- * Applies a theme change as one GPU-composited crossfade.
- *
- * The View Transitions API snapshots the page, applies `update` with every
- * CSS transition switched off (so nothing repaints frame by frame), then
- * fades the old snapshot into the new one. Browsers without the API, and
- * visitors who prefer reduced motion, get an instant switch instead.
+ * Applies a theme change as a plain, smooth crossfade: the page is
+ * snapshotted, the theme switches underneath with every CSS transition off,
+ * and the new snapshot fades in over the old one (see entry.css). Browsers
+ * without View Transitions, and visitors who prefer reduced motion, get an
+ * instant switch.
  */
 export function transitionTheme(update: () => void) {
   const root = document.documentElement;

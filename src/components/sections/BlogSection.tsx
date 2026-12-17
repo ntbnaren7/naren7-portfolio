@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Heart } from "lucide-react";
+import { useState } from "react";
+import { Heart } from "lucide-react";
 import { blogs, profile, sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useBlogLikes } from "../../hooks/useBlogLikes";
@@ -10,61 +10,23 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
 import { BlogContents } from "./BlogDesigns";
 
-/** A fixed-height list that scrolls without a scrollbar; the edges fade and a
- *  chevron shows there is more above or below. */
-function Scroller({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ top: false, bottom: false });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () =>
-      setEdge({
-        top: el.scrollTop > 4,
-        bottom: el.scrollTop + el.clientHeight < el.scrollHeight - 4,
-      });
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => {
-      el.removeEventListener("scroll", update);
-      observer.disconnect();
-    };
-  }, []);
-  return (
-    <div className="bd-scroll" data-top={edge.top} data-bottom={edge.bottom}>
-      <div className="bd-scroll-pane" ref={ref}>
-        {children}
-      </div>
-      <span className="bd-scroll-hint" aria-hidden="true">
-        <ChevronDown size={14} />
-      </span>
-    </div>
-  );
-}
-
 export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();
   const [subscribeOpen, setSubscribeOpen] = useState(false);
   const desktop = useMediaQuery("(min-width: 768px)");
-  const visibleBlogs = blogs;
+  // The home page shows the two latest posts; the archive shows them all.
+  const visibleBlogs = showViewAll ? blogs.slice(0, 2) : blogs;
 
   return (
     <section id="blogs" className="portfolio-section blog-section">
       <SectionHeading intro={sectionIntros.blogs}>
         {desktop ? "what I write / blogs." : "Blogs"}
       </SectionHeading>
-      {desktop &&
-        (showViewAll ? (
-          <Scroller>
-            <BlogContents posts={visibleBlogs} likes={likes} />
-          </Scroller>
-        ) : (
-          <div className="bd-plain">
-            <BlogContents posts={visibleBlogs} likes={likes} />
-          </div>
-        ))}
+      {desktop && (
+        <div className="bd-plain">
+          <BlogContents posts={visibleBlogs} likes={likes} />
+        </div>
+      )}
       {!desktop &&
         visibleBlogs.map((blog, i) => (
           <a

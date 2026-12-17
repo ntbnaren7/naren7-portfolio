@@ -43,6 +43,59 @@ function unlock() {
       .webkitAudioContext;
   if (Ctor) context = new Ctor();
   void context?.resume();
+  void loadClicks();
+}
+
+// The button click is a real recording of a keyboard switch (see
+// public/sounds/LICENSE.txt), three takes so repeated presses differ.
+const presetKey = "portfolio-lab-click";
+let preset = "creme";
+try {
+  preset = localStorage.getItem(presetKey) || preset;
+} catch {
+  /* The default applies. */
+}
+let clicks: AudioBuffer[] = [];
+async function loadClicks() {
+  const ctx = context;
+  if (!ctx) return;
+  const wanted = preset;
+  const loaded: AudioBuffer[] = [];
+  for (const n of [1, 2, 3]) {
+    try {
+      const response = await fetch(`/sounds/presets/${wanted}-${n}.mp3`);
+      loaded.push(await ctx.decodeAudioData(await response.arrayBuffer()));
+    } catch {
+      /* The synthesised tap below stands in. */
+    }
+  }
+  if (wanted === preset) clicks = loaded;
+}
+
+/** Switches the click recording (design lab) and plays it once. */
+export async function setClickPreset(id: string) {
+  preset = id;
+  try {
+    localStorage.setItem(presetKey, id);
+  } catch {
+    /* It still applies for this visit. */
+  }
+  clicks = [];
+  await loadClicks();
+  playSound("click");
+}
+let lastTake = -1;
+function sample({ ctx, out }: Out, rate: number, gain: number) {
+  let take = Math.floor(Math.random() * clicks.length);
+  if (take === lastTake) take = (take + 1) % clicks.length;
+  lastTake = take;
+  const source = ctx.createBufferSource();
+  source.buffer = clicks[take];
+  source.playbackRate.value = rate;
+  const amp = ctx.createGain();
+  amp.gain.value = gain;
+  source.connect(amp).connect(out);
+  source.start();
 }
 if (typeof window !== "undefined") {
   for (const type of ["pointerdown", "keydown", "touchstart"]) {
@@ -147,14 +200,24 @@ export function score(b: Out, name: SoundName, pitch = 1) {
     case "tick":
       tone(b, "square", 1500 * pitch, 900 * pitch, 0, 0.018, 0.22);
       break;
-    // The floppy-era click of a button.
+    // A dry, quiet tap, like a trackpad press: a short soft thud and a
+    // whisper of felt, with no pitched sweep, so it stays out of the way.
     case "click":
-      noise(b, 0, 0.02, 1.2, 4000, 1800);
-      tone(b, "sine", 520 * pitch, 260 * pitch, 0, 0.06, 0.5);
+      if (clicks.length) {
+        sample(b, pitch, 1.5);
+        break;
+      }
+      noise(b, 0, 0.014, 1.2, 3000, 1800);
+      tone(b, "sine", 420 * pitch, 240 * pitch, 0, 0.04, 1);
       break;
-    // A soft round "pop".
+    // The same tap, a little rounder, for toggles and cards.
     case "pop":
-      tone(b, "sine", 760 * pitch, 300 * pitch, 0, 0.11, 0.6);
+      if (clicks.length) {
+        sample(b, 0.9 * pitch, 1.5);
+        break;
+      }
+      noise(b, 0, 0.012, 0.7, 2400, 1400);
+      tone(b, "sine", 340 * pitch, 200 * pitch, 0, 0.055, 1);
       break;
     // Two blips: up for on, down for off.
     case "on":

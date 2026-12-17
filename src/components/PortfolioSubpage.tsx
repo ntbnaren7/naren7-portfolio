@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { ArrowLeft } from "lucide-react";
 import { CommandMenu } from "./CommandMenu";
-import { MenuBar } from "./MenuBar";
+import { DockNav } from "./DockNav";
 import { MobileNav } from "./MobileNav";
 import { Icon } from "./ui/Icon";
 import { LiveClock } from "./ui/LiveClock";
@@ -85,7 +85,7 @@ export function PortfolioSubpage({
       const target = event.target as HTMLElement | null;
       if (!target) return;
       if (
-        target.closest(".blog-column, .menu-bar, [role='dialog'], dialog") ||
+        target.closest(".blog-column, .dock-nav, [role='dialog'], dialog") ||
         document.querySelector('[role="dialog"], dialog[open]')
       )
         return;
@@ -115,19 +115,14 @@ export function PortfolioSubpage({
     >
       <MobileNav light={light} onToggleTheme={toggleTheme} />
       <main className="portfolio-column blog-column">
-        <MenuBar
-          light={light}
-          onToggleTheme={toggleTheme}
-          onOpenCommands={() => setCommandsOpen(true)}
-          base="/"
-          current={current}
-        />
         <div className="sp-crumb">
-          <a href={backHref} aria-label={backLabel}>
-            <ArrowLeft size={14} strokeWidth={2.2} aria-hidden="true" />
-            <span>{backLabel}</span>
+          <a href={backHref} aria-label={backLabel} title={backLabel}>
+            <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
           </a>
           <div className="sp-crumb-label">{label}</div>
+          <kbd className="sp-esc" aria-hidden="true">
+            esc
+          </kbd>
         </div>
         <div className="blog-dot-banner full-divider">
           <LiveClock />
@@ -160,6 +155,14 @@ export function PortfolioSubpage({
 
         {children}
       </main>
+      <DockNav
+        light={light}
+        onToggleTheme={toggleTheme}
+        onOpenCommands={() => setCommandsOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+        base="/"
+        current={current}
+      />
       <CommandMenu
         open={commandsOpen}
         onClose={() => setCommandsOpen(false)}
