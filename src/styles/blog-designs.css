@@ -41,7 +41,7 @@
   padding: 0;
   list-style: none;
 }
-.bd-toc:not(.bd-chapters, .bd-toc-in) li:first-child a {
+.bd-toc li:first-child a {
   padding-top: 0;
 }
 .bd-toc li + li {
@@ -92,179 +92,10 @@
   margin-left: 0;
 }
 
-/* ---------- 2 · Plates ---------- */
-.bd-plates a {
-  grid-template-columns: minmax(0, 1fr) 190px;
-  align-items: center;
-  gap: 26px;
-}
-.bd-plate-text {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-.bd-bezel {
-  display: block;
-  padding: 3px;
-  border-radius: 9px;
-  background: conic-gradient(
-    from 220deg,
-    #f5f5f8,
-    #8e8e98,
-    #fafafc,
-    #6a6a74,
-    #e9e9ee,
-    #f5f5f8
-  );
-  box-shadow: 0 10px 20px -10px rgb(0 0 0 / 55%);
-}
-.bd-bezel img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-/* ---------- 3 · Window ---------- */
-.bd-win {
-  --win: #f5f5f7;
-  --win-ink: #1d1d1f;
-  --win-bar-top: #ececee;
-  --win-bar-bottom: #d9d9dc;
-  --win-title: #8a8a8e;
-  --win-edge: rgb(0 0 0 / 22%);
-  --win-light: rgb(255 255 255 / 70%);
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--win);
-  box-shadow:
-    0 0 0 1px var(--win-edge),
-    inset 0 0 0 1px var(--win-light),
-    0 22px 44px -12px rgb(0 0 0 / 55%);
-  color: var(--win-ink);
-}
-:root:not([data-theme="light"]) .bd-win {
-  --win: #1c1c1e;
-  --win-ink: #f5f5f7;
-  --win-bar-top: #3c3c3f;
-  --win-bar-bottom: #2d2d30;
-  --win-title: #a1a1a6;
-  --win-edge: rgb(255 255 255 / 12%);
-  --win-light: rgb(255 255 255 / 14%);
-}
-.bd-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  background: linear-gradient(
-    180deg,
-    var(--win-bar-top),
-    var(--win-bar-bottom)
-  );
-  box-shadow:
-    inset 0 1px 0 var(--win-light),
-    inset 0 -1px 0 rgb(0 0 0 / 28%);
-  color: var(--win-title);
-  font-size: 12.5px;
-  font-weight: 560;
-}
-.bd-win .bd-toc {
-  margin: 0;
-  padding: 4px 22px;
-}
-.bd-win .bd-toc a {
-  color: var(--win-ink);
-}
-.bd-win .bd-toc li + li {
-  border-top-color: color-mix(in srgb, var(--win-ink) 12%, transparent);
-}
-.bd-win .bd-toc-sub,
-.bd-win .bd-meta {
-  color: var(--win-title);
-}
-.bd-win .bd-toc-line i {
-  border-bottom-color: color-mix(in srgb, var(--win-ink) 22%, transparent);
-}
-
-/* ---------- 4 · Peek ---------- */
-.bd-peek-card {
-  position: absolute;
-  top: 50%;
-  right: 46px;
-  width: 190px;
-  padding: 3px;
-  border-radius: 9px;
-  background: conic-gradient(
-    from 220deg,
-    #f5f5f8,
-    #8e8e98,
-    #fafafc,
-    #6a6a74,
-    #e9e9ee,
-    #f5f5f8
-  );
-  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 65%);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-46%) rotate(0deg) scale(0.94);
-  transition:
-    opacity 200ms ease,
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.bd-peek-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  border-radius: 6px;
-  object-fit: cover;
-}
-.bd-peek a:hover .bd-peek-card,
-.bd-peek a:focus-visible .bd-peek-card {
-  opacity: 1;
-  transform: translateY(-50%) rotate(3deg) scale(1);
-}
-
-/* ---------- 5 · Chapters ---------- */
-.bd-chapters {
-  display: grid;
-  gap: 10px;
-}
-.bd-chapters li + li {
-  border-top: 0;
-}
-.bd-chapters a {
-  padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  transition: background 160ms ease;
-}
-.bd-chapters a:hover {
-  background: var(--surface-hover);
-}
-.bd-chapter-body {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-.bd-chapters .bd-toc-sub,
-.bd-chapters .bd-meta {
-  margin-left: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bd-peek-card {
-    transition: none;
-  }
-}
-
 /* ---------- scrolling, with no scrollbar ---------- */
 .bd-scroll {
   position: relative;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 .bd-scroll-pane {
   max-height: 340px;
@@ -472,6 +303,6 @@
 
 /* The plain lists have no box, so their title text (24px with its own line
    spacing) starts 18px under the heading, like a box edge does elsewhere. */
-.bd-scroll:has(> .bd-scroll-pane > .bd-toc:not(.bd-chapters)) {
+.bd-plain {
   margin-top: 6px;
 }

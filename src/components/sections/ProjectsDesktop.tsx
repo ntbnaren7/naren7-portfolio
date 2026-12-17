@@ -12,7 +12,7 @@ import "../../styles/experience-timeline.css";
 import "../../styles/projects-showcase.css";
 
 /**
- * Design 4, the desktop: the projects as Mac windows in a two-column grid
+ * The projects as Mac windows in a two-column grid
  * across the full width of the column, with no backdrop. Each window
  * has the three traffic-light dots, which are only decoration, and a centred
  * grey title. Laid out like a production card: name and

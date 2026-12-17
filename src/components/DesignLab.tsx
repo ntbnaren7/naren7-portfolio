@@ -16,49 +16,6 @@ const groups = [
     ],
   },
   {
-    key: "projects",
-    label: "Projects",
-    options: [
-      ["cards", "Cards"],
-      ["shelf", "1 · Shelf"],
-      ["hero", "2 · Hero"],
-      ["gallery", "3 · Gallery"],
-      ["desktop", "4 · Desktop"],
-    ],
-  },
-  {
-    key: "hackathons",
-    label: "Hackathons",
-    options: [["cells", "Bento + cells"]],
-  },
-  {
-    key: "skills",
-    label: "Skills colour patch",
-    options: [
-      ["center", "Centre"],
-      ["scatter", "Scattered"],
-    ],
-  },
-  {
-    key: "blogs",
-    label: "Blogs",
-    options: [
-      ["contents", "1 · Contents"],
-      ["plates", "2 · Plates"],
-      ["window", "3 · Window"],
-      ["peek", "4 · Peek"],
-      ["chapters", "5 · Chapters"],
-    ],
-  },
-  {
-    key: "bentoline",
-    label: "Bento borders",
-    options: [
-      ["plain", "Plain"],
-      ["silver", "Silver bezel"],
-    ],
-  },
-  {
     key: "pbtn",
     label: "Project buttons",
     options: [
@@ -123,11 +80,6 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
     arrow: read("arrow", "retro"),
-    projects: read("projects", "cards"),
-    hackathons: read("hackathons", "cells"),
-    bentoline: read("bentoline", "plain"),
-    blogs: read("blogs", "contents"),
-    skills: read("skills", "center"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),

@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Heart } from "lucide-react";
 import { blogs, profile, sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useRootData } from "../../hooks/useRootData";
 import { useBlogLikes } from "../../hooks/useBlogLikes";
 import { BlogLikeCount } from "../ui/BlogLikeButton";
 import { BellIcon } from "../ui/BellIcon";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
-import { blogDesigns } from "./BlogDesigns";
+import { BlogContents } from "./BlogDesigns";
 
 /** A fixed-height list that scrolls without a scrollbar; the edges fade and a
  *  chevron shows there is more above or below. */
@@ -49,10 +48,6 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();
   const [subscribeOpen, setSubscribeOpen] = useState(false);
   const desktop = useMediaQuery("(min-width: 768px)");
-  const design = useRootData("blogs");
-  const Design = desktop
-    ? (blogDesigns[design ?? ""] ?? blogDesigns.contents)
-    : undefined;
   const visibleBlogs = blogs;
 
   return (
@@ -60,12 +55,17 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
       <SectionHeading intro={sectionIntros.blogs}>
         {desktop ? "what I write / blogs." : "Blogs"}
       </SectionHeading>
-      {Design && (
-        <Scroller>
-          <Design posts={visibleBlogs} likes={likes} />
-        </Scroller>
-      )}
-      {!Design &&
+      {desktop &&
+        (showViewAll ? (
+          <Scroller>
+            <BlogContents posts={visibleBlogs} likes={likes} />
+          </Scroller>
+        ) : (
+          <div className="bd-plain">
+            <BlogContents posts={visibleBlogs} likes={likes} />
+          </div>
+        ))}
+      {!desktop &&
         visibleBlogs.map((blog, i) => (
           <a
             className={`blog-row ${i === visibleBlogs.length - 1 ? "full-divider" : "local-divider"}`}

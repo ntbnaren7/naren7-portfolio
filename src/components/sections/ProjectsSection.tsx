@@ -1,10 +1,6 @@
 import { projects, sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useRootData } from "../../hooks/useRootData";
 import { ProjectsDesktop } from "./ProjectsDesktop";
-import { ProjectsGallery } from "./ProjectsGallery";
-import { ProjectsHero } from "./ProjectsHero";
-import { ProjectsShelf } from "./ProjectsShelf";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ViewAllLink } from "../ui/ViewAllLink";
@@ -23,14 +19,10 @@ const technologyLabels: Record<string, string> = {
 };
 
 export function ProjectsSection({ archive = false }: { archive?: boolean }) {
-  // The design lab picks the Projects design on the desktop home page; the
-  // archive page and phones keep the cards.
-  const design = useRootData("projects");
+  // The desktop home page shows the projects as Mac windows; the archive page
+  // and phones keep the cards.
   const desktop = useMediaQuery("(min-width: 768px)");
-  if (!archive && desktop && design === "shelf") return <ProjectsShelf />;
-  if (!archive && desktop && design === "hero") return <ProjectsHero />;
-  if (!archive && desktop && design === "gallery") return <ProjectsGallery />;
-  if (!archive && desktop && design === "desktop") return <ProjectsDesktop />;
+  if (!archive && desktop) return <ProjectsDesktop />;
   return (
     <section id="projects" className="portfolio-section projects-section">
       {!archive && (

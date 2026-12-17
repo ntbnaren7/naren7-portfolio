@@ -245,39 +245,6 @@ button.hk-tile:focus-visible {
   white-space: nowrap;
 }
 
-/* ---------- Bento borders: silver bezel (design lab) ----------
-   A hairline ring of the same chrome as the profile picture's frame. It is
-   the tile's own transparent border with the chrome painted behind it and the
-   tile's fill clipped to the padding box, so it follows the rounded corners
-   exactly. */
-:root[data-bentoline="silver"] .hk-tile {
-  --bezel: conic-gradient(
-    from 200deg,
-    #fbfbfd,
-    #9a9aa3 8%,
-    #f1f1f5 17%,
-    #7c7c86 28%,
-    #dcdce4 38%,
-    #cfdcff 45%,
-    #fbfbfd 52%,
-    #8a8a94 64%,
-    #eee4ff 73%,
-    #a8a8b0 84%,
-    #fbfbfd
-  );
-  border: 0.1px solid transparent;
-  background:
-    linear-gradient(160deg, #18181a, #0e0e10) padding-box,
-    var(--bezel) border-box;
-  box-shadow: none;
-}
-:root[data-theme="light"][data-bentoline="silver"] .hk-tile {
-  background:
-    linear-gradient(160deg, #fff, #f1f1f4) padding-box,
-    var(--bezel) border-box;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 6%);
-}
-
 /* Two logos side by side, host and partner. */
 .hk-tile-big .hk-tile-marks {
   display: flex;

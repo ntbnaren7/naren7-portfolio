@@ -2,7 +2,6 @@ import { useState } from "react";
 import { hackathons } from "../../data/hackathons";
 import { sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useRootData } from "../../hooks/useRootData";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ViewAllLink } from "../ui/ViewAllLink";
 import { HackathonHosts } from "./HackathonHosts";
@@ -16,10 +15,7 @@ export function HackathonsSection({ archive = false }: { archive?: boolean }) {
   // On desktop the title is in the same voice as the other sections, and the
   // events are a bento; phones keep the plain list.
   const desktop = useMediaQuery("(min-width: 768px)");
-  const design = useRootData("hackathons");
-  const Bento = desktop
-    ? (customDesigns[design ?? ""] ?? customDesigns.cells)
-    : undefined;
+  const Bento = desktop ? customDesigns.cells : undefined;
   const [windowIndex, setWindowIndex] = useState<number | null>(null);
 
   return (

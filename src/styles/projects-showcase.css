@@ -277,151 +277,7 @@
   margin-top: 38px;
 }
 
-/* ---------- Design 3: the gallery ---------- */
-/* One screenshot at a time in the bezel. All three are stacked in the frame;
-   the one in view is at rest, the others wait to its left and right, so moving
-   slides them across together on a soft curve. */
-.pj-gallery {
-  --pj-frame: 3px;
-  --xp-logo: 52px;
-  --xp-frame: 3px;
-  margin: 18px 0 0;
-  outline: none;
-}
-.pj-gallery:focus-visible .pj-hero-frame {
-  outline: 2px solid var(--glow);
-  outline-offset: 4px;
-}
-.pj-gal-frame {
-  overflow: hidden;
-}
-.pj-gal-stage {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 7.4;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: #0b0b0c;
-  cursor: pointer;
-}
-.pj-gal-stage img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-  transition:
-    transform 0.55s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.4s ease;
-}
-.pj-gal-stage img[data-pos="now"] {
-  transform: none;
-  opacity: 1;
-}
-.pj-gal-stage img[data-pos="prev"] {
-  transform: translateX(-12%) scale(0.98);
-  opacity: 0;
-}
-.pj-gal-stage img[data-pos="next"] {
-  transform: translateX(12%) scale(0.98);
-  opacity: 0;
-}
-
-/* Dots on the left, the count and the arrows on the right. */
-.pj-gal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
-}
-.pj-gal-dots {
-  display: flex;
-  gap: 8px;
-}
-.pj-gal-dots button {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 28%, transparent);
-  cursor: pointer;
-  transition:
-    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-    background 0.2s ease;
-}
-.pj-gal-dots button[aria-selected="true"] {
-  width: 22px;
-  border-radius: 4px;
-  background: var(--ink);
-}
-.pj-gal-dots button:focus-visible,
-.pj-gal-nav button:focus-visible {
-  outline: 2px solid var(--glow);
-  outline-offset: 3px;
-}
-.pj-gal-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--about-grey);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-.pj-gal-nav span {
-  margin-right: 8px;
-}
-.pj-gal-nav button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: rgb(255 255 255 / 6%);
-  color: var(--ink);
-  cursor: pointer;
-}
-:root[data-theme="light"] .pj-gal-nav button {
-  background: rgb(0 0 0 / 5%);
-}
-.pj-gal-nav button:hover {
-  background: rgb(255 255 255 / 12%);
-}
-:root[data-theme="light"] .pj-gal-nav button:hover {
-  background: rgb(0 0 0 / 9%);
-}
-
-/* The text under it settles in each time it changes. */
-.pj-gal-copy {
-  margin-top: 6px;
-  animation: pj-gal-in 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-}
-@keyframes pj-gal-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.pj-gal-copy .pj-hero-meta {
-  margin-top: 16px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pj-gal-stage img,
-  .pj-gal-dots button {
-    transition: none;
-  }
-  .pj-gal-copy {
-    animation: none;
-  }
-}
-
-/* ---------- Design 4: the desktop ---------- */
+/* ---------- The desktop ---------- */
 /* The projects as Mac windows on a pearlescent silver sky, inside a dark
    rounded screen frame. Each window: a light grey title bar with the three
    traffic lights and the name centred in grey, the content inset below it, a
@@ -528,14 +384,61 @@
   flex-direction: column;
   padding: 6px 6px 12px;
 }
+/* Each screenshot sits in a silver bezel, the same chrome ring as the profile
+   picture and the logos. The GitHub window has no screenshot, so no bezel. */
 .pj-mac-shot {
-  overflow: hidden;
-  border-radius: 5px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
-  background: #0b0b0c;
+  position: relative;
+  padding: 3px;
+  border-radius: 7px;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 40%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #fbfbfd,
+      #8d8d96 8%,
+      #f1f1f5 17%,
+      #64646d 28%,
+      #dcdce4 38%,
+      #cfdcff 45%,
+      #fbfbfd 52%,
+      #74747d 64%,
+      #eee4ff 73%,
+      #a0a0a8 84%,
+      #fbfbfd
+    );
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 70%),
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 10px 22px -12px rgb(0 0 0 / 55%);
+}
+:root[data-theme="light"] .pj-mac-shot {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 22%),
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 25%),
+    0 10px 22px -14px rgb(0 0 0 / 30%);
+}
+.pj-mac-shot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 60%),
+    inset 0 1px 3px rgb(0 0 0 / 45%);
+  pointer-events: none;
 }
 .pj-mac-shot img {
   display: block;
+  border-radius: 4px;
+  background: #0b0b0c;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;

@@ -53,15 +53,26 @@ export function MenuBar({
   light,
   onToggleTheme,
   onOpenCommands,
+  base = "",
+  current,
 }: {
   light: boolean;
   onToggleTheme: () => void;
   onOpenCommands: () => void;
+  /** Where the sections live: "" on the home page, "/" from another page. */
+  base?: string;
+  /** Pins the highlighted section (for pages that are not the home page). */
+  current?: string;
 }) {
-  const active = useActiveSection();
+  const scrolled = useActiveSection();
+  const active = current ?? scrolled;
   return (
     <nav className="menu-bar" aria-label="Page sections">
-      <a className="menu-bar-mark" href="#top" aria-label="naren7, back to top">
+      <a
+        className="menu-bar-mark"
+        href={`${base}#top`}
+        aria-label="naren7, back to top"
+      >
         <svg
           viewBox="0 0 12 12"
           width={15}
@@ -77,7 +88,7 @@ export function MenuBar({
         {sections.map(({ id, label }) => (
           <a
             key={id}
-            href={`#${id}`}
+            href={`${base}#${id}`}
             onClick={() => {
               playSound("click");
               pinActiveSection(id);

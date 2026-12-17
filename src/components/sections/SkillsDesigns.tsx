@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { brandColours } from "../../data/brand-colours";
 import { skillGroups, type Skill } from "../../data/skills";
-import { useRootData } from "../../hooks/useRootData";
 import { Icon } from "../ui/Icon";
 import "../../styles/skills-designs.css";
 
@@ -25,12 +24,8 @@ const logoColours: Record<string, string> = {
   sql: "#4479a1",
 };
 
-// Where the lit patch sits in each row, as a share of the row's width: dead
-// centre for every row, or a different spot per row.
-const spots = {
-  center: [50, 50, 50, 50, 50],
-  scatter: [24, 68, 42, 82, 56],
-};
+// Where the coloured patch sits in each row: a different spot per row.
+const spots = [24, 68, 42, 82, 56];
 
 function Items({ set, lit }: { set: Skill[]; lit?: boolean }) {
   return [0, 1].map((copy) => (
@@ -63,11 +58,9 @@ function Items({ set, lit }: { set: Skill[]; lit?: boolean }) {
  * the one above, like the hackathon hosts. The family names sit in a left
  * column behind a divider. Only a patch of each row is in colour: every skill
  * lights up in its own colours as it drifts through, then goes quiet again.
- * The patch is centred ("center") or sits somewhere different in each row
- * ("scatter"), chosen in the design lab.
+ * The patch sits somewhere different in each row.
  */
 export function SkillsMarquee() {
-  const design = useRootData("skills") === "scatter" ? "scatter" : "center";
   return (
     <div className="sk-marquee">
       {skillGroups.map((group, row) => {
@@ -84,7 +77,7 @@ export function SkillsMarquee() {
             <div
               className="sk-mq-lane"
               aria-hidden="true"
-              style={{ "--spot": `${spots[design][row]}%` } as CSSProperties}
+              style={{ "--spot": `${spots[row]}%` } as CSSProperties}
             >
               <div className="sk-mq-track" style={duration}>
                 <Items set={set} />

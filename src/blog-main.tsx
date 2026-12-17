@@ -110,6 +110,7 @@ function BlogPage() {
       }
       backHref={backHref}
       backLabel={backLabel}
+      current="blogs"
       accent={editorial?.accent}
       layout={editorial?.layout}
     >
