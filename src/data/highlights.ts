@@ -40,6 +40,6 @@ export const highlights = [
       "Completed Blitz with echo. 40 selected from 1,000+ college applications.",
     image: "/images/highlights/t-hub-blitz-portrait.webp",
     label: "T-Hub",
-    width: 300,
+    width: 230,
   },
 ];
