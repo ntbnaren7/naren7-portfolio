@@ -62,6 +62,14 @@ function Reveal() {
               aria-hidden="true"
               data-lit={i < lit}
               data-key={i >= keyStart && i < keyEnd}
+              style={
+                i >= keyStart && i < keyEnd
+                  ? ({
+                      "--k": i - keyStart,
+                      "--n": keyEnd - keyStart,
+                    } as React.CSSProperties)
+                  : undefined
+              }
             >
               {word}{" "}
             </span>

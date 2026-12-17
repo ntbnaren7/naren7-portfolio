@@ -64,70 +64,147 @@
     display: none;
   }
 }
-.sf-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.sf-inner {
   width: var(--column-width);
   margin-inline: auto;
-  padding: 72px 0 0;
+  padding-top: 40px;
   text-align: center;
 }
-.sf-eyebrow {
-  margin: 0 0 22px;
-  color: var(--subtle);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.sf-big {
-  position: relative;
-  color: var(--foreground);
-  font-size: 96px;
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-}
-.sf-big em {
-  font-style: normal;
-  background: linear-gradient(180deg, #8cc4ff, #2b7ce2);
+.sf-inner h3 {
+  margin: 0;
+  background: var(--silver);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
-.sf-big svg {
-  position: absolute;
-  right: -56px;
-  bottom: 18px;
-  color: var(--subtle);
-  transition:
-    transform 0.25s,
-    color 0.25s;
-}
-.sf-big:hover svg {
-  color: var(--foreground);
-  transform: translate(3px, -3px);
-}
-.sf-links {
+.sf-inline {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 22px;
-  margin-top: 40px;
-  padding-top: 26px;
-  border-top: 1px solid var(--border);
-  width: 100%;
+  gap: 6px 20px;
+  margin-top: 18px;
 }
-.sf-links a {
+.sf-inline a {
   color: var(--muted);
   font-size: 14px;
 }
-.sf-links a:hover {
+.sf-inline a:hover {
   color: var(--foreground);
+}
+.sf-inner .sf-bar {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+}
+/* The bar's own glow gives way to the line along the screen's edge. */
+.sf-bar::before,
+.sf-bar::after {
+  display: none;
+}
+.sf-inner .sf-city {
+  width: calc(100% + 240px);
+  max-width: none;
+  margin: 28px -120px 0;
+}
+.sf-city {
+  display: block;
+  /* A little wider than the column, melting into the desk at the sides. */
+  width: calc(var(--column-width) + 240px);
+  max-width: 100%;
+  height: auto;
+  margin: 30px auto 0;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 22%),
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 22%),
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+
+/* The dock's retro line, arrived at the bottom of the screen. It starts as
+   narrow as the dock and a dock's height up, then widens and drops to the
+   floor as the dock lets go of it. */
+.sf-edge {
+  position: relative;
+  width: 100vw;
+  height: 6px;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+}
+.sf-edge::before,
+.sf-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--crt-line);
+  -webkit-mask-image: var(--crt-peak);
+  mask-image: var(--crt-peak);
+  opacity: 0;
+  transform: translateY(-28px) scaleX(0.3);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-edge::before {
+  bottom: 0;
+  height: 2px;
+}
+.sf-edge::after {
+  bottom: -2px;
+  height: 8px;
+  filter: blur(8px);
+}
+:root[data-end="true"] .sf-edge::before {
+  opacity: 1;
+  transform: none;
+}
+:root[data-end="true"] .sf-edge::after {
+  opacity: 0.75;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-edge::before,
+  .sf-edge::after {
+    transition: none;
+  }
+}
+
+/* ---------- Last line: set like the quote above it ---------- */
+.sf-line {
+  text-align: left;
+}
+.sf-line-text {
+  margin: 0;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.sf-line-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+}
+.sf-line-foot .sf-inline {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  white-space: nowrap;
+  margin-top: 0;
 }
 .sf-socials {
   display: flex;
-  margin-top: 26px;
   gap: 12px;
 }
 .sf-socials a {
@@ -139,9 +216,7 @@
   box-shadow:
     0 0 0 1px var(--border),
     0 6px 14px -8px rgb(0 0 0 / 60%);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  transition: transform 0.2s;
 }
 .sf-socials img {
   display: block;
@@ -166,19 +241,9 @@
   color: #1d1d1f;
   box-shadow: 0 0 0 2px var(--background);
 }
-.sf-city {
-  display: block;
-  /* A little wider than the column, melting into the desk at the sides. */
-  width: calc(var(--column-width) + 240px);
-  max-width: 100%;
-  height: auto;
-  margin: 30px auto 0;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 22%),
-    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent, #000 22%),
-    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
-  mask-composite: intersect;
+
+.sf-social-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
 }

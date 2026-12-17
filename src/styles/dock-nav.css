@@ -99,6 +99,16 @@
     mask-image: var(--crt-peak);
     pointer-events: none;
   }
+  .dock-nav::before,
+  .dock-nav::after {
+    transition: opacity 0.5s ease;
+  }
+  /* At the very bottom of the page the line moves to the screen's edge (see
+     SiteFooter). */
+  :root[data-end="true"] .dock-nav::before,
+  :root[data-end="true"] .dock-nav::after {
+    opacity: 0;
+  }
   .dock-nav::before {
     bottom: -1px;
     height: 2px;

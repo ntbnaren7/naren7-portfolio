@@ -5,6 +5,14 @@ import "../styles/design-lab.css";
 // `data-*` attribute on <html>, kept in localStorage. Remove once decided.
 const groups = [
   {
+    key: "footer",
+    label: "Footer",
+    options: [
+      ["horizon", "Horizon"],
+      ["line", "Last line"],
+    ],
+  },
+  {
     key: "quote",
     label: "Quote",
     options: [
@@ -32,6 +40,7 @@ function read(key: Key, fallback: string) {
 export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
+    footer: read("footer", "horizon"),
     quote: read("quote", "keynote"),
   }));
 

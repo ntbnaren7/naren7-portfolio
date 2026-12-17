@@ -149,7 +149,7 @@ export function App() {
           <div className="footer-dots"></div>
         </footer>
       </main>
-      <SiteFooter />
+      <SiteFooter onOpenResume={() => setResumeOpen(true)} />
       <ThemeSurveyPoints points={surveyPoints} />
       {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu

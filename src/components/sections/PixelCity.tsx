@@ -29,7 +29,14 @@ const colour = (t: number) => {
  * The chrome city drawn as dithered pixels (an ordered Bayer pattern), tinted
  * blue to white. A faint band of light drifts across so the dots shimmer.
  */
-export function PixelCity({ src }: { src: string }) {
+export function PixelCity({
+  src,
+  ratio = 5.6,
+}: {
+  src: string;
+  /** Width divided by height: higher is a thinner strip. */
+  ratio?: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const theme = useRootData("theme");
   // The grid follows the width of the page, so the city can run edge to edge.
@@ -39,13 +46,13 @@ export function PixelCity({ src }: { src: string }) {
     const measure = () => {
       const width = ref.current?.clientWidth || 880;
       const cols = Math.ceil(width / CELL / 8) * 8;
-      const rows = Math.round(Math.min(width / 5.6, 240) / CELL);
+      const rows = Math.round(Math.min(width / ratio, 240) / CELL);
       setGrid((g) => (g.cols === cols && g.rows === rows ? g : { cols, rows }));
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, []);
+  }, [ratio]);
 
   useEffect(() => {
     const canvas = ref.current;
