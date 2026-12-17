@@ -269,7 +269,7 @@
 .bd-scroll-pane {
   max-height: 340px;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(
     180deg,
