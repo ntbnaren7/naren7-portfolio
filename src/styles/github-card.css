@@ -188,3 +188,25 @@
 .gh-mac .gh-repos p {
   line-height: 1.5;
 }
+.gh-side {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.gh-side span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gh-side i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.gh-mac .gh-side {
+  color: var(--win-title);
+}

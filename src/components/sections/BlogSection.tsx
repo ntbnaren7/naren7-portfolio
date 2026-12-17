@@ -17,7 +17,7 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const desktop = useMediaQuery("(min-width: 768px)");
   const design = useRootData("blogs");
   const Design = desktop
-    ? (blogDesigns[design ?? ""] ?? blogDesigns.mail)
+    ? (blogDesigns[design ?? ""] ?? blogDesigns.bento)
     : undefined;
   const visibleBlogs = showViewAll ? blogs.slice(0, 2) : blogs;
 

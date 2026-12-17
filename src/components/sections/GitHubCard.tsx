@@ -3,7 +3,6 @@ import "../../styles/github-card.css";
 import { profile } from "../../data/portfolio";
 import { timeoutSignal } from "../../lib/timeout-signal";
 import { Icon } from "../ui/Icon";
-import { Star } from "lucide-react";
 
 type Repo = {
   name: string;
@@ -94,30 +93,22 @@ export function GitHubCard({ mac = false }: { mac?: boolean }) {
                       {repo.name}
                     </a>
                     <span className="gh-public">Public</span>
-                  </div>
-                  {repo.description && <p>{repo.description}</p>}
-                  <div className="gh-repo-meta">
-                    {repo.language && (
-                      <span>
-                        <i
-                          style={{
-                            background:
-                              languageColors[repo.language] ?? "#8b949e",
-                          }}
-                        />
-                        {repo.language}
-                      </span>
-                    )}
-                    {repo.stargazers_count > 0 && (
-                      <span>
-                        <Star size={12} aria-hidden="true" />
-                        {repo.stargazers_count}
-                      </span>
-                    )}
-                    <span>
-                      Updated {updated.format(new Date(repo.pushed_at))}
+                    <span className="gh-side">
+                      {repo.language && (
+                        <span>
+                          <i
+                            style={{
+                              background:
+                                languageColors[repo.language] ?? "#8b949e",
+                            }}
+                          />
+                          {repo.language}
+                        </span>
+                      )}
+                      <span>{updated.format(new Date(repo.pushed_at))}</span>
                     </span>
                   </div>
+                  {repo.description && <p>{repo.description}</p>}
                 </li>
               ) : (
                 <li key={index} className="gh-skeleton" aria-hidden="true" />
