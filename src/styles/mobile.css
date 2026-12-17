@@ -605,3 +605,16 @@
     letter-spacing: -0.025em;
   }
 }
+
+/* "Popular" tag: smaller on phones only. */
+@media (max-width: 767px) {
+  .bd-popular {
+    gap: 3px;
+    padding: 2px 8px 2px 6px;
+    font-size: 9px;
+  }
+  .bd-popular > svg {
+    width: 9px;
+    height: 9px;
+  }
+}
