@@ -51,7 +51,8 @@ export const hackathonMeta: Record<string, HackathonMeta> = {
   "LTTS TECHgium 9th Edition": {
     host: "LTTS TECHgium",
     city: "Virtual",
-    result: "Shortlisted for the proof-of-concept round.",
+    result:
+      "Reached the virtual proof-of-concept round, the pre-finale before the LTTS grand finale.",
     kind: "finalist",
   },
   "SaaSathoN'26": {

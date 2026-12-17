@@ -34,15 +34,9 @@
   width: min(640px, calc(100vw - 48px));
 }
 .hk-mark-lg {
-  width: 74px;
-  height: 64px;
-  padding: 0 8px;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 6%);
-  box-shadow: inset 0 0 0 1px var(--about-hairline);
-}
-:root[data-theme="light"] .hk-mark-lg {
-  background: rgb(0 0 0 / 4%);
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 .hk-dialog .xp-win-head p {
   margin: 2px 0 0;
@@ -602,15 +596,13 @@ button.hk-tile:focus-visible {
   font-weight: 400;
   line-height: 1;
 }
-.hk-mark-lg:has(.hk-cross) {
+.hk-mark-lg {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: auto;
-  padding: 0 14px;
+  gap: 14px;
 }
 .hk-mark-lg .hk-mark-img {
-  max-width: 96px;
+  max-width: 220px;
 }
 
 /* The finalist tag is Apple blue, with the same glossy edge as the silver. */
@@ -776,4 +768,23 @@ button.hk-tile:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 110px;
   margin-top: 10px;
+}
+
+/* Technology logos in their original colours. Next.js is black on
+   transparent, so on the dark window it is inverted to stay visible. */
+.xp-stack .hk-tech-logo {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+:root[data-theme="dark"] .hk-tech-logo[data-file="nextjs"] {
+  filter: invert(1);
+}
+
+/* The details window opens with the logo large on top, then the title. */
+.hk-dialog .xp-win-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }

@@ -35,9 +35,12 @@ export const hostFor = (event: Hackathon) =>
 export function HostMark({
   event,
   height = 26,
+  clamp = true,
 }: {
   event: Hackathon;
   height?: number;
+  /** Keep the logo no taller than its own size in the host list. */
+  clamp?: boolean;
 }) {
   const host = hostFor(event);
   if (host?.logo) {
@@ -46,7 +49,11 @@ export function HostMark({
         className="hk-mark-img"
         src={host.logo}
         alt=""
-        style={{ height: Math.min(height, (host.height ?? height) * 1.05) }}
+        style={{
+          height: clamp
+            ? Math.min(height, (host.height ?? height) * 1.05)
+            : height,
+        }}
         loading="lazy"
         decoding="async"
       />
@@ -84,16 +91,18 @@ export const whereOf = (event: Hackathon) =>
 export function HostMarks({
   event,
   height = 26,
+  clamp = true,
 }: {
   event: Hackathon;
   height?: number;
+  clamp?: boolean;
 }) {
   const partner = hackathonHosts.find(
     (host) => host.name === metaFor(event)?.partner,
   );
   return (
     <>
-      <HostMark event={event} height={height} />
+      <HostMark event={event} height={height} clamp={clamp} />
       {partner?.logo && (
         <>
           <span className="hk-cross" aria-hidden="true">
@@ -104,7 +113,9 @@ export function HostMarks({
             src={partner.logo}
             alt=""
             style={{
-              height: Math.min(height, (partner.height ?? height) * 1.05),
+              height: clamp
+                ? Math.min(height, (partner.height ?? height) * 1.05)
+                : height,
             }}
             loading="lazy"
             decoding="async"
@@ -112,5 +123,55 @@ export function HostMarks({
         </>
       )}
     </>
+  );
+}
+
+/**
+ * The original, full-colour logo for each technology that has one, in
+ * /icons/tech/. A technology with no file here has no official mark to show.
+ */
+const techLogoFile: Record<string, string> = {
+  Python: "python",
+  TypeScript: "typescript",
+  React: "react",
+  "Next.js": "nextjs",
+  "Node.js": "nodejs",
+  PostgreSQL: "postgresql",
+  SQLite: "sqlite",
+  Flutter: "flutter",
+  Dart: "dart",
+  Firebase: "firebase",
+  FastAPI: "fastapi",
+  NumPy: "numpy",
+  Pandas: "pandas",
+  TensorFlow: "tensorflow",
+  OpenCV: "opencv",
+  "Scikit-learn": "scikitlearn",
+  Supabase: "supabase",
+  Gemini: "googlegemini",
+  "Gemini Live API": "googlegemini",
+  ESP32: "espressif",
+  "ONNX Runtime": "onnx",
+  YOLOv8s: "ultralytics",
+  "Stripe Billing": "stripe",
+  "Stripe Checkout": "stripe",
+  "Stripe Invoicing": "stripe",
+};
+
+/** A technology's logo in its own colours, or nothing if it has none. */
+export function TechLogo({ name }: { name: string }) {
+  const file = techLogoFile[name];
+  if (!file) return null;
+  return (
+    <img
+      className="hk-tech-logo"
+      data-file={file}
+      src={`/icons/tech/${file}.svg`}
+      alt=""
+      width={16}
+      height={16}
+      loading="lazy"
+      decoding="async"
+    />
   );
 }

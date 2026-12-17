@@ -3,15 +3,13 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Code,
+  CodeXml,
   Link2,
   X,
 } from "lucide-react";
 import { hackathons } from "../../data/hackathons";
-import { brandColours } from "../../data/brand-colours";
 import { playSound } from "../../lib/sounds";
-import { Icon } from "../ui/Icon";
-import { HostMarks, metaFor, showcaseTechIcons } from "./hackathon-shared";
+import { HostMarks, TechLogo, hostFor, metaFor } from "./hackathon-shared";
 import "../../styles/experience-timeline.css";
 import "../../styles/hackathon-designs.css";
 
@@ -75,9 +73,11 @@ export function HackathonWindow({
           <X size={18} strokeWidth={2.2} aria-hidden="true" />
         </button>
         <header className="xp-win-head">
-          <span className="hk-mark hk-mark-lg">
-            <HostMarks event={event} height={28} />
-          </span>
+          {hostFor(event)?.logo && (
+            <span className="hk-mark hk-mark-lg">
+              <HostMarks event={event} height={38} clamp={false} />
+            </span>
+          )}
           <div>
             <h3>{event.showcase.title ?? event.name}</h3>
             <p>{event.project}</p>
@@ -102,24 +102,12 @@ export function HackathonWindow({
         <section className="xp-win-block">
           <h4>Stack</h4>
           <ul className="xp-stack">
-            {event.tech.map((name) => {
-              const icon = showcaseTechIcons[name];
-              return (
-                <li
-                  key={name}
-                  style={
-                    icon && brandColours[icon]
-                      ? ({
-                          "--brand": brandColours[icon],
-                        } as React.CSSProperties)
-                      : undefined
-                  }
-                >
-                  {icon && <Icon name={icon} />}
-                  <span>{name}</span>
-                </li>
-              );
-            })}
+            {event.tech.map((name) => (
+              <li key={name}>
+                <TechLogo name={name} />
+                <span>{name}</span>
+              </li>
+            ))}
           </ul>
         </section>
         <footer className="xp-win-foot">
@@ -129,13 +117,13 @@ export function HackathonWindow({
           <div className="pj-win-actions">
             {event.githubUrl && (
               <a
-                className="hk-link"
+                className="pj-visit"
                 href={event.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playSound("click")}
               >
-                <Code size={14} strokeWidth={2.1} aria-hidden="true" />
+                <CodeXml size={15} strokeWidth={2.1} aria-hidden="true" />
                 Code
               </a>
             )}
