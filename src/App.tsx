@@ -21,7 +21,6 @@ import { QuoteSection } from "./components/sections/QuoteSection";
 import { SiteFooter } from "./components/sections/SiteFooter";
 import { SkillsSection } from "./components/sections/SkillsSection";
 import { ResumeDialog } from "./components/ResumeDialog";
-import { DesignLab } from "./components/DesignLab";
 import { transitionTheme } from "./lib/theme-transition";
 
 export function App() {
@@ -123,7 +122,6 @@ export function App() {
         </footer>
       </main>
       <SiteFooter onOpenResume={() => setResumeOpen(true)} />
-      {desktop && <DesignLab onPlayIntro={() => setIntro(true)} />}
       {intro && <HelloIntro onDone={endIntro} />}
       <CommandMenu
         open={commandsOpen}
