@@ -658,8 +658,8 @@
   display: none;
 }
 @media (max-width: 767px) {
-  .bd-toc-line .bd-popular {
-    display: none;
+  :root .bd-toc-line > .bd-popular {
+    display: none !important;
   }
   .bd-toc .bd-meta {
     display: flex;
