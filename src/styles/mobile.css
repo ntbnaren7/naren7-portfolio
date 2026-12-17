@@ -652,3 +652,21 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* "Popular" moves to the right end of the date line on phones. */
+.bd-popular-slot {
+  display: none;
+}
+@media (max-width: 767px) {
+  .bd-toc-line .bd-popular {
+    display: none;
+  }
+  .bd-toc .bd-meta {
+    display: flex;
+    width: 100%;
+  }
+  .bd-toc .bd-popular-slot {
+    display: inline-flex;
+    margin-left: auto;
+  }
+}

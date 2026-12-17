@@ -40,6 +40,9 @@ function Meta({ post, likes }: { post: Post; likes: DesignProps["likes"] }) {
         {count}
         <span className="sr-only"> likes</span>
       </span>
+      <span className="bd-popular-slot">
+        <Popular post={post} />
+      </span>
     </span>
   );
 }
