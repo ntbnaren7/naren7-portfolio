@@ -27,6 +27,14 @@ const groups = [
     ],
   },
   {
+    key: "pbtn",
+    label: "Project buttons",
+    options: [
+      ["blue", "Blue"],
+      ["cards", "Retro cards"],
+    ],
+  },
+  {
     key: "nav",
     label: "Navigation",
     options: [
@@ -84,6 +92,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     banner: read("banner", "random"),
     arrow: read("arrow", "retro"),
     projects: read("projects", "cards"),
+    pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
