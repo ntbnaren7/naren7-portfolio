@@ -120,9 +120,6 @@ export function PortfolioSubpage({
             <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
           </a>
           <div className="sp-crumb-label">{label}</div>
-          <kbd className="sp-esc" aria-hidden="true">
-            esc
-          </kbd>
         </div>
         <div className="blog-dot-banner full-divider">
           <LiveClock />
