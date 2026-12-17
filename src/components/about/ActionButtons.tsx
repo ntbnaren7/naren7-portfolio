@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarClock } from "lucide-react";
+import { ArrowUpRight, CalendarClock, FileText } from "lucide-react";
 import { playSound } from "../../lib/sounds";
 import { profile } from "../../data/portfolio";
 import { timeZone } from "./content";
@@ -66,10 +66,7 @@ export function ResumeButton({ onOpen }: { onOpen: () => void }) {
         aria-haspopup="dialog"
         aria-controls="resume-preview"
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 2.5h6l4 4V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" />
-          <path d="M11 2.5v4h4M7 11h6M7 14h4" />
-        </svg>
+        <FileText aria-hidden="true" />
         Resume
       </button>
     </span>

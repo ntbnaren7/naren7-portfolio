@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { experiences } from "../../data/portfolio";
 import { brandColours } from "../../data/brand-colours";
 import { playSound } from "../../lib/sounds";
@@ -100,9 +100,7 @@ function Linked({ text }: { text: string }) {
         rel="noreferrer"
       >
         {match[1]}
-        <svg viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
-        </svg>
+        <ArrowUpRight aria-hidden="true" />
       </a>
     );
   });

@@ -5,8 +5,9 @@ import {
   useSyncExternalStore,
   type SyntheticEvent,
 } from "react";
+import { Mail, Volume2, VolumeX, Zap } from "lucide-react";
 import type { IconType } from "react-icons";
-import { FaDiscord, FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile } from "../../data/portfolio";
 import { socialOwner, socials, type SocialProfile } from "../../data/socials";
@@ -225,30 +226,6 @@ function HelloSticker() {
   );
 }
 
-function ZapIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M13.5 2.5 4.5 13.8h6.3l-1.1 7.7 9-11.3h-6.3z" />
-    </svg>
-  );
-}
-
-function SpeakerIcon({ on }: { on: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
-      {on ? (
-        <>
-          <path d="M15 9.2a4 4 0 0 1 0 5.6" />
-          <path d="M18 6.4a8 8 0 0 1 0 11.2" />
-        </>
-      ) : (
-        <path d="m15.5 9.5 5 5m0-5-5 5" />
-      )}
-    </svg>
-  );
-}
-
 function Poster({ lines }: { lines: string[] }) {
   return (
     <p className="me-card-text">
@@ -352,7 +329,7 @@ export function AboutSection({
             aria-label="Zap the profile picture"
             title="Zap"
           >
-            <ZapIcon />
+            <Zap aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -367,7 +344,11 @@ export function AboutSection({
             aria-label={sound ? "Mute sounds" : "Turn sounds on"}
             title={sound ? "Sound on" : "Sound off"}
           >
-            <SpeakerIcon on={sound} />
+            {sound ? (
+              <Volume2 aria-hidden="true" />
+            ) : (
+              <VolumeX aria-hidden="true" />
+            )}
           </button>
         </div>
         <p className="me-status">
@@ -496,7 +477,7 @@ export function AboutSection({
               data-handle={profile.contactUrl.replace("mailto:", "")}
               data-brand="mail"
             >
-              <FaEnvelope className="icon" size={17} aria-hidden="true" />
+              <Mail className="icon" size={17} aria-hidden="true" />
             </a>
           </div>
           <BookCallButton now={now} />

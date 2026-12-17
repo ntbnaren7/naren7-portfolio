@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Bell } from "lucide-react";
 import { blogs, profile, sectionIntros } from "../../data/portfolio";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useBlogLikes } from "../../hooks/useBlogLikes";
 import { BlogLikeCount } from "../ui/BlogLikeButton";
-import { BellIcon } from "../ui/BellIcon";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
@@ -75,7 +74,12 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
           aria-haspopup="dialog"
         >
           <span className="shine-button-label">
-            <BellIcon size={14} />
+            <Bell
+              className="bell-icon-body"
+              size={14}
+              strokeWidth={1.9}
+              aria-hidden="true"
+            />
             Get notified
           </span>
           <span className="shine-button-border" aria-hidden="true" />

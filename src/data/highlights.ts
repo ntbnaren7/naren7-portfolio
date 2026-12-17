@@ -9,7 +9,7 @@ export const highlights = [
   {
     title:
       "Ranked #816 globally and first on campus at Amazon ML Challenge 2025",
-    image: "/images/hackathons/amazon-ml-challenge/results.webp",
+    image: "/images/highlights/amazon-ml-rank.webp",
     label: "Amazon MLC",
     width: 300,
   },

@@ -161,10 +161,14 @@
   align-items: center;
   gap: 8px;
   height: 38px;
-  padding: 0 16px 0 12px;
+  padding: 0 14px;
   border-radius: 10px;
   transform-origin: 50% 100%;
   transform-style: preserve-3d;
+  /* Held as its own layer even when flat, so the text isn't re-rasterised
+     (and nudged up a pixel) the moment the lid finishes closing. */
+  transform: rotateX(0deg);
+  will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   /* The default key's black glass, made opaque so the well never shows
@@ -176,7 +180,9 @@
     inset 0 1px 0.5px rgb(255 255 255 / 26%),
     inset 0 0 0 0.5px rgb(255 255 255 / 14%),
     0 1px 2px rgb(0 0 0 / 40%);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1.1);
+  /* Closing settles straight onto the key with no overshoot, so the lid never
+     dips past flat and creeps back up. */
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 /* The underside, a screen with a line of type that reads as it lies open. */
 .me-book-back {
@@ -197,6 +203,9 @@
 .me-book:hover .me-book-lid,
 .me-book:focus-visible .me-book-lid {
   transform: rotateX(-118deg);
+  /* Opening keeps its slight overshoot. */
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1.1);
+  transition-duration: 0.6s;
 }
 .me-book-inside {
   position: absolute;

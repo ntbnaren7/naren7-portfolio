@@ -197,6 +197,10 @@
   vertical-align: middle;
   fill: currentColor;
 }
+/* Lucide icons are outlines, not solid marks. */
+.icon.lucide {
+  fill: none;
+}
 .tag {
   display: inline-flex;
   align-items: center;

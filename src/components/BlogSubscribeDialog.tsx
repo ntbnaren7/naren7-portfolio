@@ -7,8 +7,8 @@ import {
   MousePointerClick,
   ShieldCheck,
   X,
+  Bell,
 } from "lucide-react";
-import { BellIcon } from "./ui/BellIcon";
 import "../styles/subscribe-dialog.css";
 import { blogs } from "../data/portfolio";
 import {
@@ -279,7 +279,12 @@ export function BlogSubscribeDialog({
                     aria-hidden="true"
                   />
                 ) : (
-                  <BellIcon size={14} />
+                  <Bell
+                    className="bell-icon-body"
+                    size={14}
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                  />
                 )}
                 {status === "submitting" ? "Sending…" : "Notify me"}
               </button>
