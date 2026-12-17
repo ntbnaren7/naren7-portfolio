@@ -76,6 +76,11 @@ const impact: Record<string, Impact> = {
  * Dates in the short form: a three-letter month and a two-digit year with an
  * apostrophe, "Jun ’26 - Present", in place of "Jun 2026 - Present".
  */
+// Shorter wording for phones; desktop keeps the full headline.
+const mobileHeadline: Record<string, string> = {
+  echo: "Co-founded a hearing-intelligence startup backed by [[T-Hub|https://www.t-hub.co/]] and [[WSAudiology|https://www.wsa.com/]].",
+};
+
 function shortDates(range: string) {
   return range.replace(
     /([A-Za-z]{3}) (\d{4})/g,
@@ -230,7 +235,18 @@ export function ExperienceTimeline() {
               </header>
               <div className="xp-lead">
                 <p className="xp-headline">
-                  <Linked text={impact[role.id]?.headline ?? ""} />
+                  {mobileHeadline[role.id] ? (
+                    <>
+                      <span className="xp-desk">
+                        <Linked text={impact[role.id]?.headline ?? ""} />
+                      </span>
+                      <span className="xp-phone">
+                        <Linked text={mobileHeadline[role.id]} />
+                      </span>
+                    </>
+                  ) : (
+                    <Linked text={impact[role.id]?.headline ?? ""} />
+                  )}
                 </p>
                 <DetailsArrow />
               </div>

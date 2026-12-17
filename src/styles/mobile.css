@@ -325,3 +325,15 @@
     gap: 10px;
   }
 }
+
+.xp-phone {
+  display: none;
+}
+@media (max-width: 767px) {
+  .xp-desk {
+    display: none;
+  }
+  .xp-phone {
+    display: inline;
+  }
+}
