@@ -172,52 +172,54 @@ export function GitHubActivitySection() {
         </span>
       </div>
       <p className="section-callout">{sectionIntros.activity}</p>
-      <div className="activity-calendar" ref={calendarRef}>
-        <div className="calendar-months">
-          {months.map((month) => (
-            <span key={month.date}>
-              {new Date(`${month.date}T12:00:00`).toLocaleString("en", {
-                month: "short",
-              })}
-            </span>
-          ))}
-        </div>
-        <div
-          className="calendar-grid"
-          role="group"
-          aria-label={`Daily GitHub contributions for ${snapshot.username} over the last year`}
-        >
-          {Array.from({ length: leadingDays }, (_, index) => (
-            <span aria-hidden="true" key={index} />
-          ))}
-          {days.map((day, index) => (
-            <button
-              type="button"
-              className={`calendar-day level-${day.level}`}
-              key={day.date}
-              data-day-index={index}
-              aria-label={dayDescription(day)}
-              tabIndex={day.date === tabStop ? 0 : -1}
-              onPointerEnter={(event) => showDay(day, event.currentTarget)}
-              onPointerLeave={() => setTooltip(null)}
-              onFocus={(event) => {
-                setFocusedDate(day.date);
-                showDay(day, event.currentTarget);
-              }}
-              onBlur={() => setTooltip(null)}
-              onClick={(event) => showDay(day, event.currentTarget)}
-              onKeyDown={(event) => onDayKeyDown(event, index)}
-            />
-          ))}
-          {tooltip && (
-            <span
-              className="calendar-tooltip"
-              aria-hidden="true"
-              style={{ left: tooltip.left, top: tooltip.top }}
-            >
-              {tooltip.text}
-            </span>
-          )}
+      <div className="activity-calendar">
+        <div className="calendar-scroll" ref={calendarRef}>
+          <div className="calendar-months">
+            {months.map((month) => (
+              <span key={month.date}>
+                {new Date(`${month.date}T12:00:00`).toLocaleString("en", {
+                  month: "short",
+                })}
+              </span>
+            ))}
+          </div>
+          <div
+            className="calendar-grid"
+            role="group"
+            aria-label={`Daily GitHub contributions for ${snapshot.username} over the last year`}
+          >
+            {Array.from({ length: leadingDays }, (_, index) => (
+              <span aria-hidden="true" key={index} />
+            ))}
+            {days.map((day, index) => (
+              <button
+                type="button"
+                className={`calendar-day level-${day.level}`}
+                key={day.date}
+                data-day-index={index}
+                aria-label={dayDescription(day)}
+                tabIndex={day.date === tabStop ? 0 : -1}
+                onPointerEnter={(event) => showDay(day, event.currentTarget)}
+                onPointerLeave={() => setTooltip(null)}
+                onFocus={(event) => {
+                  setFocusedDate(day.date);
+                  showDay(day, event.currentTarget);
+                }}
+                onBlur={() => setTooltip(null)}
+                onClick={(event) => showDay(day, event.currentTarget)}
+                onKeyDown={(event) => onDayKeyDown(event, index)}
+              />
+            ))}
+            {tooltip && (
+              <span
+                className="calendar-tooltip"
+                aria-hidden="true"
+                style={{ left: tooltip.left, top: tooltip.top }}
+              >
+                {tooltip.text}
+              </span>
+            )}
+          </div>
         </div>
         <div className="calendar-legend">
           <span>Less active</span>
