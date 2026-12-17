@@ -5,6 +5,7 @@ import { hackathons } from "../../data/hackathons";
 import { sectionIntros } from "../../data/portfolio";
 import { skills } from "../../data/skills";
 import { SectionHeading } from "../ui/SectionHeading";
+import { HackathonHosts } from "./HackathonHosts";
 import { SkillGrid } from "../ui/SkillGrid";
 import { ViewAllLink } from "../ui/ViewAllLink";
 
@@ -164,6 +165,7 @@ export function HackathonsSection({ archive = false }: { archive?: boolean }) {
           Hackathons
         </SectionHeading>
       )}
+      {!archive && <HackathonHosts />}
       <div className="hackathon-list">
         {(archive ? hackathons : featuredHackathons).map((event) => (
           <EntryHeading className="hackathon-entry" key={event.name}>

@@ -1,0 +1,38 @@
+// The organisers and sponsors behind the hackathons, shown as a moving strip
+// above the list. Each has its official logo, taken from the company's own site
+// (files in /images/hackathons/hosts/), shown in one grey tone so the row reads
+// as a set. Cerebral Valley only publishes its icon mark, so its name is set
+// beside it. A host with no `logo` falls back to its name as a wordmark.
+export type HackathonHost = {
+  name: string;
+  logo?: string;
+  /** Set the name beside the logo, for marks that are only an icon. */
+  showName?: boolean;
+  /** The logo's height in px, to balance wide and square marks. */
+  height?: number;
+};
+
+export const hackathonHosts: HackathonHost[] = [
+  {
+    name: "Cerebral Valley",
+    logo: "/images/hackathons/hosts/cerebral-valley.svg",
+    showName: true,
+    height: 24,
+  },
+  {
+    name: "Cashfree",
+    logo: "/images/hackathons/hosts/cashfree.svg",
+    height: 20,
+  },
+  { name: "Sarvam", logo: "/images/hackathons/hosts/sarvam.svg", height: 17 },
+  {
+    name: "Amazon ML Challenge",
+    logo: "/images/hackathons/hosts/amazon.svg",
+    height: 24,
+  },
+  {
+    name: "LTTS TECHgium",
+    logo: "/images/hackathons/hosts/ltts.svg",
+    height: 24,
+  },
+];
