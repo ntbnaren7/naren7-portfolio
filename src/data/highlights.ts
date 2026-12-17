@@ -14,7 +14,7 @@ export const highlights = [
     width: 300,
   },
   {
-    title: "1 of 10 selected to represent CSE PSNACET at Google Ananta",
+    title: "1 of 10 CSE PSNACET students at Google Ananta",
     image: "/images/highlights/google-ananta-visit.webp",
     label: "Google Ananta",
     width: 236,
@@ -37,7 +37,7 @@ export const highlights = [
   },
   {
     title:
-      "Completed Blitz with echo. 40 selected from 1,000+ college applications.",
+      "Completed Blitz with echo.\n40 selected from 1,000+ college applications.",
     image: "/images/highlights/t-hub-blitz-portrait.webp",
     label: "T-Hub",
     width: 230,

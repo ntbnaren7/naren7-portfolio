@@ -24,7 +24,7 @@ function HighlightCard({
       <div className="highlight-image">
         <img
           src={highlight.image}
-          alt={highlight.title}
+          alt={highlight.title.replace("\n", " ")}
           loading="lazy"
           decoding="async"
         />
