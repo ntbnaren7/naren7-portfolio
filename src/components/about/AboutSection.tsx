@@ -271,7 +271,7 @@ const screenLines = [
   ["ideas find", "me. i give", "them a home."],
 ];
 
-const banners = ["megacity", "liquid-sunset", "taillight"];
+const banners = ["chrome-city", "mercury", "silver-taillight", "i-will-win"];
 
 const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.hidden = true;

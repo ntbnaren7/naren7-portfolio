@@ -74,9 +74,6 @@
   object-fit: cover;
   object-position: 50% 50%;
 }
-.me-banner[data-art="megacity"] .me-banner-art {
-  object-position: 50% 22%;
-}
 /* ---------- Profile ---------- */
 /* Starts where the sections below start, so the page has one left edge. */
 .me-body {

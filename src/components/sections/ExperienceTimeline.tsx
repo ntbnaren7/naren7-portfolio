@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { experiences } from "../../data/portfolio";
+import { brandColours } from "../../data/brand-colours";
 import { playSound } from "../../lib/sounds";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -17,23 +18,6 @@ type Impact = {
   points: string[];
   stack: { name: string; icon: string }[];
 };
-// Each tool in its own colour, as its logo has it. Next.js is black or white,
-// so it keeps the text colour.
-const brand: Record<string, string> = {
-  python: "#4b8bbe",
-  typescript: "#3178c6",
-  node: "#68a063",
-  react: "#61dafb",
-  tailwind: "#06b6d4",
-  fastapi: "#05998b",
-  langchain: "#2fb08f",
-  langgraph: "#2fb08f",
-  gemini: "#6c8cff",
-  pytorch: "#ee4c2c",
-  "scikit-learn": "#f7931e",
-  numpy: "#4dabcf",
-};
-
 const impact: Record<string, Impact> = {
   "hyle-global": {
     headline: "Led engineering for an AI-native product, from zero to one.",
@@ -132,7 +116,7 @@ function Linked({ text }: { text: string }) {
  * hot pink to violet and cyan, scan lines across it, a bloom around it, and a
  * dark arrow that turns to point down when the details are open.
  */
-function DetailsArrow() {
+export function DetailsArrow() {
   return (
     <button
       type="button"
@@ -369,8 +353,10 @@ function RoleWindow({
                   <li
                     key={tool.name}
                     style={
-                      brand[tool.icon]
-                        ? ({ "--brand": brand[tool.icon] } as CSSProperties)
+                      brandColours[tool.icon]
+                        ? ({
+                            "--brand": brandColours[tool.icon],
+                          } as CSSProperties)
                         : undefined
                     }
                   >

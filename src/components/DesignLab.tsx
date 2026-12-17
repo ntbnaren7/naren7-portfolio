@@ -9,9 +9,21 @@ const groups = [
     label: "Banner",
     options: [
       ["random", "Random"],
-      ["megacity", "Megacity"],
-      ["liquid-sunset", "Sunset"],
-      ["taillight", "Taillight"],
+      ["chrome-city", "Chrome city"],
+      ["mercury", "Mercury"],
+      ["silver-taillight", "Taillight"],
+      ["i-will-win", "I will win"],
+    ],
+  },
+  {
+    key: "projects",
+    label: "Projects",
+    options: [
+      ["cards", "Cards"],
+      ["shelf", "1 · Shelf"],
+      ["hero", "2 · Hero"],
+      ["gallery", "3 · Gallery"],
+      ["desktop", "4 · Desktop"],
     ],
   },
   {
@@ -71,6 +83,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
     arrow: read("arrow", "retro"),
+    projects: read("projects", "cards"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
     frame: read("frame", "3"),
