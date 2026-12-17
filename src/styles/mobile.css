@@ -446,3 +446,10 @@
     background: none;
   }
 }
+
+/* Activity total: drop the word "GitHub" beside the count on phones. */
+@media (max-width: 767px) {
+  .activity-total-long {
+    display: none;
+  }
+}
