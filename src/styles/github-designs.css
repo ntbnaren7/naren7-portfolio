@@ -1,51 +1,46 @@
-/* GitHub activity graph options (design lab, desktop only). */
+/* GitHub activity graph (desktop only): Apple blue shades. */
 /* Colour ramps on the usual squares: lighter for quiet days, deeper and richer
    as the day gets busier. */
 @media (min-width: 768px) {
-  :root:is([data-github="blue"], [data-github="electric"]) {
+  :root {
     --gr0: rgb(255 255 255 / 7%);
   }
-  :root[data-theme="light"]:is([data-github="blue"], [data-github="electric"]) {
+  :root[data-theme="light"] {
     --gr0: #ececf0;
   }
-  :root:is([data-github="blue"], [data-github="electric"])
-    :is(.calendar-grid .calendar-day, .calendar-legend i) {
+  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
     border-radius: 3px;
     opacity: 1;
     box-shadow: none;
   }
-  :root:is([data-github="blue"], [data-github="electric"])
-    :is(.calendar-grid, .calendar-legend)
-    .level-0 {
+  :root :is(.calendar-grid, .calendar-legend) .level-0 {
     background: var(--gr0);
     box-shadow: none;
   }
 
   /* Apple blue, pale to deep. */
-  :root[data-github="blue"] :is(.calendar-grid, .calendar-legend) .level-1 {
+  :root :is(.calendar-grid, .calendar-legend) .level-1 {
     background: #cfe5ff;
   }
-  :root[data-github="blue"] :is(.calendar-grid, .calendar-legend) .level-2 {
+  :root :is(.calendar-grid, .calendar-legend) .level-2 {
     background: #8bc0ff;
   }
-  :root[data-github="blue"] :is(.calendar-grid, .calendar-legend) .level-3 {
+  :root :is(.calendar-grid, .calendar-legend) .level-3 {
     background: #3a8af0;
   }
-  :root[data-github="blue"] :is(.calendar-grid, .calendar-legend) .level-4 {
+  :root :is(.calendar-grid, .calendar-legend) .level-4 {
     background: #0f56c9;
   }
 }
 
 /* Retro screen: the same pinstripe scanlines as the blue buttons, over every
-   lit square of the two colour ramps. */
+   lit square of the colour ramp. */
 @media (min-width: 768px) {
-  :root:is([data-github="blue"], [data-github="electric"])
-    :is(.calendar-grid .calendar-day, .calendar-legend i) {
+  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
     position: relative;
     overflow: hidden;
   }
-  :root:is([data-github="blue"], [data-github="electric"])
-    :is(.calendar-day, .calendar-legend i)::before {
+  :root :is(.calendar-day, .calendar-legend i)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -57,38 +52,7 @@
     );
     pointer-events: none;
   }
-  :root:is([data-github="blue"], [data-github="electric"])
-    :is(.calendar-grid, .calendar-legend)
-    .level-0::before {
+  :root :is(.calendar-grid, .calendar-legend) .level-0::before {
     opacity: 0.35;
-  }
-}
-
-/* Retro electric, toned down: matte anodised metal, a fine brushed grain and
-   no gloss or glow. Quiet days are pale steel, busy days deepen to indigo. */
-@media (min-width: 768px) {
-  :root[data-github="electric"]
-    :is(.calendar-grid .calendar-day, .calendar-legend i) {
-    border-radius: 2px;
-    box-shadow: none;
-  }
-  :root[data-github="electric"] :is(.calendar-day, .calendar-legend i)::before {
-    background: repeating-linear-gradient(
-      90deg,
-      rgb(255 255 255 / 24%) 0 1px,
-      rgb(0 0 0 / 4%) 1px 2px
-    );
-  }
-  :root[data-github="electric"] :is(.calendar-grid, .calendar-legend) .level-1 {
-    background: #b4d4f5;
-  }
-  :root[data-github="electric"] :is(.calendar-grid, .calendar-legend) .level-2 {
-    background: #68aef2;
-  }
-  :root[data-github="electric"] :is(.calendar-grid, .calendar-legend) .level-3 {
-    background: #5f7cf5;
-  }
-  :root[data-github="electric"] :is(.calendar-grid, .calendar-legend) .level-4 {
-    background: #9158f2;
   }
 }
