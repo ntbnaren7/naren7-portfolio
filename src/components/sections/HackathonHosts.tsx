@@ -7,6 +7,7 @@ function Host({ host }: { host: HackathonHost }) {
       <>
         <img
           className="hosts-logo"
+          data-white-only={host.whiteOnly || undefined}
           src={host.logo}
           alt=""
           style={{ height: host.height ?? 22 }}

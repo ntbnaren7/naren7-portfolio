@@ -58,7 +58,7 @@
   align-items: center;
   height: 44px;
   padding: 0 22px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--about-card, #161617);
   box-shadow:
     inset 0 0 0 1px var(--about-hairline, rgb(255 255 255 / 10%)),
@@ -77,18 +77,15 @@
   line-height: 1;
   white-space: nowrap;
 }
-/* The logos, flattened to one grey tone: white-ish on the dark page, near-black
-   on the light, so five different brands read as a single set. */
+/* The logos keep their own colours. They sit on light plates in both themes,
+   since several are black or navy and would vanish on a dark page. */
 .hosts-logo {
   display: block;
   width: auto;
   max-width: none;
-  filter: brightness(0) invert(1);
-  opacity: 0.72;
 }
-:root[data-theme="light"] .hosts-logo {
+.hosts-logo[data-white-only] {
   filter: brightness(0);
-  opacity: 0.78;
 }
 .hosts-name {
   margin-left: 10px;
@@ -122,4 +119,17 @@
   .hosts-set {
     flex-wrap: wrap;
   }
+}
+
+/* Light plates, so the logos' own colours read on the dark page too. */
+.hosts-item,
+:root[data-theme="light"] .hosts-item {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 8%),
+    0 1px 2px rgb(0 0 0 / 10%);
+}
+.hosts-item .hosts-name,
+.hosts-item .hosts-word {
+  color: #111;
 }

@@ -1,7 +1,6 @@
 // The organisers and sponsors behind the hackathons, shown as a moving strip
 // above the list. Each has its official logo, taken from the company's own site
-// (files in /images/hackathons/hosts/), shown in one grey tone so the row reads
-// as a set. Cerebral Valley only publishes its icon mark, so its name is set
+// (files in /images/hackathons/hosts/), shown in its own colours on a light plate. Cerebral Valley only publishes its icon mark, so its name is set
 // beside it. A host with no `logo` falls back to its name as a wordmark.
 export type HackathonHost = {
   name: string;
@@ -10,14 +9,28 @@ export type HackathonHost = {
   showName?: boolean;
   /** The logo's height in px, to balance wide and square marks. */
   height?: number;
+  /** The file is white only; show it in black on the strip's light plates. */
+  whiteOnly?: boolean;
 };
 
 export const hackathonHosts: HackathonHost[] = [
+  { name: "Stripe", logo: "/images/hackathons/hosts/stripe.svg", height: 24 },
+  {
+    name: "The Product Folks",
+    logo: "/images/hackathons/hosts/product-folks.webp",
+    whiteOnly: true,
+    height: 34,
+  },
   {
     name: "Cerebral Valley",
     logo: "/images/hackathons/hosts/cerebral-valley.svg",
     showName: true,
     height: 24,
+  },
+  {
+    name: "DeepMind",
+    logo: "/images/hackathons/hosts/deepmind.svg",
+    height: 22,
   },
   {
     name: "Cashfree",

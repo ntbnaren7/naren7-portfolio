@@ -27,6 +27,24 @@ const groups = [
     ],
   },
   {
+    key: "hackathons",
+    label: "Hackathons",
+    options: [
+      ["current", "Current"],
+      ["tickets", "1 · Tickets"],
+      ["retro", "2 · Retro tickets"],
+      ["bento", "3 · Bento"],
+    ],
+  },
+  {
+    key: "bentoline",
+    label: "Bento borders",
+    options: [
+      ["plain", "Plain"],
+      ["silver", "Silver bezel"],
+    ],
+  },
+  {
     key: "pbtn",
     label: "Project buttons",
     options: [
@@ -92,6 +110,8 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     banner: read("banner", "random"),
     arrow: read("arrow", "retro"),
     projects: read("projects", "cards"),
+    hackathons: read("hackathons", "current"),
+    bentoline: read("bentoline", "plain"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
