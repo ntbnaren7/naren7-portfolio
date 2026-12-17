@@ -384,54 +384,55 @@
   flex-direction: column;
   padding: 6px 6px 12px;
 }
-/* The silver bezel is the project window's own edge: chrome all the way
-   round, with the title bar and the screenshot flush inside it, no gap. The
-   GitHub window has no screenshot and keeps its plain edge. */
-.pj-mac:not(.gh-mac) {
-  --bezel: 4px;
-  border: var(--bezel) solid transparent;
-  background:
-    linear-gradient(var(--win), var(--win)) padding-box,
-    linear-gradient(
-        135deg,
-        rgb(255 255 255 / 70%) 0%,
-        transparent 30%,
-        transparent 70%,
-        rgb(255 255 255 / 40%) 100%
-      )
-      border-box,
-    conic-gradient(
-        from 200deg,
-        #fbfbfd,
-        #8d8d96 8%,
-        #f1f1f5 17%,
-        #64646d 28%,
-        #dcdce4 38%,
-        #cfdcff 45%,
-        #fbfbfd 52%,
-        #74747d 64%,
-        #eee4ff 73%,
-        #a0a0a8 84%,
-        #fbfbfd
-      )
-      border-box;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 75%),
-    inset 0 0 0 1px rgb(0 0 0 / 55%),
-    0 22px 44px -12px rgb(0 0 0 / 55%);
-}
-:root[data-theme="light"] .pj-mac:not(.gh-mac) {
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 25%),
-    inset 0 0 0 1px rgb(0 0 0 / 35%),
-    0 22px 44px -14px rgb(0 0 0 / 30%);
-}
+/* The silver bezel belongs to the project's screenshot only, not the whole
+   window: the chrome runs edge to edge across the window under the title bar,
+   with the screenshot flush inside it. The text below sits on the plain
+   window. The GitHub window has no screenshot and no bezel. */
 .pj-mac:not(.gh-mac) .pj-mac-body {
   padding: 0 0 12px;
 }
 .pj-mac:not(.gh-mac) .pj-mac-shot {
+  --bezel: 2px;
+  padding: var(--bezel);
   border-radius: 0;
-  box-shadow: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 40%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #fbfbfd,
+      #8d8d96 8%,
+      #f1f1f5 17%,
+      #64646d 28%,
+      #dcdce4 38%,
+      #cfdcff 45%,
+      #fbfbfd 52%,
+      #74747d 64%,
+      #eee4ff 73%,
+      #a0a0a8 84%,
+      #fbfbfd
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(0 0 0 / 45%),
+    0 1px 0 rgb(0 0 0 / 60%);
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot::after {
+  content: "";
+  position: absolute;
+  inset: var(--bezel);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 60%),
+    inset 0 1px 3px rgb(0 0 0 / 45%);
+  pointer-events: none;
+}
+.pj-mac:not(.gh-mac) .pj-mac-shot {
+  position: relative;
 }
 .pj-mac:not(.gh-mac) .pj-mac-info {
   padding: 14px 14px 2px;

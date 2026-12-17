@@ -1,6 +1,41 @@
 {
  "days": [
   {
+   "date": "2026-11-26",
+   "visitors": 23,
+   "views": 86
+  },
+  {
+   "date": "2026-11-27",
+   "visitors": 49,
+   "views": 98
+  },
+  {
+   "date": "2026-11-28",
+   "visitors": 36,
+   "views": 65
+  },
+  {
+   "date": "2026-11-29",
+   "visitors": 263,
+   "views": 406
+  },
+  {
+   "date": "2026-11-30",
+   "visitors": 67,
+   "views": 126
+  },
+  {
+   "date": "2026-12-01",
+   "visitors": 23,
+   "views": 32
+  },
+  {
+   "date": "2026-12-02",
+   "visitors": 51,
+   "views": 69
+  },
+  {
    "date": "2026-12-03",
    "visitors": 14,
    "views": 16
@@ -72,8 +107,8 @@
   },
   {
    "date": "2026-12-17",
-   "visitors": 17,
-   "views": 26
+   "visitors": 18,
+   "views": 27
   }
  ]
 }
