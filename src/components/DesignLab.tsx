@@ -40,6 +40,17 @@ const groups = [
     ],
   },
   {
+    key: "blogs",
+    label: "Blogs",
+    options: [
+      ["mail", "1 · Mail"],
+      ["covers", "2 · Covers"],
+      ["notes", "3 · Notes"],
+      ["flow", "4 · Cover Flow"],
+      ["contents", "5 · Contents"],
+    ],
+  },
+  {
     key: "bentoline",
     label: "Bento borders",
     options: [
@@ -115,6 +126,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     projects: read("projects", "cards"),
     hackathons: read("hackathons", "cells"),
     bentoline: read("bentoline", "plain"),
+    blogs: read("blogs", "mail"),
     skills: read("skills", "center"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),

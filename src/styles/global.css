@@ -102,13 +102,8 @@
     ),
     var(--dotted-rule) center / 100% 1px no-repeat;
   font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "SF Pro Text",
-    Geist,
-    "Helvetica Neue",
-    system-ui,
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+    system-ui, sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -363,6 +358,25 @@
 .view-all-row .framed-button:hover svg,
 .blog-actions .framed-button:hover svg {
   transform: translateX(2px);
+}
+/* Get notified: the same key in the notification-badge red. */
+.blog-actions .framed-button.shine-button,
+.blog-actions .framed-button.shine-button:hover {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #ff6a5e 0%, #f03a2e 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 34%),
+    inset 0 -1px 0 rgb(120 10 0 / 28%),
+    0 2px 6px rgb(235 50 40 / 30%);
+  text-shadow: 0 -0.5px 0 rgb(120 10 0 / 40%);
+}
+.blog-actions .shine-button-border {
+  display: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .view-all-row .framed-button svg,
