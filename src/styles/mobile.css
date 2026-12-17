@@ -315,3 +315,12 @@
     line-height: 1.38;
   }
 }
+
+/* Echo's description fits on two lines on phones. */
+@media (max-width: 767px) {
+  .xp-item:has(img[src*="echo-logo"]) .xp-lead .xp-headline {
+    font-size: 14px;
+    letter-spacing: -0.03em;
+    line-height: 1.34;
+  }
+}
