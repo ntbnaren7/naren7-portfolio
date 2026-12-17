@@ -672,3 +672,10 @@
     margin-left: auto;
   }
 }
+
+/* No animated flames behind the Popular tag on phones. */
+@media (max-width: 767px) {
+  .bd-popular-slot .bd-fire {
+    display: none;
+  }
+}
