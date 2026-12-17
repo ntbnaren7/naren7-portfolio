@@ -18,9 +18,9 @@ import { HelloIntro, shouldPlayIntro } from "./components/intro/HelloIntro";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { InsightsSection } from "./components/sections/InsightsSection";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
+import { QuoteSection } from "./components/sections/QuoteSection";
 import { SiteFooter } from "./components/sections/SiteFooter";
 import { SkillsSection } from "./components/sections/SkillsSection";
-import { profile } from "./data/portfolio";
 import { ResumeDialog } from "./components/ResumeDialog";
 import { Icon } from "./components/ui/Icon";
 import {
@@ -146,14 +146,7 @@ export function App() {
         <HighlightsSection />
         <InsightsSection />
         <footer>
-          <div className="quote full-divider">
-            <blockquote>"{profile.quote}"</blockquote>
-            <p>
-              <span />
-              {profile.quoteAuthor}
-              <span />
-            </p>
-          </div>
+          <QuoteSection />
           <SiteFooter />
           <div className="footer-dots">
             <a

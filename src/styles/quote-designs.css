@@ -1,0 +1,171 @@
+/* The closing quote (desktop; design lab, `data-quote`). */
+.qd {
+  padding: 40px 0 44px;
+  text-align: left;
+}
+.qd figure {
+  margin: 0;
+}
+.qd blockquote {
+  max-width: none;
+  margin: 0;
+  font-style: normal;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.qd blockquote p {
+  margin: 0;
+  font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.qd figcaption {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.qd figcaption::before {
+  content: "- ";
+}
+.qd em {
+  font-style: italic;
+  background: linear-gradient(180deg, #5eb2ff, #2b7ce2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Blue quotation marks around the whole quote. */
+.qd blockquote p:first-child::before,
+.qd blockquote p:last-child::after {
+  color: #3a8af0;
+  -webkit-text-fill-color: #3a8af0;
+  font-style: normal;
+  font-size: 1.35em;
+  line-height: 0;
+  vertical-align: -0.12em;
+}
+.qd blockquote p:first-child::before {
+  content: "\201C";
+  margin-right: 0.04em;
+}
+.qd blockquote p:last-child::after {
+  content: "\201D";
+  margin-left: 0.04em;
+}
+
+/* ---------- 1 · Keynote ---------- */
+.qd-key blockquote p {
+  color: var(--foreground);
+  font-size: 48px;
+  line-height: 1.08;
+}
+.qd-key blockquote .qd-key-tail {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.qd-key figcaption {
+  margin-top: 22px;
+}
+
+/* ---------- 2 · Reveal ---------- */
+.qd-reveal blockquote p {
+  font-size: 44px;
+  line-height: 1.1;
+}
+.qd-reveal span {
+  color: var(--foreground);
+  opacity: 0.18;
+  transition: opacity 260ms ease;
+}
+.qd-reveal span[data-lit="true"] {
+  opacity: 1;
+}
+.qd-reveal span[data-key="true"][data-lit="true"] {
+  color: #3a8af0;
+}
+.qd-reveal figcaption {
+  margin-top: 22px;
+}
+
+/* ---------- 3 · Bezel: the quote inside a brushed-silver frame ---------- */
+.qd-bezel {
+  --bz-fill: #0b0b0d;
+  padding: 3px;
+  border-radius: 16px;
+  background: conic-gradient(
+    from 200deg,
+    #fbfbfd,
+    #8d8d96 8%,
+    #f1f1f5 17%,
+    #64646d 28%,
+    #dcdce4 38%,
+    #cfdcff 45%,
+    #fbfbfd 52%,
+    #74747d 64%,
+    #eee4ff 73%,
+    #a0a0a8 84%,
+    #fbfbfd
+  );
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 70%);
+}
+:root[data-theme="light"] .qd-bezel {
+  --bz-fill: #fbfbfd;
+}
+.qd-bezel-in {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 40px 34px;
+  border-radius: 13px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 3%) 0 1px,
+      transparent 1px 3px
+    ),
+    var(--bz-fill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+.qd-bezel-art {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bz-fill) 8%, transparent 70%),
+    linear-gradient(180deg, transparent 40%, var(--bz-fill) 100%),
+    url("/images/about/banners/chrome-city.webp") center 40% / cover;
+  opacity: 0.38;
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.1);
+  pointer-events: none;
+}
+:root[data-theme="light"] .qd-bezel-art {
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+}
+.qd-bezel blockquote,
+.qd-bezel figcaption {
+  position: relative;
+}
+.qd-bezel blockquote p {
+  color: var(--foreground);
+  font-size: 34px;
+  line-height: 1.16;
+}
+.qd-bezel figcaption {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qd-reveal span {
+    transition: none;
+  }
+}

@@ -16,6 +16,15 @@ const groups = [
     ],
   },
   {
+    key: "quote",
+    label: "Quote",
+    options: [
+      ["keynote", "1 · Keynote"],
+      ["reveal", "2 · Reveal"],
+      ["bezel", "3 · Bezel"],
+    ],
+  },
+  {
     key: "pbezel",
     label: "Project bezel",
     options: [
@@ -79,6 +88,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
   const [open, setOpen] = useState(true);
   const [values, setValues] = useState<Record<Key, string>>(() => ({
     banner: read("banner", "random"),
+    quote: read("quote", "keynote"),
     pbezel: read("pbezel", "edge"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),

@@ -440,11 +440,11 @@
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,
-  :root footer > .quote {
+  :root footer > :is(.quote, .qd) {
     margin-top: 48px;
   }
   :root :is(.me, .portfolio-section) + .portfolio-section::before,
-  :root footer > .quote::before {
+  :root footer > :is(.quote, .qd)::before {
     content: "";
     display: block;
     position: absolute;
@@ -475,7 +475,7 @@
     );
     pointer-events: none;
   }
-  :root footer > .quote {
+  :root footer > :is(.quote, .qd) {
     position: relative;
   }
   .me {
