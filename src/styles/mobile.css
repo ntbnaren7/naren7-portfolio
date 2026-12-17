@@ -470,3 +470,71 @@
     height: 13px;
   }
 }
+
+/* Hackathons archive on phones: one full-size card per event. */
+@media (max-width: 767px) {
+  :root .hackathons-archive .hk-bento,
+  :root .hackathons-archive .hk-bento.hk-bento-three {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+  :root .hackathons-archive .hk-bento-three {
+    margin-top: 12px;
+  }
+  :root .hackathons-archive .hk-tile,
+  :root .hackathons-archive .hk-tile-big {
+    grid-column: auto;
+    grid-row: auto;
+    gap: 10px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+  :root .hackathons-archive .hk-tile strong,
+  :root .hackathons-archive .hk-tile-big strong {
+    display: block;
+    overflow: visible;
+    font-size: 17px;
+    line-height: 1.25;
+    -webkit-line-clamp: unset;
+  }
+  :root .hackathons-archive .hk-tile-note,
+  :root .hackathons-archive .hk-tile-kicker,
+  :root .hackathons-archive .hk-tile-venue,
+  :root .hackathons-archive .hk-tile-big .hk-tile-note {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  :root .hackathons-archive .hk-tile-venue {
+    white-space: normal;
+  }
+  :root .hackathons-archive .hk-tile-mark,
+  :root .hackathons-archive .hk-tile-big .hk-tile-mark {
+    width: auto;
+    height: 28px;
+  }
+  :root .hackathons-archive .hk-tile-mark .hk-mark-img,
+  :root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
+  :root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
+    max-width: 120px;
+    max-height: 28px;
+  }
+  :root .hackathons-archive .hk-tile-marks,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+    gap: 10px;
+  }
+  :root .hackathons-archive .hk-cross,
+  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
+    font-size: 15px;
+  }
+  :root .hackathons-archive .hk-tile-chip,
+  :root .hackathons-archive .hk-tile-chip[data-kind] {
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    border-radius: 4px;
+  }
+}

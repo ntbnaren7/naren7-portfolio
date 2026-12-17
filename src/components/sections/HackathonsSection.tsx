@@ -19,7 +19,7 @@ export function HackathonsSection({ archive = false }: { archive?: boolean }) {
   const [windowIndex, setWindowIndex] = useState<number | null>(null);
 
   return (
-    <section id="hackathons" className="portfolio-section hackathons-section">
+    <section id="hackathons" className={`portfolio-section hackathons-section${archive ? " hackathons-archive" : ""}`}>
       {!archive && (
         <SectionHeading intro={sectionIntros.hackathons}>
           {desktop ? "where I\u2019ve hacked / hackathons." : "Hackathons"}
