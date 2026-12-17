@@ -14,7 +14,7 @@ export const highlights = [
     width: 300,
   },
   {
-    title: "One of 10 selected to represent CSE PSNACET at Google Ananta",
+    title: "1 of 10 selected to represent CSE PSNACET at Google Ananta",
     image: "/images/highlights/google-ananta-visit.webp",
     label: "Google Ananta",
     width: 236,

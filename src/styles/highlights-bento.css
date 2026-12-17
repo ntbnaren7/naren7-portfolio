@@ -4,6 +4,11 @@
    scan lines, black and white until you rest on it, and under it a numbered
    caption. Phones keep the marquee. */
 @media (min-width: 768px) {
+  /* Cards keep one picture height; only the caption below takes its own, and
+     the cards sit centred on one line with each other. */
+  :root .highlights-group {
+    align-items: center;
+  }
   :root .hl-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -158,8 +163,8 @@
 
   :root .highlight-caption {
     height: auto;
-    min-height: 92px;
-    padding: 12px 14px 14px;
+    min-height: 0;
+    padding: 12px 14px 9px;
   }
   :root .highlight-caption::before {
     display: none;
