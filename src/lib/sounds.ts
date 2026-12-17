@@ -42,8 +42,8 @@ function unlock() {
     (window as unknown as { webkitAudioContext?: typeof AudioContext })
       .webkitAudioContext;
   if (Ctor) context = new Ctor();
-  void context?.resume();
   void loadClicks();
+  void context?.resume().then(flushPending);
 }
 
 // The button click is a recorded click sound (see
@@ -159,6 +159,23 @@ function noise(
   amp.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + length);
   source.connect(filter).connect(amp).connect(out);
   source.start(ctx.currentTime + at);
+}
+
+// A sound asked for before the browser allowed audio waits here and plays on
+// the visitor's first click, tap or key press (if that comes soon enough).
+let pending: { name: SoundName; at: number } | undefined;
+const pendingMs = 30000;
+function flushPending() {
+  const wanted = pending;
+  pending = undefined;
+  if (wanted && Date.now() - wanted.at < pendingMs) playSound(wanted.name);
+}
+
+/** Plays a sound now, or on the first interaction if audio is still locked. */
+export function playSoundWhenAllowed(name: SoundName) {
+  if (!enabled) return;
+  if (bus()) playSound(name);
+  else if (!unlocked) pending = { name, at: Date.now() };
 }
 
 export type SoundName =

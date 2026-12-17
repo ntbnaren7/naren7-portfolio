@@ -6,7 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { playSound } from "../../lib/sounds";
+import { playSoundWhenAllowed } from "../../lib/sounds";
 import "../../styles/hello-intro.css";
 
 // Each greeting is set in its own script, spelled with its own marks (the
@@ -118,7 +118,7 @@ export function HelloIntro({ onDone }: { onDone: () => void }) {
     (speed: "slow" | "fast") => {
       if (leftRef.current) return;
       leftRef.current = true;
-      if (speed === "slow") playSound("chime");
+      if (speed === "slow") playSoundWhenAllowed("chime");
       setLeaving(speed);
       window.setTimeout(onDone, speed === "fast" ? skipMs : leaveMs);
     },
