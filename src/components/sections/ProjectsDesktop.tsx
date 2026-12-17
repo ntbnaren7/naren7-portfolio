@@ -6,6 +6,7 @@ import { projectDetails } from "../../data/project-details";
 import { playSound } from "../../lib/sounds";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
+import { GitHubCard } from "./GitHubCard";
 import { ProjectStatus } from "./ProjectWindow";
 import "../../styles/experience-timeline.css";
 import "../../styles/projects-showcase.css";
@@ -96,6 +97,7 @@ export function ProjectsDesktop() {
             </article>
           );
         })}
+        <GitHubCard mac />
       </div>
     </section>
   );

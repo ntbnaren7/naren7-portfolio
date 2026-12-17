@@ -102,9 +102,12 @@
     ),
     var(--dotted-rule) center / 100% 1px no-repeat;
   font-family:
-    Geist,
-    system-ui,
     -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    Geist,
+    "Helvetica Neue",
+    system-ui,
     sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;

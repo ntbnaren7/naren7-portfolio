@@ -29,8 +29,14 @@ const groups = [
   {
     key: "hackathons",
     label: "Hackathons",
+    options: [["cells", "Bento + cells"]],
+  },
+  {
+    key: "github",
+    label: "GitHub graph",
     options: [
-      ["cells", "Bento + cells"],
+      ["blue", "Apple blue shades"],
+      ["electric", "Retro electric"],
     ],
   },
   {
@@ -109,6 +115,7 @@ export function DesignLab({ onPlayIntro }: { onPlayIntro: () => void }) {
     projects: read("projects", "cards"),
     hackathons: read("hackathons", "cells"),
     bentoline: read("bentoline", "plain"),
+    github: read("github", "blue"),
     pbtn: read("pbtn", "blue"),
     nav: read("nav", "top"),
     sticker: read("sticker", "on"),
