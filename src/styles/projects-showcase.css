@@ -360,3 +360,11 @@
   mask-image: var(--crt-peak);
   pointer-events: none;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Projects: the desk is one column ---------- */
+  .pj-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

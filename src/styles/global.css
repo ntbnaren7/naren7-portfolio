@@ -463,3 +463,79 @@
     transform: translate3d(0, 18px, 0);
   }
 }
+
+/* ---------- Phones (below 768px) — page-wide ---------- */
+@media (max-width: 767px) {
+  /* Phones get the same design as the desktop, set in one narrow column: SF
+     Pro type, the silver bezels, the bento tiles and the bottom dock. Every
+     rule below sits inside the phone query, so nothing here can reach a
+     laptop or desktop. */
+  :root {
+    --column-width: 100%;
+    --column-padding: 20px;
+    --desk: var(--background);
+  }
+
+  :root[data-nav="dock"] {
+    --column-width: 100%;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .portfolio-column {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .portfolio-column::before,
+  .portfolio-column::after {
+    display: none;
+  }
+
+  /* ---------- Section titles ---------- */
+  .section-heading h2 {
+    font-size: 17px;
+  }
+
+  /* ---------- Seams between sections ---------- */
+  :root:not([data-theme="light"]) {
+    --seam-dark: #000;
+    --seam-light: rgb(255 255 255 / 8%);
+  }
+
+  :root[data-theme="light"] {
+    --seam-dark: rgb(0 0 0 / 10%);
+    --seam-light: #fff;
+  }
+
+  .full-divider::after,
+  .project-card::before {
+    display: none;
+  }
+
+  :root :is(.me, .portfolio-section) + .portfolio-section,
+  :root footer > :is(.quote, .qd) {
+    position: relative;
+    margin-top: 40px;
+  }
+
+  :root :is(.me, .portfolio-section) + .portfolio-section::before,
+  :root footer > :is(.quote, .qd)::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: -20px;
+    left: calc(-1 * var(--column-padding));
+    right: calc(-1 * var(--column-padding));
+    width: auto;
+    height: 2px;
+    background:
+      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
+        no-repeat,
+      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+        no-repeat;
+    pointer-events: none;
+  }
+}

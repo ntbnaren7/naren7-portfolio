@@ -114,3 +114,36 @@
     translate: -62px 0;
   }
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* Phones end the page at the last line; the hackathons archive keeps
+     room for the dock (hackathon-designs.css). */
+  .blog-column {
+    padding-bottom: 0;
+  }
+
+  /* ---------- Subpage header ---------- */
+  .sp-crumb-label p {
+    display: none;
+  }
+}
+
+/* Hackathons and highlights archives: the back button stays in view while
+   scrolling (all sizes). */
+:root
+  .blog-column:has(:is(.hackathons-archive, .highlights-archive))
+  .sp-crumb {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  pointer-events: none;
+}
+
+:root
+  .blog-column:has(:is(.hackathons-archive, .highlights-archive))
+  .sp-crumb
+  a {
+  pointer-events: auto;
+}

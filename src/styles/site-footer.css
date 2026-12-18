@@ -237,3 +237,40 @@
   justify-content: center;
   margin-top: 26px;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Footer ---------- */
+  .sf-inner h3 {
+    font-size: 26px;
+  }
+
+  .sf-inner {
+    padding-inline: 20px;
+  }
+
+  .footer-dots {
+    display: none;
+  }
+
+  .sf {
+    padding-top: 0;
+  }
+
+  .sf-inner {
+    padding-top: 28px;
+  }
+}
+
+/* Footer links: Blogs starts a new line on phones. */
+.sf-break {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .sf-break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+}

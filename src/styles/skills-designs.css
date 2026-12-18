@@ -203,3 +203,58 @@
 :root[data-theme="light"] .sk-mq-lit .sk-mq-mark {
   color: var(--brand, #1d1d1f);
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Skills: the desktop marquee, scaled down ---------- */
+  .sk-mq-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 6px 0;
+  }
+
+  .sk-mq-row h3 {
+    padding: 0;
+    border-right: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+  }
+
+  .sk-mq-lane {
+    padding-block: 4px 6px;
+  }
+
+  /* The coloured overlay must sit exactly over the lane's row. */
+  .sk-mq-lit {
+    inset: 4px 0 6px;
+  }
+
+  .sk-mq-item[data-plain] {
+    padding-left: 10px;
+  }
+
+  .sk-mq-set {
+    gap: 4px;
+    padding-right: 4px;
+  }
+
+  .sk-mq-item {
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px 0 3px;
+    border-radius: 7px;
+    font-size: 10px;
+  }
+
+  .sk-mq-mark {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+  }
+
+  .sk-mq-mark svg {
+    width: 10px;
+    height: 10px;
+  }
+}

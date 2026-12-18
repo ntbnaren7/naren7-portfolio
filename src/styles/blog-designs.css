@@ -216,3 +216,109 @@
 .bd-plain {
   margin-top: 6px;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* Blog titles: smaller on phones only. */
+  :root .bd-toc-line strong {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  /* "Popular" tag: smaller on phones only. */
+  :root .bd-popular {
+    gap: 3px;
+    padding: 2px 8px 2px 6px;
+    font-size: 9px;
+  }
+
+  :root .bd-popular > svg {
+    width: 9px;
+    height: 9px;
+  }
+
+  /* Blog titles stay on one line on phones. */
+  /* Each row is held to the column, so a long title or the Popular tag
+       can't push it past the screen's edge. */
+  :root .bd-toc a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root .bd-toc-line {
+    gap: 8px;
+  }
+
+  :root .bd-toc-line strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :root .bd-toc-line i {
+    display: none;
+  }
+
+  :root .bd-toc-line .bd-popular,
+  :root .bd-toc-line .lucide {
+    flex: none;
+  }
+
+  :root .bd-toc-line strong {
+    flex: 0 1 auto;
+  }
+
+  :root .bd-toc-line {
+    align-items: center;
+  }
+
+  /* Blog titles: small enough to fit on one line on phones. */
+  :root .bd-toc-line strong {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* "Popular" moves to the right end of the date line on phones. */
+.bd-popular-slot {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  :root .bd-toc-line > .bd-popular {
+    display: none !important;
+  }
+
+  :root .bd-toc .bd-meta {
+    display: flex;
+    width: 100%;
+  }
+
+  :root .bd-toc .bd-popular-slot {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  /* No animated flames behind the Popular tag on phones. */
+  .bd-popular-slot .bd-fire {
+    display: none;
+  }
+}
+
+/* Blog dates read "24 Nov, '26" on phones. */
+.bd-date-short {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bd-date-full {
+    display: none;
+  }
+
+  .bd-date-short {
+    display: inline;
+  }
+}

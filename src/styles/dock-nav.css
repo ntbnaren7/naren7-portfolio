@@ -241,3 +241,22 @@
     transform: none;
   }
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  .dock-nav {
+    --dock-size: 40px;
+    --dock-gap: 6px;
+    --btn-radius: 12px;
+    --dock-radius: 19px;
+  }
+
+  :root[data-nav="dock"] .dock-nav {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 20px);
+  }
+
+  .dock-nav [data-label]:hover::after {
+    display: none;
+  }
+}

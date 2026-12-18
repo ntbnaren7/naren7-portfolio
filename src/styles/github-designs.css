@@ -52,3 +52,27 @@
 :root :is(.calendar-grid, .calendar-legend) .level-0::before {
   opacity: 0.35;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- GitHub: swipe through the year, newest first ---------- */
+  .calendar-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .calendar-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .calendar-months,
+  .calendar-grid {
+    min-width: 640px;
+  }
+
+  /* Activity total: drop the word "GitHub" beside the count on phones. */
+  .activity-total-long {
+    display: none;
+  }
+}

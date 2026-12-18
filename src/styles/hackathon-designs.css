@@ -372,3 +372,191 @@ button.hk-tile:focus-visible {
   --m-ring: #8a1f45;
   --m-ink: #000;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Hackathons: the desktop bento, scaled down ---------- */
+  .hk-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 66px;
+    gap: 6px;
+  }
+
+  .hk-bento.hk-bento-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 62px;
+    margin-top: 6px;
+  }
+
+  .hk-tile {
+    gap: 2px;
+    padding: 7px;
+    border-radius: 6px;
+  }
+
+  .hk-tile-big {
+    padding: 11px;
+    border-radius: 8px;
+  }
+
+  .hk-tile strong {
+    font-size: 9.5px;
+    line-height: 1.18;
+  }
+
+  .hk-tile-big strong {
+    font-size: 13px;
+  }
+
+  .hk-tile-note,
+  .hk-tile-kicker,
+  .hk-tile-venue {
+    font-size: 8px;
+  }
+
+  .hk-tile-big .hk-tile-note {
+    font-size: 9.5px;
+  }
+
+  :root .hk-tile-chip,
+  :root .hk-tile-chip[data-kind] {
+    padding: 1px 4px;
+    font-size: 6px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    border-radius: 2.5px;
+  }
+
+  .hk-tile-mark {
+    width: 52px;
+    height: 15px;
+  }
+
+  .hk-tile-mark .hk-mark-img {
+    max-width: 52px;
+    max-height: 15px;
+  }
+
+  .hk-tile-mark .hk-mark-mono {
+    font-size: 11px;
+  }
+
+  .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img {
+    max-height: 14px;
+    max-width: 50px;
+  }
+
+  .hk-tile-big .hk-tile-mark {
+    width: 64px;
+    height: 22px;
+  }
+
+  .hk-tile-big .hk-tile-mark .hk-mark-img {
+    max-width: 64px;
+  }
+
+  .hk-tile-big .hk-tile-marks .hk-mark-img {
+    max-width: 70px;
+  }
+
+  .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+    gap: 4px;
+  }
+
+  .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
+    max-height: 14px;
+    max-width: 30px;
+  }
+
+  .hk-cross,
+  .hk-tile:not(.hk-tile-big) .hk-cross {
+    font-size: 10px;
+  }
+}
+
+/* Hackathons archive (all screen sizes): one full-size card per event. */
+:root .hackathons-archive .hk-bento,
+:root .hackathons-archive .hk-bento.hk-bento-three {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+
+:root .hackathons-archive .hk-bento-three {
+  margin-top: 12px;
+}
+
+:root .hackathons-archive .hk-tile,
+:root .hackathons-archive .hk-tile-big {
+  grid-column: auto;
+  grid-row: auto;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+:root .hackathons-archive .hk-tile strong,
+:root .hackathons-archive .hk-tile-big strong {
+  display: block;
+  overflow: visible;
+  font-size: 17px;
+  line-height: 1.25;
+  -webkit-line-clamp: unset;
+}
+
+:root .hackathons-archive .hk-tile-note,
+:root .hackathons-archive .hk-tile-kicker,
+:root .hackathons-archive .hk-tile-venue,
+:root .hackathons-archive .hk-tile-big .hk-tile-note {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+:root .hackathons-archive .hk-tile-venue {
+  white-space: normal;
+}
+
+:root .hackathons-archive .hk-tile-mark,
+:root .hackathons-archive .hk-tile-big .hk-tile-mark {
+  width: auto;
+  height: 28px;
+}
+
+:root .hackathons-archive .hk-tile-mark .hk-mark-img,
+:root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
+:root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
+:root
+  .hackathons-archive
+  .hk-tile:not(.hk-tile-big)
+  .hk-tile-marks
+  .hk-mark-img {
+  max-width: 120px;
+  max-height: 28px;
+}
+
+:root .hackathons-archive .hk-tile-marks,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+  gap: 10px;
+}
+
+:root .hackathons-archive .hk-cross,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
+  font-size: 15px;
+}
+
+:root .hackathons-archive .hk-tile-chip,
+:root .hackathons-archive .hk-tile-chip[data-kind] {
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+  /* Hackathons archive: enough room under the last card for the dock to rest. */
+  :root .portfolio-column.blog-column:has(.hackathons-archive) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}

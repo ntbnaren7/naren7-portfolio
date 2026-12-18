@@ -132,3 +132,12 @@
     transition: none;
   }
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Quote ---------- */
+  .qd blockquote p {
+    font-size: 30px;
+    line-height: 1.22;
+  }
+}

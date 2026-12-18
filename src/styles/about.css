@@ -618,3 +618,117 @@ a.me-key {
 .me-sticker {
   display: none;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+/* Phone layout (below 768px): the desktop design set in one narrow column,
+   with the bottom dock and smaller type. Every rule that changes the layout
+   sits inside the phone query, so nothing here reaches a laptop or desktop. */
+/* Phone-only pieces stay out of the desktop layout. */
+.me-lede-short {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* ---------- About me ---------- */
+  .me {
+    padding-top: 0;
+  }
+
+  /* The banner runs edge to edge; the picture sits on its lower edge in the
+       middle, with the zap and sound buttons either side, then the status,
+       name and one-line intro centred beneath it. */
+  .me-top {
+    margin-inline: calc(-1 * var(--column-padding));
+  }
+
+  .me-banner {
+    aspect-ratio: 2.4 / 1;
+    border-radius: 0;
+  }
+
+  .me-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .me-avatar {
+    order: 1;
+    margin: -58px 0 0;
+  }
+
+  .me-controls {
+    left: 0;
+    right: 0;
+    top: -14px;
+    justify-content: center;
+    gap: 144px;
+  }
+
+  .me-status {
+    order: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: 14px;
+  }
+
+  .me-name {
+    order: 3;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .me-handle {
+    order: 4;
+  }
+
+  /* On a phone the intro is shorter and sits on one line. */
+  .me-lede {
+    order: 5;
+    margin-top: 14px;
+    font-size: clamp(13px, 4.2vw, 21px);
+    white-space: nowrap;
+  }
+
+  .me-lede-long {
+    display: none;
+  }
+
+  .me-lede-short {
+    display: inline;
+  }
+
+  .me-bio-label,
+  .me-bio,
+  .me-actions {
+    order: 6;
+    align-self: stretch;
+    text-align: left;
+  }
+
+  .me-actions {
+    justify-content: center;
+  }
+
+  /* The social icons take a row of their own; Book a call and Resume share
+       the row below, side by side. */
+  .me-actions .me-socials {
+    flex: 0 0 100%;
+    justify-content: center;
+  }
+
+  .me-actions {
+    flex-wrap: wrap;
+  }
+
+  /* ---------- About me actions ---------- */
+  .me-actions {
+    gap: 8px;
+  }
+
+  .me {
+    padding-bottom: 28px;
+  }
+}

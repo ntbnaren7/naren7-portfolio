@@ -527,3 +527,60 @@
   outline-offset: 2px;
   border-radius: 3px;
 }
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- Details windows: the footer wraps on a narrow screen ---------- */
+  .xp-win-foot {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .xp-win-foot > span {
+    white-space: nowrap;
+  }
+
+  .xp-dialog {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Experience descriptions: smaller on phones only. */
+  .xp-lead .xp-headline {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+
+  /* Echo's description fits on two lines on phones. */
+  .xp-item:has(img[src*="echo-logo"]) .xp-lead .xp-headline {
+    max-width: none;
+  }
+
+  .xp-item:has(img[src*="echo-logo"]) .xp-lead {
+    gap: 10px;
+  }
+}
+
+.xp-phone {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .xp-desk {
+    display: none;
+  }
+
+  .xp-phone {
+    display: inline;
+  }
+
+  /* Experience dates and location: smaller on phones only. */
+  .xp-when time {
+    font-size: 11.5px;
+  }
+
+  .xp-when span {
+    font-size: 10.5px;
+  }
+}

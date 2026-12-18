@@ -16,8 +16,8 @@
   padding-inline: var(--column-padding);
 }
 /* ---------- Side edges ---------- */
-/* A polished aluminium edge on desktop. Phones restyle these
-   pseudo-elements as hatched rails in mobile.css. */
+/* A polished aluminium edge on desktop. Phones hide these pseudo-elements
+   (the phone block at the end of global.css). */
 .portfolio-column::before,
 .portfolio-column::after {
   content: "";
@@ -100,8 +100,8 @@
   left: calc(50% - 50vw);
   background: var(--full-divider-rule);
 }
-/* Desktop drops the dotted page-wide rules; phones restyle them as
-   hairlines in mobile.css. */
+/* Desktop drops the dotted page-wide rules; phones hide them too and draw
+   their own seams (end of global.css). */
 @media (min-width: 768px) {
   .full-divider::after,
   .portfolio-section::before,
