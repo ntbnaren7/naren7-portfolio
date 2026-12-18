@@ -8,6 +8,7 @@ import { BlogLikeButton } from "./components/ui/BlogLikeButton";
 import { Reader, prepareBody, splitHeading } from "./components/blog/Reader";
 import { blogEditorial } from "./data/blog-editorial";
 import { blogs, profile } from "./data/portfolio";
+import { useBlogReads } from "./hooks/useBlogReads";
 import { useBlogLikes } from "./hooks/useBlogLikes";
 import { blogReturnUrl, scrollIntoBlog } from "./lib/blog-scroll";
 import { startReveal } from "./lib/reveal";
@@ -66,6 +67,7 @@ function BlogPage() {
   const [savingLike, setSavingLike] = useState(false);
   const [likeSaveFailed, setLikeSaveFailed] = useState(false);
   const { likes, failed: likesFailed, setLiked } = useBlogLikes(Boolean(post));
+  const readers = useBlogReads(post?.slug);
   const postLikes = post && likes[post.slug];
   const likeStatus = likesFailed
     ? "Likes unavailable"
@@ -99,6 +101,7 @@ function BlogPage() {
       backHref={backHref}
       backLabel={backLabel}
       current="blogs"
+      footer={post ? "Thanks for reading." : undefined}
       accent={editorial?.accent}
       layout={post ? "reader" : editorial?.layout}
     >
@@ -111,6 +114,7 @@ function BlogPage() {
           likeButton={likeButton}
           likeStatus={likeStatus}
           onJump={jumpToHeading}
+          readers={readers}
         />
       ) : (
         <BlogSection showViewAll={false} />

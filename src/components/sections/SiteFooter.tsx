@@ -5,6 +5,8 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { MenuClock } from "../MenuClock";
 import { SocialIcon } from "../ui/SocialIcon";
 import { PixelCity } from "./PixelCity";
+// For --silver, the heading's brushed fill (pages without the quote need it).
+import "../../styles/quote-designs.css";
 import "../../styles/site-footer.css";
 
 const pages = [
@@ -21,7 +23,17 @@ const pages = [
  * line lets go of the dock and settles along the bottom edge of the screen
  * (`data-end` on <html>, see dock-nav.css and site-footer.css).
  */
-export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
+export function SiteFooter({
+  onOpenResume,
+  base = "",
+  title = "Open to work worth doing.",
+}: {
+  onOpenResume: () => void;
+  /** Where the section links point: "" on the home page, "/" elsewhere. */
+  base?: string;
+  /** The line over the links; blog posts thank the reader instead. */
+  title?: string;
+}) {
   const edge = useRef<HTMLDivElement>(null);
   const phone = useMediaQuery("(max-width: 767px)");
 
@@ -47,7 +59,7 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
           {label === "Blogs" && (
             <span className="sf-break" aria-hidden="true" />
           )}
-          <a href={href}>{label}</a>
+          <a href={href.startsWith("#") ? base + href : href}>{label}</a>
         </Fragment>
       ))}
       <a
@@ -97,7 +109,7 @@ export function SiteFooter({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <div className="sf">
       <div className="sf-inner">
-        <h3>Open to work worth doing.</h3>
+        <h3>{title}</h3>
         {links}
         <div className="sf-social-row">{socialsEl}</div>
         <PixelCity

@@ -5,6 +5,7 @@ import { CommandMenu } from "./CommandMenu";
 import { DockNav } from "./DockNav";
 import { Icon } from "./ui/Icon";
 import { LiveClock } from "./ui/LiveClock";
+import { SiteFooter } from "./sections/SiteFooter";
 import { transitionTheme } from "../lib/theme-transition";
 import "../styles/shadcn.css";
 import "../styles/global.css";
@@ -27,6 +28,7 @@ export function PortfolioSubpage({
   accent,
   layout,
   current,
+  footer,
   children,
 }: {
   label: ReactNode;
@@ -36,6 +38,9 @@ export function PortfolioSubpage({
   layout?: string;
   /** The home-page section this page belongs to, shown current in the bar. */
   current?: string;
+  /** Ends the page with the home page's footer (the pixel city), with this
+   * line over its links. */
+  footer?: string;
   children: ReactNode;
 }) {
   const [commandsOpen, setCommandsOpen] = useState(false);
@@ -136,6 +141,13 @@ export function PortfolioSubpage({
 
         {children}
       </main>
+      {footer && (
+        <SiteFooter
+          onOpenResume={() => setResumeOpen(true)}
+          base="/"
+          title={footer}
+        />
+      )}
       <DockNav
         light={light}
         onToggleTheme={toggleTheme}

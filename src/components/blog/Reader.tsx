@@ -1,5 +1,5 @@
 import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Eye } from "lucide-react";
 import { MadlyCard } from "./MadlyCard";
 import { blogEditorial } from "../../data/blog-editorial";
 import { blogs, profile } from "../../data/portfolio";
@@ -252,6 +252,7 @@ export function Reader({
   likeButton,
   likeStatus,
   onJump,
+  readers,
 }: {
   post: Post;
   editorial?: Editorial;
@@ -260,6 +261,8 @@ export function Reader({
   likeButton: ReactNode;
   likeStatus: string;
   onJump: (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
+  /** How many people have read this post, once known. */
+  readers?: number;
 }) {
   const [outlineOpen, setOutlineOpen] = useState(false);
   const active = useActiveSection(headings);
@@ -295,12 +298,13 @@ export function Reader({
             </div>
           </div>
           <time className="reader-date">{post.date}</time>
-          <div className="reader-like blog-like-action">
-            {likeButton}
-            <span className="blog-like-status" role="status">
-              {likeStatus}
-            </span>
-          </div>
+          {readers !== undefined && readers > 0 && (
+            <p className="reader-readers">
+              <Eye size={15} aria-hidden="true" />
+              Read by {readers.toLocaleString("en-US")}{" "}
+              {readers === 1 ? "person" : "people"}
+            </p>
+          )}
         </div>
         {editorial && (
           <figure className="reader-cover">
@@ -393,7 +397,7 @@ export function Reader({
         <div className="reader-foot-like blog-like-action">
           {likeButton}
           {likeStatus && (
-            <span className="blog-like-status" aria-hidden="true">
+            <span className="blog-like-status" role="status">
               {likeStatus}
             </span>
           )}

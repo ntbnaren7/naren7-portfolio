@@ -163,6 +163,31 @@
   white-space: nowrap;
 }
 
+/* How many people have read the post, on the right edge of the byline
+   (shown once the count arrives, rising in like the like count). The like
+   itself waits for the end of the post. */
+.reader .reader-readers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: blog-like-count-in 240ms ease-out both;
+}
+
+.reader-readers svg {
+  color: var(--subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-readers {
+    animation: none;
+  }
+}
+
 /* The framed square avatar with the silver bezel, as on the home hero. */
 .reader-avatar {
   flex: none;
@@ -212,12 +237,6 @@
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
-}
-
-.reader-like {
-  margin-left: auto;
-  justify-content: flex-end;
-  text-align: right;
 }
 
 .reader-cover {
@@ -1012,7 +1031,7 @@
   font-family: var(--serif);
   font-size: 24px;
   line-height: 1.15;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .reader-shelf-dek {
@@ -1196,6 +1215,17 @@
     grid-template-columns: 1fr;
   }
 
+  /* More air around the section titles between the stacked cards. */
+  .reader-shelf + .reader-shelf,
+  .reader-madly {
+    margin-top: 64px;
+  }
+
+  .reader-shelf h2,
+  .reader-madly h2 {
+    margin-bottom: 20px;
+  }
+
   .reader-shelf li:only-child a {
     display: flex;
   }
@@ -1216,6 +1246,11 @@
     font-size: 23px;
   }
 
+  /* Phones keep the tagline and drop the longer description. */
+  .reader-madly-text {
+    display: none;
+  }
+
   .reader-foot-ask {
     font-size: 26px;
   }
@@ -1226,6 +1261,17 @@
 
   .reader-date {
     padding-left: 14px;
+  }
+
+  /* No room on the line: the reads take their own row under the byline. */
+  .reader-byline {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .reader .reader-readers {
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
   .reader .reader-body :is(.essay-reddit, .essay-excerpt) {
@@ -1249,8 +1295,20 @@
     padding: 6px 16px 14px;
   }
 
+  /* Smaller tag pills on phones. */
+  .reader .reader-kicker {
+    gap: 5px;
+  }
+
+  .reader-tag {
+    height: 23px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  /* Sized so every current title fits in two lines on 375px-430px phones. */
   .reader .reader-title {
-    font-size: 44px;
+    font-size: 36px;
     line-height: 1.05;
   }
 
