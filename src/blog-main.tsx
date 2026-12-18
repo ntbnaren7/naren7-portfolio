@@ -5,11 +5,7 @@ import { PortfolioSubpage } from "./components/PortfolioSubpage";
 import { VercelTelemetry } from "./components/VercelTelemetry";
 import { BlogSection } from "./components/sections/BlogSection";
 import { BlogLikeButton } from "./components/ui/BlogLikeButton";
-import {
-  Reader,
-  prepareBody,
-  splitHeading,
-} from "./components/blog/Reader";
+import { Reader, prepareBody, splitHeading } from "./components/blog/Reader";
 import { blogEditorial } from "./data/blog-editorial";
 import { blogs, profile } from "./data/portfolio";
 import { useBlogLikes } from "./hooks/useBlogLikes";
@@ -99,16 +95,7 @@ function BlogPage() {
 
   return (
     <PortfolioSubpage
-      label={
-        post ? (
-          <>
-            <strong>Blog</strong>
-            <p>{slug}</p>
-          </>
-        ) : (
-          <h1>Blog</h1>
-        )
-      }
+      label={post ? <strong>All blogs</strong> : <h1>Blog</h1>}
       backHref={backHref}
       backLabel={backLabel}
       current="blogs"
