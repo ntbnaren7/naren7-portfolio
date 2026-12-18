@@ -116,6 +116,19 @@ const color = {
   quiet: "#71717a",
   blue: "#2b7ce2",
 };
+// Gmail on phones in dark mode inverts every colour, which would turn this
+// black card white and hide the white title image. Two fixes, after Rémi
+// Parmentier: a background painted as a one-colour gradient is never inverted
+// (keep), and text wrapped in a screen + difference blend pair comes back to
+// its own colour after Gmail inverts it (blend). The blend rules only match
+// inside Gmail (`u + .body`), and images stay outside blend wrappers, which
+// would invert them.
+const keep = (c) => `background-color:${c};background-image:linear-gradient(${c},${c});`;
+const blend = (inner) =>
+  `<div class="gs"><div class="gd">${inner}</div></div>`;
+const blendInline = (inner) =>
+  `<span class="gs" style="display:inline-block;"><span class="gd" style="display:inline-block;">${inner}</span></span>`;
+
 const links = {
   x: "https://x.com/ntbnaren7",
   github: "https://github.com/ntbnaren7",
@@ -138,7 +151,7 @@ function emailLayout({
   const header = cover
     ? `<a href="${escapeHtml(cover.href)}" style="text-decoration:none;"><img src="${escapeHtml(cover.src)}" width="560" alt="${escapeHtml(cover.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:17px 17px 0 0;background:#000;"></a>`
     : `<a href="${site}" style="text-decoration:none;"><img src="${site}/images/email/header-v4.jpg" width="560" alt="Naren" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:17px 17px 0 0;background:${color.card};"></a>`;
-  const name = `<td style="vertical-align:middle;font-family:${display};font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:${color.ink};">Naren</td>
+  const name = `<td style="vertical-align:middle;font-family:${display};font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:${color.ink};">${blend("Naren")}</td>
 <td style="padding-left:6px;vertical-align:middle;"><img src="${site}/images/email/verified.png" width="20" height="20" alt="Verified" style="display:block;width:20px;height:20px;border:0;"></td>`;
   const byline = cover
     ? `<tr><td class="px" style="padding:24px 36px 0;">
@@ -158,15 +171,18 @@ ${name}
 <title>${escapeHtml(siteName)}</title>
 <style>
 a{color:inherit}
+u + .body .gs{background:#000;mix-blend-mode:screen}
+u + .body .gd{background:#000;mix-blend-mode:difference}
 @media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.title{font-size:26px!important}}
 </style>
 </head>
-<body style="margin:0;padding:0;background:${color.page};">
+<body class="body" style="margin:0;padding:0;${keep(color.page)}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${color.page};">${escapeHtml(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.page}" style="background:${color.page};">
-<tr><td align="center" style="padding:32px 12px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.page}" style="${keep(color.page)}">
+<tr><td align="center" style="padding:32px 12px 24px;${keep(color.page)}">
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.card}" style="max-width:560px;background:${color.card};border:1px solid ${color.hairline};border-radius:18px;border-collapse:separate;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.hairline}" style="max-width:560px;${keep(color.hairline)}border-radius:18px;border-collapse:separate;"><tr><td style="padding:1px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.card}" style="${keep(color.card)}border-radius:17px;border-collapse:separate;">
 <tr><td style="padding:0;">
 ${header}
 </td></tr>
@@ -175,15 +191,16 @@ ${byline}
 ${content}
 </td></tr>
 </table>
+</td></tr></table>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
 <tr><td style="padding:22px 24px 0;font-family:${font};font-size:12px;line-height:1.7;color:${color.quiet};text-align:center;">
-<a href="${site}" style="color:${color.grey};text-decoration:none;">naren7.me</a>
+${blend(`<a href="${site}" style="color:${color.grey};text-decoration:none;">naren7.me</a>
 &nbsp;&middot;&nbsp;
 <a href="${links.x}" style="color:${color.grey};text-decoration:none;">X</a>
 &nbsp;&middot;&nbsp;
 <a href="${links.github}" style="color:${color.grey};text-decoration:none;">GitHub</a>
-<br>${footer}
+<br>${footer}`)}
 </td></tr>
 </table>
 
@@ -201,7 +218,7 @@ function emailTitle(inner) {
 function emailButton(href, label) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 0;"><tr>
 <td bgcolor="${color.blue}" style="border-radius:10px;background:${color.blue};background-image:linear-gradient(180deg,#55a0f2 0%,#2b7ce2 100%);">
-<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;font-family:${font};font-size:15px;font-weight:600;line-height:1;color:#ffffff;text-decoration:none;border-radius:10px;">${escapeHtml(label)} &rarr;</a>
+<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;font-family:${font};font-size:15px;font-weight:600;line-height:1;color:#ffffff;text-decoration:none;border-radius:10px;">${blendInline(`${escapeHtml(label)} &rarr;`)}</a>
 </td></tr></table>`;
 }
 
@@ -213,15 +230,17 @@ function latestCell(post, postUrl, siteUrl) {
     .map(escapeHtml)
     .join(" &middot; ");
   const cover = `${siteUrl}/images/blogs/${post.slug}/og.jpg`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#141416" style="margin:24px 0 0;background:#141416;border:1px solid ${color.hairline};border-radius:14px;border-collapse:separate;"><tr>
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.hairline}" style="margin:24px 0 0;${keep(color.hairline)}border-radius:14px;border-collapse:separate;"><tr><td style="padding:1px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#141416" style="${keep("#141416")}border-radius:13px;border-collapse:separate;"><tr>
 <td width="96" style="padding:10px 0 10px 10px;vertical-align:middle;"><a href="${escapeHtml(postUrl)}"><img src="${escapeHtml(cover)}" width="96" height="54" alt="" style="display:block;width:96px;height:54px;border:0;border-radius:8px;object-fit:cover;background:#000;"></a></td>
-<td style="padding:10px 14px;vertical-align:middle;font-family:${font};">
+<td style="padding:10px 14px;vertical-align:middle;font-family:${font};">${blend(`
 <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:${color.quiet};">Latest</div>
 <a href="${escapeHtml(postUrl)}" style="display:block;margin:3px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:${color.ink};text-decoration:none;">${escapeHtml(post.title)}</a>
-<div style="margin:3px 0 0;font-size:12px;color:${color.grey};">${meta}</div>
+<div style="margin:3px 0 0;font-size:12px;color:${color.grey};">${meta}</div>`)}
 </td>
-<td width="28" style="padding-right:14px;vertical-align:middle;font-size:15px;color:${color.grey};text-align:right;"><a href="${escapeHtml(postUrl)}" style="color:${color.grey};text-decoration:none;">&#8599;</a></td>
-</tr></table>`;
+<td width="28" style="padding-right:14px;vertical-align:middle;font-size:15px;color:${color.grey};text-align:right;"><a href="${escapeHtml(postUrl)}" style="color:${color.grey};text-decoration:none;">${blend("&#8599;")}</a></td>
+</tr></table>
+</td></tr></table>`;
 }
 
 const unsubscribeFooter = (unsubscribeUrl) =>
@@ -235,7 +254,7 @@ export function welcomeEmail({ unsubscribeUrl, siteUrl, latest }) {
     siteUrl,
     preheader: "Next time I publish a new blog, it lands right here.",
     content: `<h1 style="margin:0 0 14px;line-height:0;"><img src="${escapeHtml(siteUrl)}/images/email/title-youre-in.png" width="141" height="52" alt="You're in." style="display:block;width:141px;height:52px;border:0;font-family:${display};font-size:30px;font-weight:700;line-height:52px;color:#ffffff;"></h1>
-<p style="margin:0;">Thanks for subscribing. Next time I publish a new blog, it lands right here with a link to it. One email per blog, no newsletter, nothing else.</p>
+${blend(`<p style="margin:0;">Thanks for subscribing. Next time I publish a new blog, it lands right here with a link to it. One email per blog, no newsletter, nothing else.</p>`)}
 ${latest ? `${latestCell(latest, latestUrl, siteUrl)}\n${emailButton(latestUrl, "Read the latest blog")}` : emailButton(siteUrl, "Visit naren7.me")}`,
     footer: unsubscribeFooter(unsubscribeUrl),
   });
@@ -267,9 +286,9 @@ export function newPostEmail({
     cover: imageUrl
       ? { src: imageUrl, href: postUrl, alt: post.title }
       : null,
-    content: `<p style="margin:0 0 10px;font-family:${font};font-size:13px;font-weight:500;color:${color.grey};">New blog &middot; ${meta}</p>
+    content: `${blend(`<p style="margin:0 0 10px;font-family:${font};font-size:13px;font-weight:500;color:${color.grey};">New blog &middot; ${meta}</p>
 ${emailTitle(`<a href="${escapeHtml(postUrl)}" style="color:#ffffff;text-decoration:none;">${escapeHtml(post.title)}</a>`)}
-<p style="margin:0;font-size:16px;color:${color.body};">${escapeHtml(post.description)}</p>
+<p style="margin:0;font-size:16px;color:${color.body};">${escapeHtml(post.description)}</p>`)}
 ${emailButton(postUrl, "Read the blog")}`,
     footer: unsubscribeFooter(unsubscribeUrl),
   });
