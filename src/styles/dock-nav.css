@@ -1,24 +1,8 @@
-/* The bottom dock (`data-nav="dock"` on <html>): a low, wide capsule of
-   charcoal with a glowing line of the retro Apple screen's colours, holding round raised
-   buttons. The finish comes from small differences in brightness: every
-   surface takes its light from the variables below, so the dock, the buttons
-   and the divider always agree. In dock mode the menu bar is hidden. */
-.dock-nav {
-  display: none;
-}
-
-/* With the dock the page is a little narrower on laptops and desktops:
-   824px, halfway between the production site's 768px and the top bar's 880px
-   column. Phones use the full width (end of global.css). */
-@media (min-width: 768px) {
-  :root[data-nav="dock"] {
-    --column-width: min(824px, 100% - 64px);
-  }
-}
-
-:root[data-nav="dock"] .menu-bar {
-  display: none;
-}
+/* The bottom dock: a low, wide capsule of charcoal with a glowing line of
+   the retro Apple screen's colours, holding round raised buttons. The finish
+   comes from small differences in brightness: every surface takes its light
+   from the variables below, so the dock, the buttons and the divider always
+   agree. */
 
 /* One source of light. Dark by default, a light set for the light theme. */
 .dock-nav {
@@ -61,7 +45,7 @@
   --dock-star-fill: #f7f7f9;
 }
 
-:root[data-nav="dock"] .dock-nav {
+.dock-nav {
   position: fixed;
   z-index: 40;
   left: 50%;
@@ -105,12 +89,6 @@
 .dock-nav::after {
   transition: opacity 0.5s ease;
 }
-/* At the very bottom of the page the line moves to the screen's edge (see
-   SiteFooter). */
-:root[data-end="true"] .dock-nav::before,
-:root[data-end="true"] .dock-nav::after {
-  opacity: 0;
-}
 .dock-nav::before {
   bottom: -1px;
   height: 2px;
@@ -124,6 +102,12 @@
 }
 :root[data-theme="light"] .dock-nav::after {
   opacity: 0.5;
+}
+/* At the very bottom of the page the line moves to the screen's edge (see
+   SiteFooter), in either theme. */
+:root[data-end="true"] .dock-nav::before,
+:root[data-end="true"] .dock-nav::after {
+  opacity: 0;
 }
 
 /* The round, raised buttons. */
@@ -252,9 +236,6 @@
     --dock-gap: 6px;
     --btn-radius: 12px;
     --dock-radius: 19px;
-  }
-
-  :root[data-nav="dock"] .dock-nav {
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     max-width: calc(100vw - 20px);
   }

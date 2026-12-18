@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import "../styles/menu-bar.css";
+import { useMinuteClock } from "../../hooks/useMinuteClock";
 
 const dayFormat = new Intl.DateTimeFormat(undefined, {
   weekday: "short",
@@ -20,20 +19,10 @@ function menuDay(date: Date) {
 }
 
 /** The visitor's local date and time, updated on the minute. */
-export function MenuClock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    let timer: number;
-    const tick = () => {
-      setNow(new Date());
-      timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
-    };
-    timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50);
-    return () => window.clearTimeout(timer);
-  }, []);
-
+export function FooterClock() {
+  const now = useMinuteClock();
   return (
-    <time className="menu-bar-clock" dateTime={now.toISOString()}>
+    <time className="sf-clock" dateTime={now.toISOString()}>
       <span>{menuDay(now)}</span>
       <span>{timeFormat.format(now)}</span>
     </time>

@@ -200,6 +200,36 @@
     inset 0 -1px 0 rgb(0 0 0 / 45%),
     0 1px 0 rgb(0 0 0 / 60%);
 }
+/* On the white page the bezels are dark graphite, so the frame reads against
+   the screenshot and the page. */
+:root[data-theme="light"] .pj-mac:not(.gh-mac) .pj-mac-shot {
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 45%) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgb(255 255 255 / 25%) 100%
+    ),
+    conic-gradient(
+      from 200deg,
+      #b4b4bd,
+      #6e6e78 8%,
+      #a0a0aa 17%,
+      #5a5a64 28%,
+      #8e8e98 38%,
+      #8d9ab8 45%,
+      #b4b4bd 52%,
+      #62626c 64%,
+      #9a94b4 73%,
+      #767680 84%,
+      #b4b4bd
+    );
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 -1px 0 rgb(0 0 0 / 35%);
+}
 .pj-mac:not(.gh-mac) .pj-mac-shot::after {
   content: "";
   position: absolute;
@@ -294,6 +324,13 @@
 }
 .pj-mac .pj-hero-stack li {
   color: var(--brand, var(--win-ink));
+}
+/* Tool logos keep their own colour, but the bright ones (Supabase green,
+   React cyan) wash out on white, so the light theme deepens them a little. */
+:root[data-theme="light"] .pj-hero-stack li[style*="--brand"],
+:root[data-theme="light"] .pj-mac .pj-hero-stack li[style*="--brand"] {
+  color: color-mix(in srgb, var(--brand) 62%, #000);
+  border-color: color-mix(in srgb, var(--brand) 45%, #fff);
 }
 
 .pj-mac .pj-visit-solo {

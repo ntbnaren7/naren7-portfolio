@@ -2,8 +2,8 @@ import { Fragment, useEffect, useRef } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { socialOwner } from "../../data/socials";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { MenuClock } from "../MenuClock";
 import { SocialIcon } from "../ui/SocialIcon";
+import { FooterClock } from "./FooterClock";
 import { PixelCity } from "./PixelCity";
 // For --silver, the heading's brushed fill (pages without the quote need it).
 import "../../styles/quote.css";
@@ -18,8 +18,8 @@ const pages = [
 ] as const;
 
 /**
- * The desktop footer, below the quote: one line over the pixel city, then the
- * top bar's strip. When the page reaches its very bottom, the dock's retro
+ * The desktop footer, below the quote: one line over the pixel city, then a
+ * strip with the copyright and the visitor's time. When the page reaches its very bottom, the dock's retro
  * line lets go of the dock and settles along the bottom edge of the screen
  * (`data-end` on <html>, see dock-nav.css and site-footer.css).
  */
@@ -100,9 +100,9 @@ export function SiteFooter({
     </div>
   );
   const bar = (
-    <div className="menu-bar sf-bar">
+    <div className="sf-bar">
       <span>© {new Date().getFullYear()} Naren A</span>
-      <MenuClock />
+      <FooterClock />
     </div>
   );
 

@@ -200,6 +200,10 @@
   transform-origin: 14px 14px;
   transition: transform 0.25s ease;
 }
+/* The arrow is white in the light theme too. */
+:root[data-theme="light"] .xp-arrow-glyph path {
+  stroke: #fff;
+}
 .xp-arrow:hover svg {
   filter: brightness(1.1) drop-shadow(0 1px 3px rgb(0 0 0 / 35%))
     drop-shadow(0 0 8px rgb(255 160 70 / 50%));
@@ -434,6 +438,11 @@
   width: 17px;
   height: 17px;
   color: var(--brand, currentColor);
+}
+/* Bright logos (Supabase green, React cyan) wash out on white, so the light
+   theme deepens them a little. */
+:root[data-theme="light"] .xp-stack svg {
+  color: color-mix(in srgb, var(--brand, #555) 68%, #000);
 }
 
 .xp-win-foot {

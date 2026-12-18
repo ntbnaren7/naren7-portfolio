@@ -60,7 +60,6 @@ export function App() {
         <InsightsSection />
         <footer>
           <QuoteSection />
-          <div className="footer-dots"></div>
         </footer>
       </main>
       <SiteFooter onOpenResume={openResume} />

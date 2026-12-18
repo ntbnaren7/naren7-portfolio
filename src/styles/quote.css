@@ -55,13 +55,14 @@
     #d63bf0
   );
 }
+/* On the white page the silver is brushed graphite: silver is too pale. */
 :root[data-theme="light"] {
   --silver: linear-gradient(
     180deg,
-    #8d8d96 0%,
-    #3c3c44 40%,
-    #a9a9b3 60%,
-    #2c2c33 100%
+    #55555e 0%,
+    #17171b 40%,
+    #6a6a74 60%,
+    #0d0d11 100%
   );
 }
 .qd blockquote p {

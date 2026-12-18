@@ -76,8 +76,17 @@
     transform 0.25s ease,
     background 0.25s ease;
 }
-/* The archive's tiles are white in the light theme; the home page's use the
-   silver of light.css. */
+/* In the light theme the tiles are a cool grey face with a hairline edge and
+   a soft drop, so they read as objects on the page; the archive's are
+   white. */
+:root[data-theme="light"] .hk-tile {
+  background: linear-gradient(160deg, #f4f5f8, #e9eaf0);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(0 0 0 / 11%),
+    0 8px 18px -10px rgb(0 0 0 / 28%),
+    0 1px 2px rgb(0 0 0 / 8%);
+}
 :root[data-theme="light"] .hackathons-archive .hk-tile {
   background: linear-gradient(160deg, #fff, #f0f0f3);
   box-shadow:
@@ -90,6 +99,9 @@ button.hk-tile {
 button.hk-tile:hover,
 button.hk-tile:focus-visible {
   transform: translateY(-3px);
+}
+:root[data-theme="light"] button.hk-tile:hover {
+  background: linear-gradient(160deg, #f8f9fb, #eeeff4);
 }
 button.hk-tile:focus-visible {
   outline: 2px solid var(--glow);
@@ -374,6 +386,44 @@ button.hk-tile:focus-visible {
   --m5: #f896b6;
   --m-ring: #8a1f45;
   --m-ink: #000;
+}
+/* In the light theme the tags are soft tinted pills with deep, readable ink,
+   no metal. */
+:root[data-theme="light"] .hk-tile-chip[data-kind] {
+  background: var(--lt-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--lt-ring),
+    0 1px 1px rgb(0 0 0 / 6%);
+  color: var(--lt-ink);
+  text-shadow: none;
+}
+:root[data-theme="light"] .hk-tile-chip[data-kind]::after {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 255 255 / 60%) 50%,
+    transparent 70%
+  );
+}
+:root[data-theme="light"] .hk-tile-chip[data-kind="win"] {
+  --lt-bg: linear-gradient(180deg, #fff1c2, #ffe18a);
+  --lt-ring: rgb(176 120 0 / 38%);
+  --lt-ink: #7a4d00;
+}
+:root[data-theme="light"] .hk-tile-chip[data-kind="runner-up"] {
+  --lt-bg: linear-gradient(180deg, #f0f2f6, #dfe3ea);
+  --lt-ring: rgb(70 78 96 / 32%);
+  --lt-ink: #3d4556;
+}
+:root[data-theme="light"] .hk-tile-chip[data-kind="top"] {
+  --lt-bg: linear-gradient(180deg, #def7ea, #bfeed6);
+  --lt-ring: rgb(12 120 80 / 34%);
+  --lt-ink: #0a6644;
+}
+:root[data-theme="light"] .hk-tile-chip[data-kind="finalist"] {
+  --lt-bg: linear-gradient(180deg, #ffe4ec, #ffcddb);
+  --lt-ring: rgb(190 30 80 / 32%);
+  --lt-ink: #a2133f;
 }
 
 /* ---------- Phones (below 768px) ---------- */

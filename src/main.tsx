@@ -1,5 +1,5 @@
 // Page-wide styles load first, so every section's stylesheet comes after
-// them; the light theme's overrides load last.
+// them.
 import "./styles/shadcn.css";
 import "./styles/global.css";
 import { StrictMode } from "react";
@@ -14,7 +14,6 @@ import {
   returnSection,
 } from "./lib/home-return";
 import { startReveal } from "./lib/reveal";
-import "./styles/light.css";
 
 const root = createRoot(document.getElementById("root")!);
 const render = () =>

@@ -2,7 +2,6 @@
   --blog-accent: #a9b8fb;
   --blog-scale: 1;
   --column-padding: calc(16px * var(--blog-scale));
-  --column-width: 100%;
   --rail-dot: transparent;
   --full-divider-rule:
     radial-gradient(
@@ -216,11 +215,10 @@
   }
 }
 
-/* Every subpage spans exactly what the home page does: the dock's 824px
-   column with 16px padding (dock-nav.css), however --blog-scale is set. */
+/* Every subpage spans exactly what the home page does: the same column
+   (layout.css) with 16px padding, however --blog-scale is set. */
 @media (min-width: 768px) {
   .blog-shell {
-    --column-width: min(824px, 100% - 64px);
     --column-padding: 16px;
     --rail-dot: var(--divider);
   }

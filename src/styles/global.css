@@ -512,13 +512,13 @@
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,
-  :root footer > :is(.quote, .qd) {
+  :root footer > .qd {
     position: relative;
     margin-top: 40px;
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section::before,
-  :root footer > :is(.quote, .qd)::before {
+  :root footer > .qd::before {
     content: "";
     display: block;
     position: absolute;

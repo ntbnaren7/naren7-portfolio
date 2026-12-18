@@ -1,7 +1,8 @@
 :root {
-  /* Fixed reading width (what a 1920px screen got from the old 40%), so
-     smaller laptops keep the same layout instead of squeezing it. */
-  --column-width: min(880px, 100% - 64px);
+  /* One fixed reading width on every laptop and desktop, the dock's width,
+     so smaller screens keep the same layout instead of squeezing it. Phones
+     use the full width (end of global.css). */
+  --column-width: min(824px, 100% - 64px);
   --edge-width: 3px;
 }
 .portfolio-shell {
@@ -177,66 +178,9 @@
   color: var(--body-text);
   font-weight: 500;
 }
-.quote {
-  margin-top: 8px;
-  padding: 24px 0 40px;
-  text-align: center;
-}
-.quote blockquote {
-  max-width: 400px;
-  margin: auto;
-  font-size: 16px;
-  font-style: italic;
-  font-synthesis: style;
-  font-weight: 500;
-  line-height: 1.625;
-  color: var(--muted);
-}
-.quote p {
-  margin-top: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: var(--quiet);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.quote p span {
-  width: 16px;
-  height: 1px;
-  background: var(--border);
-}
-.footer-dots {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 300px;
-  margin-inline: -16px;
-}
-.footer-dots::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    var(--border) 0.7px,
-    transparent 0.8px
-  );
-  background-size: 16px 16px;
-  mask-image: linear-gradient(to bottom, #0008, transparent);
-}
 @media (max-width: 767px) {
   :root {
-    --column-width: 100%;
     --rail-dot: transparent;
-  }
-  .portfolio-column::before,
-  .portfolio-column::after {
-    display: none;
   }
 }
 
@@ -291,11 +235,11 @@
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,
-  :root footer > :is(.quote, .qd) {
+  :root footer > .qd {
     margin-top: 48px;
   }
   :root :is(.me, .portfolio-section) + .portfolio-section::before,
-  :root footer > :is(.quote, .qd)::before {
+  :root footer > .qd::before {
     content: "";
     display: block;
     position: absolute;
@@ -326,12 +270,8 @@
     );
     pointer-events: none;
   }
-  :root footer > :is(.quote, .qd) {
+  :root footer > .qd {
     position: relative;
-  }
-  /* No dotted field under the footer either. */
-  .footer-dots::before {
-    display: none;
   }
 }
 

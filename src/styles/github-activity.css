@@ -1,0 +1,157 @@
+/* The GitHub activity section: the year of contributions as a grid of days,
+   in Apple blue shades, lighter for quiet days and deeper as a day gets
+   busier, under the same fine scan lines as the blue keys. */
+.activity-total {
+  font-size: 11px;
+  color: var(--muted);
+}
+.activity-calendar {
+  padding: 16px 0;
+}
+.calendar-months {
+  display: flex;
+  justify-content: space-between;
+  color: var(--subtle);
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+.calendar-grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.calendar-day {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 3px;
+  transition: transform 120ms ease;
+}
+.calendar-day:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: scale(1.2);
+}
+.calendar-day:focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: 1px;
+}
+.calendar-tooltip {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(236px, calc(100vw - 16px));
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+  font-size: 11px;
+  transform: translate(-50%, calc(-100% - 7px));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day {
+    transition: none;
+  }
+}
+.calendar-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.calendar-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.calendar-legend i {
+  position: relative;
+  overflow: hidden;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+/* Apple blue, pale to deep, on a cool grey for quiet days. */
+.level-0 {
+  background: rgb(255 255 255 / 7%);
+}
+.level-1 {
+  background: #cfe5ff;
+}
+.level-2 {
+  background: #8bc0ff;
+}
+.level-3 {
+  background: #3a8af0;
+}
+.level-4 {
+  background: #0f56c9;
+}
+:root[data-theme="light"] .level-0 {
+  background: #e4e7ee;
+}
+:root[data-theme="light"] .level-1 {
+  background: #bcd8ff;
+}
+:root[data-theme="light"] .level-2 {
+  background: #7db6fb;
+}
+
+/* Retro screen: the same pinstripe scanlines as the blue buttons, over every
+   square of the colour ramp, fainter on quiet days. */
+:is(.calendar-day, .calendar-legend i)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 22%) 0 1px,
+    rgb(0 0 0 / 14%) 1px 2px
+  );
+  pointer-events: none;
+}
+.level-0::before {
+  opacity: 0.35;
+}
+
+/* ---------- Phones (below 768px) ---------- */
+@media (max-width: 767px) {
+  /* ---------- GitHub: swipe through the year, newest first ---------- */
+  .calendar-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .calendar-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .calendar-months,
+  .calendar-grid {
+    min-width: 640px;
+  }
+
+  .activity-total {
+    max-width: 45%;
+    text-align: right;
+    font-size: 10px;
+  }
+
+  /* Activity total: drop the word "GitHub" beside the count on phones. */
+  .activity-total-long {
+    display: none;
+  }
+}

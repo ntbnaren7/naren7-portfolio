@@ -11,7 +11,7 @@ import { FaDiscord, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { profile } from "../../data/portfolio";
 import { socialOwner, socials, type SocialProfile } from "../../data/socials";
-import { useMinuteClock } from "./content";
+import { useMinuteClock } from "../../hooks/useMinuteClock";
 import { BookCallButton, ResumeButton } from "./ActionButtons";
 import { RenameRole } from "./RenameRole";
 import {
