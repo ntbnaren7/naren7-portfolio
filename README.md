@@ -13,8 +13,8 @@ some fun bits:
 - a light / dark theme that crossfades smoothly
 - a ⌘K menu if you're a keyboard person
 - a completely different layout on phones, not just a squished desktop one
-- blog likes, backed by a tiny supabase table
-- blog email subscriptions through resend, with a confirm email so nobody gets added without saying yes
+- blog likes and a "read by" counter, backed by tiny supabase tables
+- blog email subscriptions through resend, with a welcome email and a one-click unsubscribe
 - a live github contributions calendar
 
 ## running it
@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-that gets you the site at `127.0.0.1:5173`. the `/api` stuff (likes and subscriptions) only runs under `vercel dev`, and it needs a few env vars:
+that gets you the site at `127.0.0.1:5173`. the `/api` stuff (likes, reads and subscriptions) only runs under `vercel dev`, and it needs a few env vars:
 
 - `BLOG_LIKES_DATABASE_URL` for supabase
 - `RESEND_API_KEY` for email

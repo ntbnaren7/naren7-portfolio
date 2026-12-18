@@ -1,6 +1,6 @@
 export type Skill = [name: string, icon?: string];
 
-export const skills: Skill[] = [
+const skills: Skill[] = [
   ["Python", "python"],
   ["TypeScript", "typescript"],
   ["JavaScript", "javascript"],

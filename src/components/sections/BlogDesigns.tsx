@@ -3,7 +3,7 @@ import { blogs as blogsData } from "../../data/portfolio";
 import type { blogs } from "../../data/portfolio";
 import "../../styles/blog-designs.css";
 
-export type Post = (typeof blogs)[number];
+type Post = (typeof blogs)[number];
 export type DesignProps = {
   posts: Post[];
   likes: Record<string, { count: number } | undefined>;
