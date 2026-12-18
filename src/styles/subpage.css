@@ -3,29 +3,29 @@
    home page. */
 
 /* The subpage shell (PortfolioSubpage): the same column as the home page.
-   --blog-scale tightens a post's spacing a little on wider phones. */
-.blog-shell {
-  --blog-scale: 1;
-  --column-padding: calc(16px * var(--blog-scale));
+   --subpage-scale tightens a post's spacing a little on wider phones. */
+.subpage {
+  --subpage-scale: 1;
+  --column-padding: calc(16px * var(--subpage-scale));
 }
-.blog-shell .blog-section {
+.subpage .blog-section {
   margin-top: 12px;
 }
 @media (min-width: 640px) {
-  .blog-shell {
-    --blog-scale: 0.9;
+  .subpage {
+    --subpage-scale: 0.9;
   }
 }
 /* Every subpage spans exactly what the home page does: the same column
-   (layout.css) with 16px padding, however --blog-scale is set. */
+   (layout.css) with 16px padding, however --subpage-scale is set. */
 @media (min-width: 768px) {
-  .blog-shell {
+  .subpage {
     --column-padding: 16px;
   }
 }
 
 /* Room for the floating dock under the last line of the page. */
-.blog-column {
+.subpage-column {
   min-height: 100vh;
   padding-bottom: 110px;
 }
@@ -89,23 +89,23 @@
    back arrow stays in reach while scrolling. On a post the page name beside
    it fades away once the page scrolls, so nothing floats over the text;
    Escape and this arrow are the only ways back. */
-.blog-column:has(> article, .hackathons-archive, .highlights-archive)
+.subpage-column:has(> article, .hackathons-archive, .highlights-archive)
   .sp-crumb {
   position: sticky;
   top: 0;
   z-index: 30;
   pointer-events: none;
 }
-.blog-column:has(> article, .hackathons-archive, .highlights-archive)
+.subpage-column:has(> article, .hackathons-archive, .highlights-archive)
   .sp-crumb
   a {
   pointer-events: auto;
 }
-.blog-column:has(.hackathons-archive, .highlights-archive) .sp-crumb {
+.subpage-column:has(.hackathons-archive, .highlights-archive) .sp-crumb {
   padding-top: calc(14px + env(safe-area-inset-top, 0px));
 }
 @supports (animation-timeline: scroll()) {
-  .blog-column:has(> article) .sp-crumb-label {
+  .subpage-column:has(> article) .sp-crumb-label {
     animation: sp-crumb-label-out linear both;
     animation-timeline: scroll(root);
     animation-range: 0 72px;
@@ -122,7 +122,7 @@
    line. Narrower windows have no room beside the page, so it stays put. */
 @media (min-width: 960px) {
   @supports (animation-timeline: scroll()) {
-    .blog-column:has(> article) .sp-crumb a {
+    .subpage-column:has(> article) .sp-crumb a {
       animation: sp-crumb-arrow-out linear both;
       animation-timeline: scroll(root);
       animation-range: 0 72px;
@@ -139,7 +139,7 @@
 @media (max-width: 767px) {
   /* Phones end the page at the last line; the hackathons archive keeps
      room for the dock (hackathons.css). */
-  .blog-column {
+  .subpage-column {
     padding-bottom: 0;
   }
 }

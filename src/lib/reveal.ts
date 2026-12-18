@@ -8,9 +8,9 @@
  * global.css hides the same list until each one is revealed; keep them in step. */
 const revealTargets = [
   "#top > :is(.me, .portfolio-section, footer)",
-  ".blog-column .section-heading",
-  ".blog-column :is(.hk-tile, .project-card, .highlight-card, .bd-toc > li)",
-  ".blog-column :is(.blog-post-header, .blog-post-body, .blog-post-footer)",
+  ".subpage-column .section-heading",
+  ".subpage-column :is(.hk-tile, .project-card, .highlight-card, .bd-toc > li)",
+  ".subpage-column :is(.reader-head, .reader-body, .reader-foot)",
 ].join(", ");
 
 const stepMs = 100;

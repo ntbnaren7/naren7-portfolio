@@ -576,7 +576,7 @@ button.hk-tile:focus-visible {
 
 @media (max-width: 767px) {
   /* Hackathons archive: enough room under the last card for the dock to rest. */
-  .portfolio-column.blog-column:has(.hackathons-archive) {
+  .portfolio-column.subpage-column:has(.hackathons-archive) {
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 }

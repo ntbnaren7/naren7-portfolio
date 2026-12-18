@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { PortfolioSubpage } from "./components/PortfolioSubpage";
 import { VercelTelemetry } from "./components/VercelTelemetry";
 import { BlogSection } from "./components/sections/BlogSection";
-import { BlogLikeButton } from "./components/ui/BlogLikeButton";
+import { BlogLikeButton } from "./components/blog/BlogLikeButton";
 import { Reader, prepareBody, splitHeading } from "./components/blog/Reader";
 import { blogEditorial } from "./data/blog-editorial";
 import { blogs, profile } from "./data/portfolio";

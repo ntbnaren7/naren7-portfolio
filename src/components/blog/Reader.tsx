@@ -287,7 +287,7 @@ export function Reader({
 
   return (
     <article className="reader">
-      <header className="blog-post-header reader-head">
+      <header className="reader-head">
         <p className="reader-kicker">
           {post.tags.map((tag) => (
             <span key={tag} className="reader-tag">
@@ -377,7 +377,7 @@ export function Reader({
 
         {/* Article fragments are checked-in markup from Naren's published posts. */}
         <div
-          className="blog-post-body reader-body"
+          className="reader-body"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       </div>
@@ -409,7 +409,7 @@ export function Reader({
         </section>
       )}
 
-      <footer className="blog-post-footer reader-foot">
+      <footer className="reader-foot">
         <p className="reader-foot-ask">Loved what you just read?</p>
         <div className="reader-foot-like blog-like-action">
           {likeButton}

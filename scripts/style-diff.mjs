@@ -8,6 +8,9 @@
 //   npm run style-diff -- HEAD~1             vs any commit, branch or tag
 //   npm run style-diff -- --widths=375,1280 --themes=dark --pages=home,blogs
 //   npm run style-diff -- --no-states        skip the dialogs (faster)
+//   npm run style-diff -- --ignore=--old-name,--new-name
+//                                            leave out properties, e.g. a
+//                                            renamed custom property
 //
 // It checks the other commit out into a temporary git worktree (sharing this
 // checkout's node_modules and local images), builds and serves each side, and
@@ -34,6 +37,7 @@ const ref = args.find((a) => !a.startsWith("--")) ?? "main";
 const widths = option("widths", "375,767,768,1280").split(",").map(Number);
 const themes = option("themes", "dark,light").split(",");
 const withStates = !args.includes("--no-states");
+const ignored = new Set(option("ignore", "").split(",").filter(Boolean));
 const chromePath =
   process.env.CHROME ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -332,6 +336,7 @@ function compare(before, after) {
     for (const property of properties) {
       // Chrome's default changes with phone emulation, not with the CSS.
       if (property === "-webkit-tap-highlight-color") continue;
+      if (ignored.has(property)) continue;
       const from = a[property] ?? before.common[property];
       const to = b[property] ?? after.common[property];
       if (from !== to) changes.push([name, property, from, to]);

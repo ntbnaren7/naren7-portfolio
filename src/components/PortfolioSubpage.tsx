@@ -64,11 +64,11 @@ export function PortfolioSubpage({
 
   return (
     <div
-      className="portfolio-shell blog-shell"
+      className="portfolio-shell subpage"
       data-accent={accent}
       data-layout={layout}
     >
-      <main className="portfolio-column blog-column">
+      <main className="portfolio-column subpage-column">
         <div className="sp-crumb">
           <a href={backHref} aria-label={backLabel} title={backLabel}>
             <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />

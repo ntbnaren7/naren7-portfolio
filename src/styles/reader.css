@@ -9,25 +9,25 @@
    lists, pictures and the embedded excerpts. The reader's rules below
    refine them. ---- */
 
-.blog-shell[data-accent="warm"] {
-  --blog-accent: #f5ac75;
+.subpage[data-accent="warm"] {
+  --post-accent: #f5ac75;
 }
 
-:root[data-theme="light"] .blog-shell {
-  --blog-accent: #3e549b;
+:root[data-theme="light"] .subpage {
+  --post-accent: #3e549b;
 }
 
-:root[data-theme="light"] .blog-shell[data-accent="warm"] {
-  --blog-accent: #8f4a21;
+:root[data-theme="light"] .subpage[data-accent="warm"] {
+  --post-accent: #8f4a21;
 }
 
-.blog-post-header,
-.blog-post-body {
-  padding-block: calc(28px * var(--blog-scale));
+.reader-head,
+.reader-body {
+  padding-block: calc(28px * var(--subpage-scale));
 }
 
-.blog-post-header p,
-.blog-post-body {
+.reader-head p,
+.reader-body {
   color: var(--body-text);
   font-size: 15px;
   line-height: 28px;
@@ -40,43 +40,43 @@
   background: var(--surface);
 }
 
-.blog-post-body :is(h2, h3) {
+.reader-body :is(h2, h3) {
   scroll-margin-top: 24px;
   line-height: 1.375;
   letter-spacing: -0.025em;
 }
 
-.blog-post-body h2:not(:first-child) {
+.reader-body h2:not(:first-child) {
   background: var(--dotted-rule) top / 100% 1px no-repeat;
 }
 
-.blog-post-body blockquote {
-  border-inline-start: 1px solid var(--blog-accent);
+.reader-body blockquote {
+  border-inline-start: 1px solid var(--post-accent);
   padding-inline-start: 20px;
   font-weight: 500;
 }
 
-.blog-post-body blockquote:has(strong) {
+.reader-body blockquote:has(strong) {
   padding-block: 8px;
   padding-inline-end: 12px;
-  background: color-mix(in srgb, var(--blog-accent) 8%, var(--surface));
+  background: color-mix(in srgb, var(--post-accent) 8%, var(--surface));
 }
 
-.blog-post-body ul {
+.reader-body ul {
   padding-inline-start: 20px;
   list-style: disc;
 }
 
-.blog-post-body li + li {
+.reader-body li + li {
   margin-top: 8px;
 }
 
-.blog-post-body em {
+.reader-body em {
   font-style: italic;
   font-synthesis: style;
 }
 
-.blog-post-body .blog-author-note {
+.reader-body .blog-author-note {
   padding-top: 16px;
   background: var(--dotted-rule) top / 100% 1px no-repeat;
   color: var(--muted);
@@ -94,7 +94,7 @@
 }
 
 @media (min-width: 560px) {
-  .blog-post-body .blog-compact-list {
+  .reader-body .blog-compact-list {
     columns: 2;
     column-gap: 32px;
   }
@@ -105,8 +105,8 @@
 }
 
 @media (min-width: 640px) {
-  .blog-post-header p,
-  .blog-post-body {
+  .reader-head p,
+  .reader-body {
     font-size: 16px;
   }
 }
@@ -125,13 +125,13 @@
   outline-offset: 3px;
 }
 
-.blog-post-body .essay-dialogue {
+.reader-body .essay-dialogue {
   border-inline-start: 2px solid var(--border);
   font-style: italic;
   font-synthesis: style;
 }
 
-.blog-post-body .essay-dialogue + .essay-dialogue {
+.reader-body .essay-dialogue + .essay-dialogue {
   margin-top: 4px;
 }
 
@@ -160,7 +160,7 @@
   font-weight: 700;
 }
 
-.blog-post-body .essay-reddit-preview {
+.reader-body .essay-reddit-preview {
   font-weight: 400;
 }
 
@@ -179,7 +179,7 @@
 }
 
 .essay-reddit-link:focus-visible {
-  outline: 2px solid var(--blog-accent);
+  outline: 2px solid var(--post-accent);
   outline-offset: 2px;
 }
 
@@ -218,8 +218,8 @@
   font-display: swap;
 }
 
-.blog-shell {
-  --blog-accent: #a9b8fb;
+.subpage {
+  --post-accent: #a9b8fb;
   --sf:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     system-ui, sans-serif;
@@ -266,14 +266,14 @@
 }
 
 /* The page's own header (back arrow and name) in SF Pro too. */
-.blog-shell[data-layout="reader"] .sp-crumb-label {
+.subpage[data-layout="reader"] .sp-crumb-label {
   font-family: var(--sf);
 }
 
 /* ---- Header: topics, title, subtitle, byline, cover --------------------- */
 
-.reader .blog-post-header,
-.reader .blog-post-body {
+.reader .reader-head,
+.reader .reader-body {
   padding-block: 0;
 }
 
