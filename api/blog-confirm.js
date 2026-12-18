@@ -78,7 +78,7 @@ export default {
         title: "Subscribed",
         heading: "You're in",
         message:
-          "The raven will find you whenever a new blog goes up. Every email has a one-click unsubscribe link.",
+          "You'll get an email whenever a new blog goes up. Every email has a one-click unsubscribe link.",
       });
     } catch (error) {
       console.error("Blog confirm failed", error?.code ?? error?.name);

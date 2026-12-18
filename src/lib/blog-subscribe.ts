@@ -3,7 +3,7 @@ import { timeoutSignal } from "./timeout-signal";
 export type SubscribeResult =
   // Subscribed straight away.
   | "subscribed"
-  // A confirmation email was sent; the address is added once it is confirmed.
+  // Old double opt-in reply: a confirmation email was sent.
   | "pending"
   // The subscription endpoint is not live yet.
   | "unavailable"
@@ -19,8 +19,8 @@ export function isValidEmail(email: string) {
 }
 
 /**
- * Sends a blog subscription request to `/api/blog-subscribe`, which emails a
- * confirmation link. "unavailable" covers the endpoint being missing or not
+ * Sends a blog subscription request to `/api/blog-subscribe`, which subscribes
+ * the address and emails a welcome. "unavailable" covers the endpoint being missing or not
  * configured (for example under `npm run dev`, which doesn't serve `/api`).
  *
  * `website` is a honeypot field that real visitors never see or fill in.

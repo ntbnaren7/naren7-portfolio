@@ -11,6 +11,7 @@
     "format": "prettier --write src index.html README.md package.json tsconfig.json",
     "notify": "node --env-file=.env.notify scripts/notify-subscribers.mjs",
     "og-cards": "node scripts/og-cards.mjs",
+    "email-preview": "node scripts/email-preview.mjs",
     "upload-assets": "node --env-file=.env.local scripts/upload-assets.mjs"
   },
   "dependencies": {
