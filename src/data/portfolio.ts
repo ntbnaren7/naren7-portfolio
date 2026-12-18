@@ -1,7 +1,7 @@
 export const profile = {
   avatar: "/images/profiles/naren-avatar.webp",
-  // The invite link to the Madly server. Empty hides the Join button's link.
-  madlyUrl: "",
+  // The invite link to the madly. Discord server (same as madly.ts).
+  madlyUrl: "https://discord.gg/GZuZFemMGC",
   bookingUrl: "https://calendly.com/a-naren1308",
   contactUrl: "mailto:community.naren1308@gmail.com",
   githubUrl: "https://github.com/ntbnaren7",
