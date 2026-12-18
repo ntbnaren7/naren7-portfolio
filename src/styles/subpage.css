@@ -73,3 +73,46 @@
     clip-path: inset(50%);
   }
 }
+
+/* Blog posts (all sizes): the back arrow stays in reach while reading, and
+   the page name beside it fades away once the page scrolls, so nothing
+   floats over the text. Escape and this arrow are the only ways back. */
+.blog-column:has(> article) .sp-crumb {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.blog-column:has(> article) .sp-crumb a {
+  pointer-events: auto;
+}
+@supports (animation-timeline: scroll()) {
+  .blog-column:has(> article) .sp-crumb-label {
+    animation: sp-crumb-label-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 72px;
+  }
+}
+@keyframes sp-crumb-label-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Wide windows: once the page scrolls, the arrow slides out past the page's
+   edge into the space beside it, so it never sits on the first letters of a
+   line. Narrower windows have no room beside the page, so it stays put. */
+@media (min-width: 960px) {
+  @supports (animation-timeline: scroll()) {
+    .blog-column:has(> article) .sp-crumb a {
+      animation: sp-crumb-arrow-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 72px;
+    }
+  }
+}
+@keyframes sp-crumb-arrow-out {
+  to {
+    translate: -62px 0;
+  }
+}

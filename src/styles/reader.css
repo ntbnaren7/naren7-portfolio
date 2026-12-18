@@ -1,0 +1,509 @@
+/* The blog reader (Reader.tsx), set as a book page: centred, ornaments
+ * between sections. Two typefaces only: Instrument Serif for the title,
+ * subtitle, section headings and pull quotes; SF Pro for the reading text and
+ * everything small. The page spans the same column as the home page; the title
+ * and cover use all of it, the text a centred 620px measure. The post bodies
+ * are never changed, only how they are set. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+.blog-shell {
+  --sf:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    system-ui, sans-serif;
+  --serif: "Instrument Serif", "New York", Georgia, serif;
+}
+
+.reader {
+  --measure: 620px;
+  --key: #2b7ce2;
+  --hair: color-mix(in srgb, var(--foreground) 14%, transparent);
+  position: relative;
+  padding-bottom: 32px;
+  font-family: var(--sf);
+}
+
+:root[data-theme="light"] .reader {
+  --key: #1f6ad8;
+}
+
+/* The page's own header (back arrow and name) in SF Pro too. */
+.blog-shell[data-layout="reader"] .sp-crumb-label {
+  font-family: var(--sf);
+}
+
+.blog-shell[data-layout="reader"] .blog-dot-banner {
+  height: clamp(56px, 9vh, 96px);
+}
+
+/* ---- Header: topics, title, subtitle, byline, cover --------------------- */
+
+.reader .blog-post-header,
+.reader .blog-post-body {
+  padding-block: 0;
+}
+
+.reader .reader-head {
+  padding-top: 64px;
+  text-align: center;
+}
+
+.reader .reader-kicker {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-family: var(--sf);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.reader .reader-title {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 66px;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.reader .reader-dek {
+  max-width: 600px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.reader-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  text-align: left;
+}
+
+/* The framed square avatar with the silver bezel, as on the home hero. */
+.reader-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 10px;
+  object-fit: cover;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%),
+      transparent 30%,
+      rgb(255 255 255 / 30%) 100%
+    ),
+    conic-gradient(
+      from 220deg,
+      #f5f5f8,
+      #8e8e98,
+      #fafafc,
+      #6a6a74,
+      #e9e9ee,
+      #f5f5f8
+    );
+}
+
+.reader-byline-text {
+  display: grid;
+  gap: 2px;
+}
+
+.reader-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.reader-seal {
+  width: 16px;
+  height: 16px;
+}
+
+.reader-when {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reader-like {
+  margin-left: 4px;
+}
+
+.reader-cover {
+  margin: 44px 0 0;
+}
+
+.reader-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--surface);
+  filter: grayscale(1);
+  transition: filter 430ms ease;
+}
+
+.reader-cover img:hover {
+  filter: grayscale(0);
+}
+
+/* ---- The text column ---------------------------------------------------- */
+
+.reader-main,
+.reader-resources,
+.reader .reader-foot {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.reader-main {
+  margin-top: 52px;
+}
+
+/* "On this page", folded away until asked for. */
+.reader-outline {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.reader-outline > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reader-outline > button:hover {
+  background: color-mix(in srgb, var(--foreground) 13%, transparent);
+}
+
+.reader-outline > button svg {
+  color: var(--muted);
+  transition: transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reader-outline > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.reader-outline-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 320ms ease;
+}
+
+.reader-outline > button[aria-expanded="true"] + .reader-outline-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.reader-outline-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reader-outline ol {
+  display: grid;
+  gap: 2px;
+  max-width: 560px;
+  margin: 12px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.reader-outline a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px 0;
+  color: var(--body-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.reader-outline a:hover,
+.reader-outline li[data-active] a {
+  color: var(--foreground);
+}
+
+.reader-toc-num {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-outline li[data-active] .reader-toc-num {
+  color: var(--key);
+}
+
+/* The post body. */
+.reader .reader-body {
+  color: var(--body-text);
+  font-size: 18px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.reader .reader-body > * + * {
+  margin-top: 1.1em;
+}
+
+/* Section headings: an ornament, the number, then the title, centred. */
+.reader .reader-body h2 {
+  margin-top: 2.4em;
+  padding-top: 0;
+  scroll-margin-top: 32px;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.reader .reader-body h2::before {
+  content: "· · ·";
+  display: block;
+  margin-bottom: 30px;
+  color: var(--subtle);
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.4em;
+}
+
+.reader .reader-body h2:first-child::before {
+  content: none;
+}
+
+.reader .reader-num {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader .reader-body h3 {
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+/* Pull quotes: large, centred, in Instrument Serif italic. */
+.reader .reader-body blockquote:has(strong) {
+  margin-block: 1.6em;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 32px;
+  font-style: italic;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.reader .reader-body blockquote:has(strong) strong {
+  font-weight: 400;
+}
+
+.reader .reader-body blockquote {
+  border-inline-start-color: var(--hair);
+}
+
+.reader .reader-body .essay-dialogue {
+  padding-inline-start: 0;
+  border: 0;
+}
+
+/* Lines of speech quoted in the running text. */
+.reader .reader-said {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.reader .reader-body .essay-citation {
+  color: var(--key);
+}
+
+/* Embeds (threads, Reddit posts, excerpts) read as quoted material. */
+.reader .reader-body :is(.essay-reddit, .essay-excerpt) {
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.reader .reader-body .essay-excerpt blockquote:has(strong) {
+  padding: 14px 16px 0;
+  font-family: var(--sf);
+  font-size: inherit;
+  font-style: normal;
+  line-height: inherit;
+  text-align: left;
+}
+
+.reader .reader-body .essay-excerpt blockquote:has(strong) strong {
+  font-weight: 600;
+}
+
+/* ---- After the text ------------------------------------------------------ */
+
+/* Further reading: a list of quiet cells. */
+.reader-resources {
+  margin-top: 56px;
+}
+
+.reader-resources h2 {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.reader-resources ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-resources a {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 14px 44px 14px 16px;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: background 180ms ease;
+}
+
+.reader-resources a:hover {
+  background: var(--surface-hover);
+}
+
+.reader-resources a svg {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--muted);
+}
+
+.reader-resource-source {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reader-resource-title {
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.reader-resource-text {
+  color: var(--body-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Sign-off: who wrote it and the like. */
+.reader .reader-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+.reader-signoff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-cover img,
+  .reader-outline > button svg,
+  .reader-outline-panel {
+    transition: none;
+  }
+}
+
+/* ---- Phones -------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .reader {
+    --measure: 100%;
+  }
+
+  .reader .reader-head {
+    padding-top: 36px;
+  }
+
+  .reader .reader-title {
+    font-size: 44px;
+    line-height: 1.05;
+  }
+
+  .reader .reader-dek {
+    font-size: 21px;
+  }
+
+  .reader .reader-body {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .reader .reader-body h2 {
+    font-size: 32px;
+  }
+
+  .reader .reader-body blockquote:has(strong) {
+    font-size: 27px;
+  }
+}

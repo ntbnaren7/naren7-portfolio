@@ -29,7 +29,7 @@ This is not an SPA. Each route is a separate HTML entry with its own React root:
 
 Every HTML entry must be listed in `rollupOptions.input` in `vite.config.ts`, or it won't be built. **Adding a blog post** therefore requires: an entry in `src/data/blog-posts.json`, a body at `src/data/blogs/<slug>.html`, a `blogs/<slug>/index.html` shell, and a new line in `vite.config.ts`. Optional per-post extras go in `src/data/blog-editorial.ts`, and images in `public/images/blogs/<slug>/`. The site lives at `https://naren7.me` (www redirects to the apex in Vercel's domain settings), so a new post also needs its `<url>` in `public/sitemap.xml`, and its shell needs the canonical/Open Graph/Twitter tags copied from an existing post. Link previews use a designed 1200×630 card: with `npm run dev` running, `npm run og-cards -- <slug>` renders `og-card.jpg` from the post's `cover.webp` (`npm run og-cards` redoes every card, including the home and archive ones in `public/images/og/`). The plain `og.jpg` crop is still used as the hero image in subscription emails.
 
-`blog-main.tsx` works out which post to show from `window.location.pathname`. It loads post bodies as raw HTML through `import.meta.glob` and builds the table of contents from `h2[id]` elements in that HTML.
+`blog-main.tsx` works out which post to show from `window.location.pathname`. It loads post bodies as raw HTML through `import.meta.glob` and builds the table of contents from `h2[id]` elements in that HTML. A post is drawn by `src/components/blog/Reader.tsx` (styles in `src/styles/reader.css`) as a book page: a centred Instrument Serif title over the cover, the text in SF Pro in a centred 620px column, `· · ·` ornaments between sections and pull quotes in Instrument Serif italic. Those are the only two typefaces on the page. `prepareBody` sets each heading's `01.` in its own span and italicizes speech quoted in the running text without changing a word; post bodies are never edited for layout. On a post, Escape and the sticky back arrow are the only ways back (`subpage.css`).
 
 ### Subpages reuse sections
 
@@ -72,7 +72,7 @@ After publishing a post and deploying it, run `npm run notify -- <slug> --test <
 
 ### Styling
 
-Styling is mostly hand-written CSS in `src/styles/`, imported by components and entry files. Tailwind v4 (via `@tailwindcss/vite`) and shadcn theme mappings live in `shadcn.css`, and the base reset sits in a layer so utilities can override it. The layout is desktop-first: a centered column of `--column-width: min(880px, 100% - 64px)` (`layout.css`, mirrored in `blog.css`), so every laptop and desktop gets the same 880px layout instead of a share of the window.
+Styling is mostly hand-written CSS in `src/styles/`, imported by components and entry files. Tailwind v4 (via `@tailwindcss/vite`) and shadcn theme mappings live in `shadcn.css`, and the base reset sits in a layer so utilities can override it. The layout is desktop-first: a centered column of `--column-width: min(824px, 100% - 64px)` with 16px padding (the dock's width, set in `dock-nav.css` and matched in `blog.css`; `layout.css` still holds the older 880px default), so the home page and every subpage span exactly the same width on every laptop and desktop.
 
 On desktop the column is a solid panel in the page colour that fades softly into a "desk" around it (`--panel-fade` over `--desk`, the body background). Its side edges are invisible except for a reflection that slides down them as you scroll (`--edge-glint`), and engraved seams between sections (end of `layout.css`).
 

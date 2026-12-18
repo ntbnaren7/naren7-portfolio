@@ -69,35 +69,19 @@ export function PortfolioSubpage({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Escape, or a click on the desk beside the page, goes back to where the
-  // visitor came from (the same place as the back button).
+  // Escape goes back to where the visitor came from, the same place as the
+  // back button. Those are the only two ways out of a subpage.
   useEffect(() => {
-    const leave = () => window.location.assign(backHref);
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
       if (commandsOpen || resumeOpen) return;
       if (document.querySelector('[role="dialog"], dialog[open]')) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable]")) return;
-      leave();
-    };
-    const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || window.innerWidth < 768) return;
-      const target = event.target as HTMLElement | null;
-      if (!target) return;
-      if (
-        target.closest(".blog-column, .dock-nav, [role='dialog'], dialog") ||
-        document.querySelector('[role="dialog"], dialog[open]')
-      )
-        return;
-      leave();
+      window.location.assign(backHref);
     };
     window.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [backHref, commandsOpen, resumeOpen]);
 
   const toggleTheme = () => {
