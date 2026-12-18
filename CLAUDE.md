@@ -9,7 +9,9 @@ See `AGENTS.md` for repository conventions (coding style, commit format, verific
 - `npm run dev` — Vite dev server on `127.0.0.1` (frontend only; `/api/*` is not served).
 - `vercel dev` — frontend plus the `api/` Vercel function together (needed to exercise blog likes locally).
 - `npm run typecheck` — `tsc -b` with strict settings, including `noUnusedLocals`/`noUnusedParameters`.
-- `npm run build` — typecheck, then build all pages into `dist/`. This is the only automated check; there is no test runner or linter.
+- `npm run build` — typecheck, lint the CSS, then build all pages into `dist/`. There is no test runner.
+- `npm run lint:css` — Stylelint (`stylelint.config.mjs`: duplicates, typos, unknown names, empty rules, animations with no keyframes) plus `scripts/unused-css.mjs`, which fails on any class a stylesheet styles but no component, HTML shell, post body or script uses. A class built from a template string (`status-${status}`) counts every class with that prefix as used; classes a library adds itself go in its `fromLibraries` list.
+- `npm run style-diff` — draws every page from your working copy and from `main` (or `-- <ref>`) in headless Chrome and lists each element whose computed style differs: all pages, widths 375/767/768/1280, both themes, and the home page with each dialog open (`--widths=`, `--themes=`, `--pages=`, `--no-states` narrow it). It takes a few minutes and exits 1 on any difference. Run it after any CSS change meant to change nothing (a refactor, a move, a cleanup), and read its list after a visual change to see exactly what moved. Needs Google Chrome; images come from your local `public/images/`.
 - `npm run format` — Prettier over `src/` and root files.
 - Add shadcn components with `npx shadcn@latest add <component-or-registry-url>` (config in `components.json`, aliases under `@/`).
 

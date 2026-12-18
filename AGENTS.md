@@ -11,7 +11,9 @@ Edit portfolio content in `src/data/`, including `portfolio.ts`, `socials.ts`, a
 - `npm ci` installs dependencies from `package-lock.json`.
 - `npm run dev` starts the local Vite server on `127.0.0.1` with hot reload.
 - `npm run typecheck` runs the strict TypeScript checks.
-- `npm run build` checks TypeScript and builds the static site into `dist/`.
+- `npm run build` checks TypeScript, lints the CSS and builds the static site into `dist/`.
+- `npm run lint:css` runs Stylelint and fails on any class no markup uses.
+- `npm run style-diff` compares every page's computed styles with `main` (or `-- <ref>`) in headless Chrome.
 - `npm run preview` serves the built site locally.
 - `npm run format` runs Prettier over `src/` and the root files listed in `package.json`.
 - `npm run upload-assets` uploads new or changed files in `public/images/` and `public/resume/` to Vercel Blob (`-- --check` lists them without uploading).
@@ -28,7 +30,7 @@ Use two-space indentation, double quotes, and semicolons in TypeScript. Follow e
 
 ## Testing
 
-The repository has no automated test runner or coverage target. Run `npm run build` before opening a pull request, and `npm run upload-assets -- --check` if any images changed (it should report 0 to upload). For UI changes, check the affected flow in both themes and at desktop and narrow viewport widths. For interactive changes, exercise keyboard navigation and check reduced-motion behavior where relevant.
+The repository has no automated test runner or coverage target. Run `npm run build` before opening a pull request (it includes the CSS lint), `npm run style-diff` after any CSS change that should look the same (it should report no differences), and `npm run upload-assets -- --check` if any images changed (it should report 0 to upload). For UI changes, check the affected flow in both themes and at desktop and narrow viewport widths. For interactive changes, exercise keyboard navigation and check reduced-motion behavior where relevant.
 
 ## Commits and Pull Requests
 

@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run lint:css && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b",
+    "lint:css": "stylelint \"src/**/*.css\" && node scripts/unused-css.mjs",
+    "style-diff": "node scripts/style-diff.mjs",
     "format": "prettier --write src index.html README.md package.json tsconfig.json",
     "notify": "node --env-file=.env.notify scripts/notify-subscribers.mjs",
     "og-cards": "node scripts/og-cards.mjs",
@@ -31,6 +33,7 @@
     "@types/react-dom": "^19.2.0",
     "@vercel/blob": "^2.9.0",
     "prettier": "3.9.10",
+    "stylelint": "^16.26.1",
     "typescript": "~5.9.3",
     "vite": "^7.2.2"
   }

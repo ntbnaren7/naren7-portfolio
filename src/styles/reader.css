@@ -372,7 +372,13 @@
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  animation: blog-like-count-in 240ms ease-out both;
+  animation: reader-readers-in 240ms ease-out both;
+}
+@keyframes reader-readers-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 
 .reader-readers svg {
@@ -826,8 +832,7 @@
   display: grid;
   grid-template-columns: 34px auto;
   justify-content: start;
-  column-gap: 12px;
-  row-gap: 0;
+  gap: 0 12px;
   color: var(--subtle);
   font-size: 12px;
   line-height: 17px;
