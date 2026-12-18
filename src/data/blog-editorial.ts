@@ -11,6 +11,8 @@ type BlogEditorial = {
   cover: string;
   coverAlt: string;
   resources: BlogResource[];
+  /** Phrases drawn over with the blue hand-drawn underline, as written. */
+  underline?: string[];
 };
 
 export const blogEditorial: Record<string, BlogEditorial> = {
@@ -21,6 +23,7 @@ export const blogEditorial: Record<string, BlogEditorial> = {
     coverAlt:
       "A student in a dim corridor looks into a warmly lit room where young builders are gathered.",
     resources: [],
+    underline: ["matters to you", "fight for it"],
   },
   "why-gemini-never-feels-as-good-as-claude-to-me": {
     accent: "cool",

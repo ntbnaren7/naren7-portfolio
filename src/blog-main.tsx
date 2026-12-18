@@ -33,7 +33,7 @@ const headings = body
 const readerHeadings = headings.map((heading) =>
   splitHeading(heading.id, heading.textContent ?? ""),
 );
-const readerBody = body ? prepareBody(body) : "";
+const readerBody = body ? prepareBody(body, editorial?.underline) : "";
 
 const referrer = document.referrer ? new URL(document.referrer) : undefined;
 const localReferrer =

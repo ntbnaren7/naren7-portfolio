@@ -104,7 +104,7 @@ export function splitHeading(id: string, text: string): ReaderHeading {
 /** Prepares a post body for the reader without changing a word: each
  * section heading's "01." gets its own span, and lines of speech quoted in
  * the running text ("Okay, I think I'm someone.") are set in italics. */
-export function prepareBody(html: string) {
+export function prepareBody(html: string, underline: string[] = []) {
   const numbered = html.replace(
     /(<h2\b[^>]*>)\s*(\d+\.)\s*/g,
     '$1<span class="reader-num">$2</span> ',
@@ -136,6 +136,23 @@ export function prepareBody(html: string) {
       }
       parts.append(value.slice(last));
       text.replaceWith(parts);
+    }
+  }
+  // Phrases the post wants drawn over in blue, wrapped where they appear.
+  for (const phrase of underline) {
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode as Text;
+      const at = (text.nodeValue ?? "").indexOf(phrase);
+      if (at < 0) continue;
+      const mark = doc.createElement("span");
+      mark.className = "reader-scribble";
+      text.splitText(at).splitText(phrase.length);
+      const target = text.nextSibling as Text;
+      target.replaceWith(mark);
+      mark.append(target);
+      // Carry on after the wrapped words, not inside them.
+      walker.currentNode = target;
     }
   }
   return doc.body.innerHTML;

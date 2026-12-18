@@ -32,11 +32,14 @@ export function returnSection() {
   return new URLSearchParams(location.search).get("return");
 }
 
-/** True when this load came from the browser's back or forward button. */
+/**
+ * True when this load came from the browser's back or forward button, or
+ * from a refresh: either way the page reopens where it was left.
+ */
 export function isHistoryLoad() {
   const navigation = performance.getEntriesByType("navigation")[0] as
     PerformanceNavigationTiming | undefined;
-  return navigation?.type === "back_forward";
+  return navigation?.type === "back_forward" || navigation?.type === "reload";
 }
 
 /**
