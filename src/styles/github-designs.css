@@ -1,58 +1,54 @@
 /* GitHub activity graph (desktop only): Apple blue shades. */
 /* Colour ramps on the usual squares: lighter for quiet days, deeper and richer
    as the day gets busier. */
-@media (min-width: 768px) {
-  :root {
-    --gr0: rgb(255 255 255 / 7%);
-  }
-  :root[data-theme="light"] {
-    --gr0: #ececf0;
-  }
-  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
-    border-radius: 3px;
-    opacity: 1;
-    box-shadow: none;
-  }
-  :root :is(.calendar-grid, .calendar-legend) .level-0 {
-    background: var(--gr0);
-    box-shadow: none;
-  }
+:root {
+  --gr0: rgb(255 255 255 / 7%);
+}
+:root[data-theme="light"] {
+  --gr0: #ececf0;
+}
+:root :is(.calendar-grid .calendar-day, .calendar-legend i) {
+  border-radius: 3px;
+  opacity: 1;
+  box-shadow: none;
+}
+:root :is(.calendar-grid, .calendar-legend) .level-0 {
+  background: var(--gr0);
+  box-shadow: none;
+}
 
-  /* Apple blue, pale to deep. */
-  :root :is(.calendar-grid, .calendar-legend) .level-1 {
-    background: #cfe5ff;
-  }
-  :root :is(.calendar-grid, .calendar-legend) .level-2 {
-    background: #8bc0ff;
-  }
-  :root :is(.calendar-grid, .calendar-legend) .level-3 {
-    background: #3a8af0;
-  }
-  :root :is(.calendar-grid, .calendar-legend) .level-4 {
-    background: #0f56c9;
-  }
+/* Apple blue, pale to deep. */
+:root :is(.calendar-grid, .calendar-legend) .level-1 {
+  background: #cfe5ff;
+}
+:root :is(.calendar-grid, .calendar-legend) .level-2 {
+  background: #8bc0ff;
+}
+:root :is(.calendar-grid, .calendar-legend) .level-3 {
+  background: #3a8af0;
+}
+:root :is(.calendar-grid, .calendar-legend) .level-4 {
+  background: #0f56c9;
 }
 
 /* Retro screen: the same pinstripe scanlines as the blue buttons, over every
    lit square of the colour ramp. */
-@media (min-width: 768px) {
-  :root :is(.calendar-grid .calendar-day, .calendar-legend i) {
-    position: relative;
-    overflow: hidden;
-  }
-  :root :is(.calendar-day, .calendar-legend i)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgb(255 255 255 / 22%) 0 1px,
-      rgb(0 0 0 / 14%) 1px 2px
-    );
-    pointer-events: none;
-  }
-  :root :is(.calendar-grid, .calendar-legend) .level-0::before {
-    opacity: 0.35;
-  }
+:root :is(.calendar-grid .calendar-day, .calendar-legend i) {
+  position: relative;
+  overflow: hidden;
+}
+:root :is(.calendar-day, .calendar-legend i)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 22%) 0 1px,
+    rgb(0 0 0 / 14%) 1px 2px
+  );
+  pointer-events: none;
+}
+:root :is(.calendar-grid, .calendar-legend) .level-0::before {
+  opacity: 0.35;
 }

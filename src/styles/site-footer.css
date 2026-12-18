@@ -4,43 +4,40 @@
 }
 /* Its own hero, below the column: the column's edges and their moving glint
    end with the quote above, so the footer sits on the same desk without them. */
-@media (min-width: 768px) {
-  .sf {
-    position: relative;
-    display: block;
-    overflow-x: clip;
-    padding-top: 24px;
-  }
-  .sf::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: calc(50% - var(--column-width) / 2);
-    width: var(--column-width);
-    height: 2px;
-    background:
-      linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px
-        no-repeat,
-      linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
-        no-repeat;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 18%,
-      #000 82%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 18%,
-      #000 82%,
-      transparent
-    );
-  }
-  :root .footer-dots {
-    display: none;
-  }
+.sf {
+  position: relative;
+  display: block;
+  overflow-x: clip;
+  padding-top: 24px;
+}
+.sf::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--column-width) / 2);
+  width: var(--column-width);
+  height: 2px;
+  background:
+    linear-gradient(var(--seam-dark), var(--seam-dark)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--seam-light), var(--seam-light)) 0 100% / 100% 1px
+      no-repeat;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+}
+:root .footer-dots {
+  display: none;
 }
 /* The top bar's look, opening the page-ending hero: copyright and the time. */
 .sf-bar {
@@ -59,10 +56,8 @@
 .sf-bar .menu-bar-clock {
   margin-left: 0;
 }
-@media (min-width: 768px) {
-  .sf ~ .footer-dots {
-    display: none;
-  }
+.sf ~ .footer-dots {
+  display: none;
 }
 .sf-inner {
   width: var(--column-width);

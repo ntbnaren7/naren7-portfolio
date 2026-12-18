@@ -3,10 +3,8 @@
   display: none;
   margin-top: 24px;
 }
-@media (min-width: 768px) {
-  .insights-section {
-    display: block;
-  }
+.insights-section {
+  display: block;
 }
 .insights-section::before {
   content: "";

@@ -7,239 +7,237 @@
   display: none;
 }
 
-@media (min-width: 768px) {
-  /* With the dock the page is a little narrower: 824px, halfway between the
-     production site's 768px and the top bar's 880px column. */
-  :root[data-nav="dock"] {
-    --column-width: min(824px, 100% - 64px);
-  }
+/* With the dock the page is a little narrower: 824px, halfway between the
+   production site's 768px and the top bar's 880px column. */
+:root[data-nav="dock"] {
+  --column-width: min(824px, 100% - 64px);
+}
 
-  :root[data-nav="dock"] .menu-bar {
-    display: none;
-  }
+:root[data-nav="dock"] .menu-bar {
+  display: none;
+}
 
-  /* One source of light. Dark by default, a light set for the light theme. */
-  .dock-nav {
-    --dock-surface: #101012;
-    --dock-outline: rgb(0 0 0 / 55%);
-    --dock-edge: rgb(255 255 255 / 7%);
-    --dock-top-light: rgb(255 255 255 / 9%);
-    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 75%);
-    --btn-top: #303034;
-    --btn-bottom: #232326;
-    --btn-light: rgb(255 255 255 / 7%);
-    --btn-shadow: 0 5px 10px -4px rgb(0 0 0 / 70%);
-    --btn-hover-top: #3a3a3f;
-    --btn-hover-bottom: #2b2b2f;
-    --icon: #e8e5df;
-    --icon-hover: #fffdf8;
-    --dock-stroke: 1.9;
-    --dock-star-fill: #0d0d0f;
-    --dock-size: 42px;
-    --dock-gap: 8px;
-    /* Less round: a rounded rectangle, with the dock's corners concentric
-       to the buttons' (button radius + the 8px padding). */
-    --btn-radius: 13px;
-    --dock-radius: 21px;
-  }
-  :root[data-theme="light"] .dock-nav {
-    --dock-surface: #f1f1f3;
-    --dock-outline: rgb(0 0 0 / 10%);
-    --dock-edge: rgb(0 0 0 / 8%);
-    --dock-top-light: rgb(255 255 255 / 80%);
-    --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
-    --btn-top: #ffffff;
-    --btn-bottom: #e9e9ed;
-    --btn-light: rgb(255 255 255 / 90%);
-    --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
-    --btn-hover-top: #ffffff;
-    --btn-hover-bottom: #f1f1f4;
-    --icon: #3a3a3f;
-    --icon-hover: #111113;
-    --dock-star-fill: #f7f7f9;
-  }
+/* One source of light. Dark by default, a light set for the light theme. */
+.dock-nav {
+  --dock-surface: #101012;
+  --dock-outline: rgb(0 0 0 / 55%);
+  --dock-edge: rgb(255 255 255 / 7%);
+  --dock-top-light: rgb(255 255 255 / 9%);
+  --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 75%);
+  --btn-top: #303034;
+  --btn-bottom: #232326;
+  --btn-light: rgb(255 255 255 / 7%);
+  --btn-shadow: 0 5px 10px -4px rgb(0 0 0 / 70%);
+  --btn-hover-top: #3a3a3f;
+  --btn-hover-bottom: #2b2b2f;
+  --icon: #e8e5df;
+  --icon-hover: #fffdf8;
+  --dock-stroke: 1.9;
+  --dock-star-fill: #0d0d0f;
+  --dock-size: 42px;
+  --dock-gap: 8px;
+  /* Less round: a rounded rectangle, with the dock's corners concentric
+     to the buttons' (button radius + the 8px padding). */
+  --btn-radius: 13px;
+  --dock-radius: 21px;
+}
+:root[data-theme="light"] .dock-nav {
+  --dock-surface: #f1f1f3;
+  --dock-outline: rgb(0 0 0 / 10%);
+  --dock-edge: rgb(0 0 0 / 8%);
+  --dock-top-light: rgb(255 255 255 / 80%);
+  --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
+  --btn-top: #ffffff;
+  --btn-bottom: #e9e9ed;
+  --btn-light: rgb(255 255 255 / 90%);
+  --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
+  --btn-hover-top: #ffffff;
+  --btn-hover-bottom: #f1f1f4;
+  --icon: #3a3a3f;
+  --icon-hover: #111113;
+  --dock-star-fill: #f7f7f9;
+}
 
-  :root[data-nav="dock"] .dock-nav {
-    position: fixed;
-    z-index: 40;
-    left: 50%;
-    bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: var(--dock-gap);
-    padding: 8px;
-    border-radius: var(--dock-radius);
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 3%), transparent 45%),
-      var(--dock-surface);
-    box-shadow:
-      0 0 0 1px var(--dock-outline),
-      inset 0 0 0 1px var(--dock-edge),
-      inset 0 1px 0 var(--dock-top-light),
-      var(--dock-shadow);
-    color: var(--icon);
-    font-family:
-      -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
-      sans-serif;
-    transform: translateX(-50%);
-  }
+:root[data-nav="dock"] .dock-nav {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--dock-gap);
+  padding: 8px;
+  border-radius: var(--dock-radius);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 3%), transparent 45%),
+    var(--dock-surface);
+  box-shadow:
+    0 0 0 1px var(--dock-outline),
+    inset 0 0 0 1px var(--dock-edge),
+    inset 0 1px 0 var(--dock-top-light),
+    var(--dock-shadow);
+  color: var(--icon);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
+    sans-serif;
+  transform: translateX(-50%);
+}
 
-  /* One single horizontal line of the retro Apple rainbow along the dock's
-     foot only: brightest in the middle and dimming evenly towards both ends
-     until it fades into the dark, with a soft bloom spreading below it. The
-     rest of the dock stays plain black. */
-  .dock-nav::before,
-  .dock-nav::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    background: var(--crt-line);
-    -webkit-mask-image: var(--crt-peak);
-    mask-image: var(--crt-peak);
-    pointer-events: none;
-  }
-  .dock-nav::before,
-  .dock-nav::after {
-    transition: opacity 0.5s ease;
-  }
-  /* At the very bottom of the page the line moves to the screen's edge (see
-     SiteFooter). */
-  :root[data-end="true"] .dock-nav::before,
-  :root[data-end="true"] .dock-nav::after {
-    opacity: 0;
-  }
-  .dock-nav::before {
-    bottom: -1px;
-    height: 2px;
-  }
-  .dock-nav::after {
-    bottom: -3px;
-    height: 6px;
-    filter: blur(6px);
-    opacity: 0.8;
-    z-index: -1;
-  }
-  :root[data-theme="light"] .dock-nav::after {
-    opacity: 0.5;
-  }
+/* One single horizontal line of the retro Apple rainbow along the dock's
+   foot only: brightest in the middle and dimming evenly towards both ends
+   until it fades into the dark, with a soft bloom spreading below it. The
+   rest of the dock stays plain black. */
+.dock-nav::before,
+.dock-nav::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  background: var(--crt-line);
+  -webkit-mask-image: var(--crt-peak);
+  mask-image: var(--crt-peak);
+  pointer-events: none;
+}
+.dock-nav::before,
+.dock-nav::after {
+  transition: opacity 0.5s ease;
+}
+/* At the very bottom of the page the line moves to the screen's edge (see
+   SiteFooter). */
+:root[data-end="true"] .dock-nav::before,
+:root[data-end="true"] .dock-nav::after {
+  opacity: 0;
+}
+.dock-nav::before {
+  bottom: -1px;
+  height: 2px;
+}
+.dock-nav::after {
+  bottom: -3px;
+  height: 6px;
+  filter: blur(6px);
+  opacity: 0.8;
+  z-index: -1;
+}
+:root[data-theme="light"] .dock-nav::after {
+  opacity: 0.5;
+}
 
-  /* The round, raised buttons. */
+/* The round, raised buttons. */
+.dock-nav a,
+.dock-nav button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dock-size);
+  height: var(--dock-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--btn-radius);
+  background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--btn-light),
+    inset 0 -1px 0 rgb(0 0 0 / 28%),
+    inset 0 0 0 1px var(--dock-edge),
+    var(--btn-shadow);
+  color: var(--icon);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-nav .dock-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+/* Hover: a touch brighter and a hair higher. The current section is held
+   one step brighter, so you can see where you are. */
+.dock-nav a:hover,
+.dock-nav button:hover,
+.dock-nav a[aria-current="location"] {
+  background: linear-gradient(
+    180deg,
+    var(--btn-hover-top),
+    var(--btn-hover-bottom)
+  );
+  color: var(--icon-hover);
+}
+.dock-nav a:hover,
+.dock-nav button:hover {
+  transform: translateY(-1px);
+}
+.dock-nav a[aria-current="location"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset 0 0 0 1px rgb(255 255 255 / 16%),
+    var(--btn-shadow);
+}
+:root[data-theme="light"] .dock-nav a[aria-current="location"] {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(0 0 0 / 22%),
+    var(--btn-shadow);
+}
+.dock-nav a:active,
+.dock-nav button:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+.dock-nav a:focus-visible,
+.dock-nav button:focus-visible {
+  outline: 2px solid var(--icon-hover);
+  outline-offset: 2px;
+}
+
+/* The divider before the utilities, fading out towards both ends. */
+.dock-nav-divider {
+  width: 1px;
+  height: 26px;
+  margin: 0 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--icon) 38%, transparent) 30% 70%,
+    transparent
+  );
+}
+
+/* A name floats above whichever button is under the pointer. */
+.dock-nav [data-label]:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--dock-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--dock-edge),
+    0 8px 18px -8px rgb(0 0 0 / 60%);
+  color: var(--icon-hover);
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .dock-nav a,
   .dock-nav button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: var(--dock-size);
-    height: var(--dock-size);
-    padding: 0;
-    border: 0;
-    border-radius: var(--btn-radius);
-    background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
-    box-shadow:
-      inset 0 1px 0 var(--btn-light),
-      inset 0 -1px 0 rgb(0 0 0 / 28%),
-      inset 0 0 0 1px var(--dock-edge),
-      var(--btn-shadow);
-    color: var(--icon);
-    cursor: pointer;
-    transition:
-      transform 0.18s ease,
-      background 0.18s ease,
-      color 0.18s ease,
-      box-shadow 0.18s ease;
-    -webkit-tap-highlight-color: transparent;
+    transition: none;
   }
-  .dock-nav .dock-icon {
-    display: block;
-    width: 22px;
-    height: 22px;
-    pointer-events: none;
-  }
-
-  /* Hover: a touch brighter and a hair higher. The current section is held
-     one step brighter, so you can see where you are. */
   .dock-nav a:hover,
   .dock-nav button:hover,
-  .dock-nav a[aria-current="location"] {
-    background: linear-gradient(
-      180deg,
-      var(--btn-hover-top),
-      var(--btn-hover-bottom)
-    );
-    color: var(--icon-hover);
-  }
-  .dock-nav a:hover,
-  .dock-nav button:hover {
-    transform: translateY(-1px);
-  }
-  .dock-nav a[aria-current="location"] {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 14%),
-      inset 0 0 0 1px rgb(255 255 255 / 16%),
-      var(--btn-shadow);
-  }
-  :root[data-theme="light"] .dock-nav a[aria-current="location"] {
-    box-shadow:
-      inset 0 1px 0 #fff,
-      inset 0 0 0 1px rgb(0 0 0 / 22%),
-      var(--btn-shadow);
-  }
   .dock-nav a:active,
   .dock-nav button:active {
-    transform: scale(0.96);
-    transition-duration: 0.08s;
-  }
-  .dock-nav a:focus-visible,
-  .dock-nav button:focus-visible {
-    outline: 2px solid var(--icon-hover);
-    outline-offset: 2px;
-  }
-
-  /* The divider before the utilities, fading out towards both ends. */
-  .dock-nav-divider {
-    width: 1px;
-    height: 26px;
-    margin: 0 2px;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in srgb, var(--icon) 38%, transparent) 30% 70%,
-      transparent
-    );
-  }
-
-  /* A name floats above whichever button is under the pointer. */
-  .dock-nav [data-label]:hover::after {
-    content: attr(data-label);
-    position: absolute;
-    bottom: calc(100% + 14px);
-    left: 50%;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: var(--dock-surface);
-    box-shadow:
-      inset 0 0 0 1px var(--dock-edge),
-      0 8px 18px -8px rgb(0 0 0 / 60%);
-    color: var(--icon-hover);
-    font-size: 12px;
-    font-weight: 560;
-    line-height: 1;
-    white-space: nowrap;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .dock-nav a,
-    .dock-nav button {
-      transition: none;
-    }
-    .dock-nav a:hover,
-    .dock-nav button:hover,
-    .dock-nav a:active,
-    .dock-nav button:active {
-      transform: none;
-    }
+    transform: none;
   }
 }

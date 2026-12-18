@@ -12,7 +12,6 @@ import "../styles/global.css";
 import "../styles/blog.css";
 import "../styles/subpage.css";
 import "../styles/light.css";
-import "../styles/mobile-shared.css";
 import "../styles/mobile.css";
 
 const ResumeDialog = lazy(() =>

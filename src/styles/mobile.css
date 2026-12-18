@@ -665,23 +665,3 @@
     display: inline;
   }
 }
-
-/* The highlights archive on phones: one card per row across the column,
-   instead of the desktop's 12-column wall squeezed into a phone's width. */
-@media (max-width: 767px) {
-  :root .highlights-archive.hl-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0 24px;
-  }
-  :root .highlights-archive.hl-grid .highlight-card:nth-child(n) {
-    grid-column: 1 / -1;
-  }
-  :root .highlights-archive .highlight-image {
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-  :root .highlights-archive .highlight-caption {
-    min-height: 0;
-  }
-}
