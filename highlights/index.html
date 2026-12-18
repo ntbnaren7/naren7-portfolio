@@ -2,7 +2,27 @@
 <html lang="en" data-theme="dark" data-nav="dock">
   <head>
     <meta charset="UTF-8" />
-    <style>html{background:#000}html[data-theme="light"]{background:#fff}</style>
+    <!-- Hold the first paint until the page has rendered, so the page transition
+         fades in a finished page rather than an empty one. -->
+    <link rel="expect" href="#app-ready" blocking="render" />
+    <script>
+      (function () {
+        function ready() {
+          if (document.getElementById("app-ready")) return;
+          var mark = document.createElement("meta");
+          mark.id = "app-ready";
+          document.head.appendChild(mark);
+        }
+        new MutationObserver(function (_, observer) {
+          var root = document.getElementById("root");
+          if (root && root.firstElementChild) {
+            ready();
+            observer.disconnect();
+          }
+        }).observe(document, { childList: true, subtree: true });
+        setTimeout(ready, 3000);
+      })();
+    </script>
     <script>
       try {
         if (localStorage.getItem("portfolio-theme") === "light") {
