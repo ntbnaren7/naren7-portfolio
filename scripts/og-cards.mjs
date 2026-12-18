@@ -66,11 +66,11 @@ const byline = `<div class="byline">
   <span class="name">naren7</span><span class="dot"></span><span class="site">naren7.me</span>
 </div>`;
 
-// Home and archive pages: the knight banner with the title over a dark fade.
+// Home and archive pages: the silver mercury banner with the title over a dark fade.
 function bannerCard({ title, lines, eyebrow }) {
   return page(`<div class="card">
-  <img src="${base}/images/hero/knight-banner-dark.webp" alt=""
-    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%">
+  <img src="${base}/images/about/banners/mercury.webp" alt=""
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% center">
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgb(0 0 0/88%) 38%,rgb(0 0 0/35%) 68%,rgb(0 0 0/5%) 100%)"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgb(0 0 0/55%),transparent 40%)"></div>
   <div class="rail left"></div><div class="rail right"></div>
@@ -117,7 +117,7 @@ function postCard(post) {
 const cards = [
   {
     slug: "home",
-    out: "public/images/og/home-card-v3.jpg",
+    out: "public/images/og/home-card-v4.jpg",
     html: bannerCard({
       title: "naren7",
       lines: [
@@ -127,7 +127,7 @@ const cards = [
     }),
   },
   {
-    out: "public/images/og/projects-card.jpg",
+    out: "public/images/og/projects-card-v2.jpg",
     html: bannerCard({
       title: "Projects",
       eyebrow: "naren7 / projects",
@@ -137,7 +137,7 @@ const cards = [
     }),
   },
   {
-    out: "public/images/og/hackathons-card.jpg",
+    out: "public/images/og/hackathons-card-v2.jpg",
     html: bannerCard({
       title: "Hackathons",
       eyebrow: "naren7 / hackathons",
@@ -147,7 +147,7 @@ const cards = [
     }),
   },
   {
-    out: "public/images/og/highlights-card.jpg",
+    out: "public/images/og/highlights-card-v2.jpg",
     html: bannerCard({
       title: "Highlights",
       eyebrow: "naren7 / highlights",
@@ -155,7 +155,7 @@ const cards = [
     }),
   },
   {
-    out: "public/images/og/blogs-card.jpg",
+    out: "public/images/og/blogs-card-v2.jpg",
     html: bannerCard({
       title: "Blogs",
       eyebrow: "naren7 / blogs",

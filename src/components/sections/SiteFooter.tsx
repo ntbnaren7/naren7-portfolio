@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef } from "react";
 import { profile, socials } from "../../data/portfolio";
 import { socialOwner } from "../../data/socials";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { MenuClock } from "../MenuBar";
+import { MenuClock } from "../MenuClock";
 import { SocialIcon } from "../ui/SocialIcon";
 import { PixelCity } from "./PixelCity";
 import "../../styles/site-footer.css";

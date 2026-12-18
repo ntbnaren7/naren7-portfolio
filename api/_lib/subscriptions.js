@@ -4,7 +4,8 @@ import { createHash, randomBytes } from "node:crypto";
 import postgres from "postgres";
 
 export const siteName = "naren7";
-export const sender = "naren7's raven <raven@naren7.me>";
+export const sender = "Naren <blog@naren7.me>";
+// Confirmation links from the old double opt-in flow stay valid this long.
 export const confirmWindowDays = 7;
 
 let sql;
@@ -93,26 +94,60 @@ export async function sendEmail({
 }
 
 // ---------------------------------------------------------------------------
-// Emails. Dark, like the site. Table layout and inline styles, since email
-// clients ignore most CSS; images are absolute URLs on the live site.
+// Emails, drawn like the Get notified window and the link-preview cards: a
+// black card with a hairline edge, the silver mercury banner across the top,
+// the naren7 byline, a bold title, quiet grey text and the blue key. Table
+// layout and inline styles, since email clients ignore most CSS; images are
+// absolute URLs on the live site. Gmail and most clients don't load web fonts,
+// so text uses system fonts only. The welcome title, which never changes, is
+// an image so it can keep the site's Instrument Serif.
 
 const font =
-  "Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-const mono = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace";
+  "-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif";
+const display =
+  "-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif";
+const color = {
+  page: "#000000",
+  card: "#0a0a0b",
+  hairline: "#262628",
+  ink: "#fafafa",
+  body: "#d4d4d8",
+  grey: "#a1a1aa",
+  quiet: "#71717a",
+  blue: "#2b7ce2",
+};
 const links = {
   x: "https://x.com/ntbnaren7",
   github: "https://github.com/ntbnaren7",
 };
 
+// With a cover (new blog emails) the cover is the header and a byline row
+// with the small framed avatar follows. Without one (the welcome email) the
+// header is the mercury banner with the framed avatar over its bottom edge,
+// as on the home hero, and the name beside the avatar under the banner. The
+// whole header (banner, avatar and name) is one image: clients like Gmail drop
+// negative margins, and slicing it left a visible seam.
 function emailLayout({
   siteUrl,
   preheader,
-  heroUrl,
-  heroAlt,
+  cover,
   content,
   footer,
 }) {
   const site = escapeHtml(siteUrl);
+  const header = cover
+    ? `<a href="${escapeHtml(cover.href)}" style="text-decoration:none;"><img src="${escapeHtml(cover.src)}" width="560" alt="${escapeHtml(cover.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:17px 17px 0 0;background:#000;"></a>`
+    : `<a href="${site}" style="text-decoration:none;"><img src="${site}/images/email/header-v4.jpg" width="560" alt="Naren" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:17px 17px 0 0;background:${color.card};"></a>`;
+  const name = `<td style="vertical-align:middle;font-family:${display};font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:${color.ink};">Naren</td>
+<td style="padding-left:6px;vertical-align:middle;"><img src="${site}/images/email/verified.png" width="20" height="20" alt="Verified" style="display:block;width:20px;height:20px;border:0;"></td>`;
+  const byline = cover
+    ? `<tr><td class="px" style="padding:24px 36px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:12px;vertical-align:middle;"><img src="${site}/images/email/avatar-framed.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;"></td>
+${name}
+</tr></table>
+</td></tr>`
+    : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -122,47 +157,32 @@ function emailLayout({
 <meta name="supported-color-schemes" content="dark">
 <title>${escapeHtml(siteName)}</title>
 <style>
-@font-face{font-family:Geist;src:url(${site}/fonts/geist-sans.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:"Geist Mono";src:url(${site}/fonts/geist-mono.woff2) format("woff2")}
 a{color:inherit}
-@media (max-width:600px){.px{padding-left:22px!important;padding-right:22px!important}.title{font-size:23px!important}}
+@media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.title{font-size:26px!important}}
 </style>
 </head>
-<body style="margin:0;padding:0;background:#000000;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#000000;">${escapeHtml(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background:#000000;">
+<body style="margin:0;padding:0;background:${color.page};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${color.page};">${escapeHtml(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.page}" style="background:${color.page};">
 <tr><td align="center" style="padding:32px 12px 24px;">
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#09090b" style="max-width:560px;background:#09090b;border:1px solid #27272a;border-radius:16px;border-collapse:separate;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${color.card}" style="max-width:560px;background:${color.card};border:1px solid ${color.hairline};border-radius:18px;border-collapse:separate;">
 <tr><td style="padding:0;">
-<a href="${site}" style="text-decoration:none;"><img src="${escapeHtml(heroUrl)}" width="560" alt="${escapeHtml(heroAlt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:15px 15px 0 0;"></a>
+${header}
 </td></tr>
-<tr><td class="px" style="padding:24px 32px 0;">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:12px;"><img src="${site}/images/email/avatar.png" width="40" height="40" alt="naren7" style="display:block;border:0;border-radius:50%;"></td>
-<td style="font-family:${font};">
-<div style="font-size:14px;font-weight:600;color:#fafafa;line-height:1.3;">naren7</div>
-<div style="font-size:12px;color:#71717b;line-height:1.4;">via the raven &middot; <a href="${site}" style="color:#71717b;text-decoration:none;">naren7.me</a></div>
-</td>
-</tr></table>
-</td></tr>
-<tr><td class="px" style="padding:20px 32px 0;"><div style="height:1px;border-top:1px dashed #27272a;font-size:0;line-height:0;">&nbsp;</div></td></tr>
-<tr><td class="px" style="padding:22px 32px 32px;font-family:${font};font-size:15px;line-height:1.65;color:#a1a1aa;">
+${byline}
+<tr><td class="px" style="padding:26px 36px 36px;font-family:${font};font-size:15px;line-height:1.6;color:${color.grey};">
 ${content}
 </td></tr>
 </table>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
-<tr><td align="center" style="padding:28px 24px 0;">
-<a href="${site}" style="text-decoration:none;"><img src="${site}/images/raven/raven-emblem.png" width="72" height="72" alt="naren7's raven" style="display:block;width:72px;height:72px;border:0;image-rendering:pixelated;"></a>
-</td></tr>
-<tr><td style="padding:6px 24px 0;font-family:${font};font-size:12px;color:#71717b;text-align:center;">Delivered by naren7's raven</td></tr>
-<tr><td style="padding:10px 24px 0;font-family:${font};font-size:12px;line-height:1.7;color:#52525c;text-align:center;">
-<a href="${site}" style="color:#a1a1aa;text-decoration:none;">naren7.me</a>
+<tr><td style="padding:22px 24px 0;font-family:${font};font-size:12px;line-height:1.7;color:${color.quiet};text-align:center;">
+<a href="${site}" style="color:${color.grey};text-decoration:none;">naren7.me</a>
 &nbsp;&middot;&nbsp;
-<a href="${links.x}" style="color:#a1a1aa;text-decoration:none;">X</a>
+<a href="${links.x}" style="color:${color.grey};text-decoration:none;">X</a>
 &nbsp;&middot;&nbsp;
-<a href="${links.github}" style="color:#a1a1aa;text-decoration:none;">GitHub</a>
+<a href="${links.github}" style="color:${color.grey};text-decoration:none;">GitHub</a>
 <br>${footer}
 </td></tr>
 </table>
@@ -173,63 +193,59 @@ ${content}
 </html>`;
 }
 
-function eyebrow(label) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px;"><tr>
-<td style="padding:4px 10px;border:1px solid #3f3f46;border-radius:999px;font-family:${mono};font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#d4d4d8;"><span style="color:#22c55e;">&#9679;</span>&nbsp; ${escapeHtml(label)}</td>
-</tr></table>`;
+function emailTitle(inner) {
+  return `<h1 class="title" style="margin:0 0 12px;font-family:${display};font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.025em;color:#ffffff;">${inner}</h1>`;
 }
 
+// The blue key from the site, as a bulletproof button.
 function emailButton(href, label) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0 0;"><tr>
-<td bgcolor="#fafafa" style="border-radius:10px;background:#fafafa;">
-<a href="${escapeHtml(href)}" style="display:inline-block;padding:13px 22px;font-family:${font};font-size:14px;font-weight:600;line-height:1;color:#09090b;text-decoration:none;border-radius:10px;">${escapeHtml(label)} &rarr;</a>
+<td bgcolor="${color.blue}" style="border-radius:10px;background:${color.blue};background-image:linear-gradient(180deg,#55a0f2 0%,#2b7ce2 100%);">
+<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;font-family:${font};font-size:15px;font-weight:600;line-height:1;color:#ffffff;text-decoration:none;border-radius:10px;">${escapeHtml(label)} &rarr;</a>
 </td></tr></table>`;
 }
 
-function fallbackLink(href) {
-  return `<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:#52525c;">Button not working? Paste this into your browser:<br><a href="${escapeHtml(href)}" style="color:#71717b;word-break:break-all;">${escapeHtml(href)}</a></p>`;
+// The latest blog in a thin rounded cell, like the Get notified window:
+// cover, title and date.
+function latestCell(post, postUrl, siteUrl) {
+  const meta = [post.date, post.readingTime]
+    .filter(Boolean)
+    .map(escapeHtml)
+    .join(" &middot; ");
+  const cover = `${siteUrl}/images/blogs/${post.slug}/og.jpg`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#141416" style="margin:24px 0 0;background:#141416;border:1px solid ${color.hairline};border-radius:14px;border-collapse:separate;"><tr>
+<td width="96" style="padding:10px 0 10px 10px;vertical-align:middle;"><a href="${escapeHtml(postUrl)}"><img src="${escapeHtml(cover)}" width="96" height="54" alt="" style="display:block;width:96px;height:54px;border:0;border-radius:8px;object-fit:cover;background:#000;"></a></td>
+<td style="padding:10px 14px;vertical-align:middle;font-family:${font};">
+<div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:${color.quiet};">Latest</div>
+<a href="${escapeHtml(postUrl)}" style="display:block;margin:3px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:${color.ink};text-decoration:none;">${escapeHtml(post.title)}</a>
+<div style="margin:3px 0 0;font-size:12px;color:${color.grey};">${meta}</div>
+</td>
+<td width="28" style="padding-right:14px;vertical-align:middle;font-size:15px;color:${color.grey};text-align:right;"><a href="${escapeHtml(postUrl)}" style="color:${color.grey};text-decoration:none;">&#8599;</a></td>
+</tr></table>`;
 }
 
-export function confirmationEmail({ confirmUrl, siteUrl }) {
-  const subject = "Confirm your subscription to naren7's blogs";
-  const perks = [
-    "One email whenever a new blog goes up",
-    "No newsletters, no spam, nothing else",
-    "Unsubscribe in one click, anytime",
-  ]
-    .map(
-      (perk) =>
-        `<tr><td style="padding:3px 10px 3px 0;color:#22c55e;font-size:13px;vertical-align:top;">&#10003;</td><td style="padding:3px 0;font-size:14px;color:#d4d4d8;">${perk}</td></tr>`,
-    )
-    .join("");
+const unsubscribeFooter = (unsubscribeUrl) =>
+  `You're getting this because you subscribed on naren7.me.<br>One email per new blog, nothing else. <a href="${escapeHtml(unsubscribeUrl)}" style="color:${color.grey};">Unsubscribe</a>`;
+
+/** Sent right after someone subscribes in the Get notified window. */
+export function welcomeEmail({ unsubscribeUrl, siteUrl, latest }) {
+  const subject = "You're in.";
+  const latestUrl = latest ? new URL(latest.url, siteUrl).href : null;
   const html = emailLayout({
     siteUrl,
-    preheader: "One tap and the raven will find you whenever a new blog lands.",
-    heroUrl: `${siteUrl}/images/og/home.jpg`,
-    heroAlt: "A knight resting in a moonlit meadow",
-    content: `${eyebrow("One last step")}
-<h1 class="title" style="margin:0 0 10px;font-family:${font};font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:#fafafa;">Confirm your subscription</h1>
-<p style="margin:0;">Someone (hopefully you) asked to hear from me whenever I publish a new blog on <a href="${escapeHtml(siteUrl)}" style="color:#fafafa;">naren7.me</a>. Tap the button and you're in.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:20px 0 0;">${perks}</table>
-${emailButton(confirmUrl, "Yes, notify me")}
-${fallbackLink(confirmUrl)}
-<p style="margin:22px 0 0;padding:12px 14px;background:#18181b;border-radius:10px;font-size:13px;line-height:1.6;color:#a1a1aa;">Wasn't you? Just ignore this email and you'll never hear from me. The link expires in ${confirmWindowDays} days.</p>`,
-    footer:
-      "You're getting this because this address was entered on naren7.me.",
+    preheader: "Next time I publish a new blog, it lands right here.",
+    content: `<h1 style="margin:0 0 14px;line-height:0;"><img src="${escapeHtml(siteUrl)}/images/email/title-youre-in.png" width="141" height="52" alt="You're in." style="display:block;width:141px;height:52px;border:0;font-family:${display};font-size:30px;font-weight:700;line-height:52px;color:#ffffff;"></h1>
+<p style="margin:0;">Thanks for subscribing. Next time I publish a new blog, it lands right here with a link to it. One email per blog, no newsletter, nothing else.</p>
+${latest ? `${latestCell(latest, latestUrl, siteUrl)}\n${emailButton(latestUrl, "Read the latest blog")}` : emailButton(siteUrl, "Visit naren7.me")}`,
+    footer: unsubscribeFooter(unsubscribeUrl),
   });
-  const text = `Confirm your subscription
+  const text = `You're in.
 
-Someone (hopefully you) asked to hear from me whenever I publish a new blog on naren7.me. Open this link to confirm:
-
-${confirmUrl}
-
-- One email whenever a new blog goes up
-- No newsletters, no spam, nothing else
-- Unsubscribe in one click, anytime
-
-Wasn't you? Just ignore this email and you'll never hear from me. The link expires in ${confirmWindowDays} days.
-
--- naren7's raven, naren7.me`;
+Thanks for subscribing. Next time I publish a new blog, it lands right here with a link to it. One email per blog, no newsletter, nothing else.
+${latest ? `\nLatest: ${latest.title}\n${latestUrl}\n` : ""}
+--
+naren7.me
+Unsubscribe: ${unsubscribeUrl}`;
   return { subject, html, text };
 }
 
@@ -245,26 +261,17 @@ export function newPostEmail({
     .filter(Boolean)
     .map(escapeHtml)
     .join(" &middot; ");
-  const tags = (post.tags ?? [])
-    .slice(0, 4)
-    .map(
-      (tag) =>
-        `<span style="display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px dashed #3f3f46;border-radius:999px;font-size:12px;line-height:1.5;color:#a1a1aa;">${escapeHtml(tag)}</span>`,
-    )
-    .join("");
   const html = emailLayout({
     siteUrl,
     preheader: post.description,
-    heroUrl: imageUrl ?? `${siteUrl}/images/og/home.jpg`,
-    heroAlt: post.title,
-    content: `${eyebrow("New blog")}
-<h1 class="title" style="margin:0 0 10px;font-family:${font};font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;"><a href="${escapeHtml(postUrl)}" style="color:#fafafa;text-decoration:none;">${escapeHtml(post.title)}</a></h1>
-<p style="margin:0;font-size:16px;color:#d4d4d8;">${escapeHtml(post.description)}</p>
-<p style="margin:12px 0 0;font-family:${mono};font-size:12px;color:#71717b;">${meta}</p>
-${tags ? `<div style="margin:14px 0 0;">${tags}</div>` : ""}
-${emailButton(postUrl, "Read the blog")}
-${fallbackLink(postUrl)}`,
-    footer: `You're getting this because you subscribed on naren7.me.<br>One email per new blog, nothing else. <a href="${escapeHtml(unsubscribeUrl)}" style="color:#a1a1aa;">Unsubscribe</a>`,
+    cover: imageUrl
+      ? { src: imageUrl, href: postUrl, alt: post.title }
+      : null,
+    content: `<p style="margin:0 0 10px;font-family:${font};font-size:13px;font-weight:500;color:${color.grey};">New blog &middot; ${meta}</p>
+${emailTitle(`<a href="${escapeHtml(postUrl)}" style="color:#ffffff;text-decoration:none;">${escapeHtml(post.title)}</a>`)}
+<p style="margin:0;font-size:16px;color:${color.body};">${escapeHtml(post.description)}</p>
+${emailButton(postUrl, "Read the blog")}`,
+    footer: unsubscribeFooter(unsubscribeUrl),
   });
   const text = `New blog: ${post.title}
 
@@ -280,8 +287,8 @@ Unsubscribe: ${unsubscribeUrl}`;
 }
 
 // ---------------------------------------------------------------------------
-// Small server-rendered pages for the confirm and unsubscribe links, styled
-// like the site and following the visitor's saved theme.
+// Small server-rendered pages for the confirm and unsubscribe links, drawn as
+// the site's spotlight window and following the visitor's saved theme.
 
 export function page({ title, heading, message, form, status = 200 }) {
   const body = `<!doctype html>
@@ -294,30 +301,35 @@ export function page({ title, heading, message, form, status = 200 }) {
 <title>${escapeHtml(title)} | naren7</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=circle">
 <style>
-@font-face{font-family:"Geist";src:url("/fonts/geist-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono.woff2") format("woff2");font-display:swap}
-:root{--bg:#000;--fg:#f4f4f5;--muted:#9f9fa9;--card:#09090b;--border:rgb(255 255 255/15%);--btn-bg:#fafafa;--btn-fg:#09090b}
-:root[data-theme="light"]{--bg:#fff;--fg:#09090b;--muted:#52525c;--card:#fafafa;--border:rgb(0 0 0/12%);--btn-bg:#18181b;--btn-fg:#fafafa}
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--grey:#86868b;--card:#161617;--hairline:rgb(255 255 255/10%);--frame:#f5f5f7}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--grey:#6e6e73;--card:#fff;--hairline:rgb(0 0 0/8%);--frame:#fff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--fg);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{width:100%;max-width:420px;padding:28px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
-.raven{display:block;width:88px;height:88px;margin:-8px 0 6px -6px;image-rendering:pixelated}
-.eyebrow{margin:0 0 10px;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em;color:var(--muted)}
-h1{margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.01em}
-p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:440px;padding:8px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hairline),0 40px 90px -24px rgb(0 0 0/50%)}
+.banner{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:12px;background:#0d0d0e}
+.inner{padding:0 16px 18px}
+.who{display:flex;align-items:flex-end;gap:12px;margin-top:-18px}
+.who img{width:56px;height:56px}
+.who b{display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:16px}
+.who span{font-size:13px;color:var(--grey)}
+h1{margin:18px 0 6px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:21px;font-weight:650;letter-spacing:-0.02em}
+p{margin:0;font-size:15px;line-height:1.55;color:var(--grey)}
 form{margin-top:20px}
-button,.link{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:0;border-radius:8px;background:var(--btn-bg);color:var(--btn-fg);font-family:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+button,.link{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border:0;border-radius:10px;background:repeating-linear-gradient(to bottom,rgb(255 255 255/6%) 0 1px,transparent 1px 2px),linear-gradient(180deg,#55a0f2 0%,#2b7ce2 100%);box-shadow:inset 0 1px 0 rgb(255 255 255/32%),inset 0 -1px 0 rgb(0 40 120/25%),0 1px 2px rgb(0 40 120/40%);color:#fff;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+button:hover,.link:hover{filter:brightness(1.06)}
 .link{margin-top:20px}
-button:focus-visible,.link:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+button:focus-visible,.link:focus-visible{outline:2px solid rgb(72 132 255/60%);outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
-<img class="raven" src="/images/raven/raven-emblem.png" width="88" height="88" alt="">
-<p class="eyebrow">naren7's raven</p>
+<img class="banner" src="/images/email/mercury-banner.jpg" width="1120" height="448" alt="">
+<div class="inner">
+<div class="who"><img src="/images/email/avatar-framed.png" width="56" height="56" alt=""><div><b>Naren</b><span>@naren7.me</span></div></div>
 <h1>${escapeHtml(heading)}</h1>
 <p>${escapeHtml(message)}</p>
 ${form ?? `<a class="link" href="/blogs/">Read the blogs</a>`}
+</div>
 </main>
 </body>
 </html>`;

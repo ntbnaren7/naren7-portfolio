@@ -1,227 +1,332 @@
-/* The "Notify me" sheet, drawn as a small Mac window. These rules sit on top
-   of the dialog's open/close transitions in dialogs.css. */
+/* The "Get notified" window, drawn like the link-preview cards: the silver
+   mercury car fills a landscape card, the left side is darkened, and the
+   serif title, the note, the latest blog and the email field sit there while
+   the car stays clear on the right. Like the cards, it stays dark in both themes;
+   only the backdrop follows the theme. On phones the car sits on top and
+   fades down into the content. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
 dialog.subscribe-dialog {
-  --win: #f5f5f7;
-  --win-ink: #1d1d1f;
-  --win-bar-top: #ececee;
-  --win-bar-bottom: #d9d9dc;
-  --win-title: #8a8a8e;
-  --win-edge: rgb(0 0 0 / 22%);
-  --win-light: rgb(255 255 255 / 70%);
-  --win-line: rgb(0 0 0 / 10%);
-  --win-fill: rgb(0 0 0 / 4%);
-  width: min(430px, calc(100vw - 32px));
+  --card: #000;
+  --card-ink: #fafafa;
+  --card-body: #d4d4d8;
+  --card-grey: #a1a1aa;
+  --card-hairline: rgb(255 255 255 / 12%);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(840px, calc(100vw - 32px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   border: 0;
-  border-radius: 12px;
-  background: var(--win);
+  border-radius: 18px;
+  background: var(--card);
   box-shadow:
-    0 0 0 1px var(--win-edge),
-    inset 0 0 0 1px var(--win-light),
-    0 30px 70px -12px rgb(0 0 0 / 60%);
-  color: var(--win-ink);
+    inset 0 0 0 1px var(--card-hairline),
+    0 40px 90px -20px rgb(0 0 0 / 75%);
+  color: var(--card-ink);
+  color-scheme: dark;
+  font-family: var(
+    --font-text,
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    Geist,
+    sans-serif
+  );
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
 }
-:root:not([data-theme="light"]) dialog.subscribe-dialog {
-  --win: #1c1c1e;
-  --win-ink: #f5f5f7;
-  --win-bar-top: #3c3c3f;
-  --win-bar-bottom: #2d2d30;
-  --win-title: #a1a1a6;
-  --win-edge: rgb(255 255 255 / 12%);
-  --win-light: rgb(255 255 255 / 14%);
-  --win-line: rgb(255 255 255 / 10%);
-  --win-fill: rgb(255 255 255 / 6%);
+:root[data-theme="light"] dialog.subscribe-dialog {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 10%),
+    0 40px 90px -24px rgb(0 0 0 / 40%);
 }
-.sd-bar {
+dialog.subscribe-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+dialog.subscribe-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  backdrop-filter: blur(8px) saturate(1.2);
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+:root[data-theme="light"] dialog.subscribe-dialog::backdrop {
+  background: rgb(255 255 255 / 45%);
+}
+dialog.subscribe-dialog[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.subscribe-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  dialog.subscribe-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+dialog.subscribe-dialog :is(p, h2, ul) {
+  margin: 0;
+}
+dialog.subscribe-dialog :where(button, input) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+/* The hairline edge, drawn over the art too. */
+dialog.subscribe-dialog::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--card-hairline);
+  pointer-events: none;
+}
+
+/* The art and the shade over it, as on the preview cards. */
+.sd-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+.sd-shade {
+  position: absolute;
+  inset: 0;
+  /* A long, eased fade from black under the text to clear just before the
+     car (which starts at about 52% across), so the car is never shaded. */
+  background: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 14%,
+    rgb(0 0 0 / 94%) 22%,
+    rgb(0 0 0 / 82%) 29%,
+    rgb(0 0 0 / 64%) 35%,
+    rgb(0 0 0 / 44%) 40%,
+    rgb(0 0 0 / 26%) 44.5%,
+    rgb(0 0 0 / 12%) 48%,
+    rgb(0 0 0 / 4%) 50.5%,
+    rgb(0 0 0 / 0%) 52%
+  );
+  pointer-events: none;
+}
+.sd-close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 40%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 85%);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.sd-close:hover {
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+}
+
+/* The text column on the dark side. */
+.sd-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 396px;
+  min-height: 340px;
+  padding: 36px 0 36px 36px;
+}
+.sd-main h2 {
+  color: #fff;
+  font-family: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.subscribe-note {
+  margin-top: 12px !important;
+  color: var(--card-grey);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.subscribe-note strong {
+  color: var(--card-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The latest blog, in a thin frosted cell: cover, title and date. */
+.sd-latest {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 30px;
-  background: linear-gradient(
-    180deg,
-    var(--win-bar-top),
-    var(--win-bar-bottom)
-  );
-  box-shadow:
-    inset 0 1px 0 var(--win-light),
-    inset 0 -1px 0 rgb(0 0 0 / 28%);
+  gap: 12px;
+  margin-top: 16px;
+  padding: 7px 34px 7px 7px;
+  border-radius: 12px;
+  background: rgb(20 20 22 / 74%);
+  box-shadow: inset 0 0 0 1px var(--card-hairline);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
 }
-.sd-title {
-  color: var(--win-title);
-  font-size: 12.5px;
-  font-weight: 560;
+.sd-latest:hover {
+  background: rgb(34 34 37 / 80%);
 }
-.sd-light {
-  position: absolute;
-  top: 9px;
-  left: 11px;
+.sd-latest-cover {
+  flex-shrink: 0;
+  width: 64px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #0c0c0d;
+  box-shadow: 0 0 0 1px var(--card-hairline);
+}
+.sd-latest-text {
   display: grid;
-  width: 12px;
-  height: 12px;
-  place-items: center;
-  padding: 0;
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 28%);
-  color: transparent;
+  gap: 1px;
+  min-width: 0;
 }
-.sd-light-y {
-  left: 31px;
-  background: #febc2e;
+.sd-latest-label {
+  color: var(--card-grey);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.sd-light-g {
-  left: 51px;
-  background: #28c840;
-}
-button.sd-light {
-  cursor: pointer;
-}
-button.sd-light:hover {
-  color: rgb(90 0 0 / 70%);
-}
-dialog.subscribe-dialog .subscribe-body {
-  padding: 22px 24px 20px;
-}
-.sd-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.sd-raven {
-  display: grid;
-  width: 56px;
-  height: 56px;
-  flex: none;
-  place-items: center;
-  border: 3px solid transparent;
-  border-radius: 50%;
-  background:
-    linear-gradient(#17171a, #17171a) padding-box,
-    conic-gradient(
-        from 220deg,
-        #f5f5f8,
-        #8e8e98,
-        #fafafc,
-        #6a6a74,
-        #e9e9ee,
-        #f5f5f8
-      )
-      border-box;
-}
-.sd-raven img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-dialog.subscribe-dialog .subscribe-eyebrow {
-  margin: 0 0 2px;
-  color: var(--win-title);
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-dialog.subscribe-dialog h2 {
-  margin: 0;
-  color: var(--win-ink);
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-dialog.subscribe-dialog .subscribe-note {
-  color: var(--win-title);
+.sd-latest-title {
+  overflow: hidden;
+  color: var(--card-ink);
   font-size: 13.5px;
-  line-height: 1.5;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-dialog.subscribe-dialog .subscribe-note strong,
-dialog.subscribe-dialog .subscribe-hint strong {
-  color: var(--win-ink);
-}
-dialog.subscribe-dialog .subscribe-perks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 14px 0 16px;
-  padding: 0;
-  list-style: none;
-}
-dialog.subscribe-dialog .subscribe-perks li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--win-title);
+.sd-latest-meta {
+  color: var(--card-grey);
   font-size: 12px;
 }
-dialog.subscribe-dialog .subscribe-perks svg {
-  color: #3a8af0;
+.sd-latest-arrow {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  margin-top: -7px;
+  color: var(--card-grey);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
 }
-dialog.subscribe-dialog .subscribe-latest {
-  border: 0;
-  border-radius: 9px;
-  background: var(--win-fill);
-  box-shadow: inset 0 0 0 1px var(--win-line);
-  color: var(--win-ink);
+.sd-latest:hover .sd-latest-arrow {
+  color: #fff;
+  transform: translate(2px, -2px);
 }
-dialog.subscribe-dialog .subscribe-latest:hover {
-  background: var(--win-line);
+
+/* The email field, with the blue key inside it. */
+.subscribe-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 12px;
+  background: rgb(18 18 20 / 72%);
+  box-shadow: inset 0 0 0 1px var(--card-hairline);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.2s ease;
 }
-dialog.subscribe-dialog .subscribe-latest-label,
-dialog.subscribe-dialog .subscribe-latest-meta,
-dialog.subscribe-dialog .subscribe-latest-arrow {
-  color: var(--win-title);
-}
-dialog.subscribe-dialog .subscribe-latest-title {
-  color: var(--win-ink);
-}
-dialog.subscribe-dialog .subscribe-field {
-  border: 0;
-  border-radius: 9px;
-  background: var(--win);
-  box-shadow:
-    inset 0 0 0 1px var(--win-line),
-    inset 0 1px 2px rgb(0 0 0 / 22%);
-}
-dialog.subscribe-dialog .subscribe-field:focus-within {
+.subscribe-field:focus-within {
   box-shadow:
     inset 0 0 0 1px #3a8af0,
-    0 0 0 3px rgb(58 138 240 / 30%);
+    0 0 0 3px rgb(72 132 255 / 40%);
 }
-dialog.subscribe-dialog .subscribe-field[data-invalid] {
-  box-shadow: inset 0 0 0 1px #e5484d;
+.subscribe-field[data-invalid] {
+  box-shadow: inset 0 0 0 1px #ff453a;
 }
-dialog.subscribe-dialog .subscribe-field input {
-  color: var(--win-ink);
+.subscribe-field-icon {
+  flex-shrink: 0;
+  color: var(--card-grey);
 }
-dialog.subscribe-dialog .subscribe-field-icon {
-  color: var(--win-title);
-}
-dialog.subscribe-dialog .subscribe-message {
-  color: #e5484d;
-}
-dialog.subscribe-dialog .subscribe-fineprint {
-  color: var(--win-title);
-}
-dialog.subscribe-dialog .subscribe-hint {
+.subscribe-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
   border: 0;
-  background: var(--win-fill);
-  color: var(--win-title);
+  outline: 0;
+  background: transparent;
+  color: var(--card-ink);
+  font-size: 14px;
 }
+.subscribe-field input::placeholder {
+  color: var(--card-grey);
+  opacity: 0.7;
+}
+.subscribe-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.subscribe-message {
+  margin-top: 6px !important;
+  color: #ff453a;
+  font-size: 12px;
+}
+.subscribe-message:empty {
+  margin-top: 0 !important;
+}
+
+/* Keys: the blue key used across the site, and a quiet glass one. */
 .sd-key {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 13px;
+  height: 32px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 9px;
   background:
     repeating-linear-gradient(
       to bottom,
@@ -231,31 +336,102 @@ dialog.subscribe-dialog .subscribe-hint {
     linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 32%),
-    inset 0 -1px 0 rgb(0 40 120 / 25%);
+    inset 0 -1px 0 rgb(0 40 120 / 25%),
+    0 1px 2px rgb(0 40 120 / 40%);
   color: #fff;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
+  text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
   cursor: pointer;
+  transition:
+    transform 0.09s ease-out,
+    filter 0.09s ease-out;
 }
 .sd-key:hover {
   filter: brightness(1.06);
   color: #fff;
 }
+.sd-key:active {
+  transform: translateY(1px);
+  filter: brightness(0.94);
+}
 .sd-key:disabled {
   opacity: 0.7;
+  cursor: progress;
 }
-.sd-key-quiet {
-  background: linear-gradient(
-    180deg,
-    var(--win-bar-top),
-    var(--win-bar-bottom)
-  );
-  box-shadow:
-    inset 0 0 0 1px var(--win-line),
-    inset 0 1px 0 var(--win-light);
-  color: var(--win-ink);
-}
+.sd-key-quiet,
 .sd-key-quiet:hover {
-  color: var(--win-ink);
+  background: rgb(255 255 255 / 10%);
+  box-shadow: inset 0 0 0 1px var(--card-hairline);
+  color: var(--card-ink);
+  text-shadow: none;
+}
+.sd-key:focus-visible,
+.sd-close:focus-visible,
+.sd-latest:focus-visible {
+  outline: 2px solid rgb(72 132 255 / 70%);
+  outline-offset: 3px;
+}
+.subscribe-spinner {
+  animation: subscribe-spin 0.8s linear infinite;
+}
+@keyframes subscribe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sent. */
+.subscribe-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Narrower screens: the whole car on top, the content below it. */
+@media (max-width: 899px) {
+  dialog.subscribe-dialog {
+    width: min(560px, calc(100vw - 32px));
+  }
+  .sd-art {
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-position: right center;
+  }
+  .sd-shade {
+    height: auto;
+    aspect-ratio: 2 / 1;
+    background: linear-gradient(0deg, #000 0%, rgb(0 0 0 / 0%) 14%);
+  }
+  .sd-content {
+    width: 100%;
+    min-height: 0;
+    padding: calc(50% + 4px) 24px 24px;
+  }
+  .sd-main h2 {
+    font-size: 46px;
+  }
+}
+@media (max-width: 480px) {
+  .subscribe-field {
+    flex-wrap: wrap;
+    padding: 4px;
+  }
+  .subscribe-field-icon {
+    margin-left: 8px;
+  }
+  .subscribe-submit {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.subscribe-dialog,
+  dialog.subscribe-dialog::backdrop {
+    transition: none;
+  }
+  .subscribe-spinner {
+    animation: none;
+  }
 }

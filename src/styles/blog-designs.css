@@ -1,4 +1,4 @@
-/* Blog designs (design lab, desktop only), all built on the contents title. */
+/* The blog list: each post as a contents line with its title, summary and meta. */
 .bd-meta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -30,19 +30,6 @@
 }
 .bd-likes svg {
   color: #ff453a;
-}
-.bd-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.bd-tags span {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
 }
 
 /* ---------- the contents title ---------- */

@@ -1,6 +1,4 @@
-import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { highlights } from "../../data/highlights";
-import { sectionIntros } from "../../data/portfolio";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ViewAllLink } from "../ui/ViewAllLink";
@@ -52,7 +50,6 @@ function HighlightCard({
 }
 
 export function HighlightsSection({ archive = false }: { archive?: boolean }) {
-  const desktop = useMediaQuery("(min-width: 0px)");
   if (archive) {
     return (
       <section
@@ -68,9 +65,7 @@ export function HighlightsSection({ archive = false }: { archive?: boolean }) {
 
   return (
     <section id="highlights" className="portfolio-section highlights-section">
-      <SectionHeading intro={sectionIntros.highlights}>
-        {desktop ? "what I'm proud of / highlights." : "Highlights"}
-      </SectionHeading>
+      <SectionHeading>what I&apos;m proud of / highlights.</SectionHeading>
       <div className="highlights-window" aria-label="Highlights gallery">
         <div className="highlights-track">
           {[0, 1].map((copy) => (

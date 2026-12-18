@@ -1,14 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import {
-  ArrowUpRight,
-  Feather,
-  Loader2,
-  Mail,
-  MousePointerClick,
-  ShieldCheck,
-  X,
-  Bell,
-} from "lucide-react";
+import { ArrowUpRight, Loader2, Mail, X } from "lucide-react";
 import "../styles/subscribe-dialog.css";
 import { blogs } from "../data/portfolio";
 import {
@@ -25,36 +16,6 @@ const errorMessages: Partial<Record<Status, string>> = {
   busy: "Lots of sign-ups right now. Please try again in a bit.",
   error: "Something went wrong. Please try again in a moment.",
 };
-
-const perks = [
-  { icon: Feather, label: "Only new blogs" },
-  { icon: ShieldCheck, label: "Zero spam" },
-  { icon: MousePointerClick, label: "1-click unsubscribe" },
-];
-
-// A shortcut to the visitor's inbox, filtered to the raven where possible.
-function inboxFor(email: string) {
-  const domain = email.split("@")[1]?.toLowerCase() ?? "";
-  if (domain === "gmail.com" || domain === "googlemail.com") {
-    return {
-      label: "Open Gmail",
-      href: "https://mail.google.com/mail/u/0/#search/from%3Araven%40naren7.me+in%3Aanywhere",
-    };
-  }
-  if (/^(outlook|hotmail|live|msn)\./.test(domain)) {
-    return { label: "Open Outlook", href: "https://outlook.live.com/mail/" };
-  }
-  if (/^(yahoo|ymail)\./.test(domain)) {
-    return { label: "Open Yahoo Mail", href: "https://mail.yahoo.com/" };
-  }
-  if (/^(icloud|me|mac)\.com$/.test(domain)) {
-    return { label: "Open iCloud Mail", href: "https://www.icloud.com/mail/" };
-  }
-  if (domain === "proton.me" || domain === "protonmail.com") {
-    return { label: "Open Proton Mail", href: "https://mail.proton.me/" };
-  }
-  return null;
-}
 
 export function BlogSubscribeDialog({
   open,
@@ -111,7 +72,6 @@ export function BlogSubscribeDialog({
 
   const done = status === "subscribed" || status === "pending";
   const errorMessage = errorMessages[status];
-  const inbox = done ? inboxFor(sentTo) : null;
 
   return (
     <dialog
@@ -128,191 +88,140 @@ export function BlogSubscribeDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="sd-bar">
-        <button
-          type="button"
-          className="sd-light"
-          onClick={onClose}
-          aria-label="Close"
-        >
-          <X size={8} strokeWidth={3.2} aria-hidden="true" />
-        </button>
-        <span className="sd-light sd-light-y" aria-hidden="true" />
-        <span className="sd-light sd-light-g" aria-hidden="true" />
-        <span className="sd-title">Notify me</span>
-      </div>
+      {/* The card, like the link previews: the mercury car fills it, and the
+          left side is darkened for the text and the email field. */}
+      <img
+        className="sd-art"
+        src="/images/about/banners/mercury.webp"
+        alt=""
+        width={1800}
+        height={600}
+        decoding="async"
+      />
+      <div className="sd-shade" aria-hidden="true" />
+      <button
+        type="button"
+        className="sd-close"
+        onClick={onClose}
+        aria-label="Close"
+      >
+        <X size={15} strokeWidth={2.4} aria-hidden="true" />
+      </button>
 
-      <div className="subscribe-body">
-        {done ? (
-          <div className="subscribe-done" role="status">
-            <div className="sd-head">
-              <span className="sd-raven" data-done aria-hidden="true">
-                <img
-                  src="/images/raven/raven.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                />
-              </span>
-              <div>
-                <p className="subscribe-eyebrow">One last step</p>
-                <h2 id={titleId}>Check your inbox</h2>
+      <div className="sd-content">
+        <div className="sd-main">
+          <h2 id={titleId}>{done ? "You’re in" : "Get notified"}</h2>
+
+          {done ? (
+            <div className="subscribe-done" role="status">
+              <p id={noteId} className="subscribe-note">
+                Next time I publish, a link lands in <strong>{sentTo}</strong>.
+                A short welcome email is on its way now.
+              </p>
+              <div className="subscribe-done-actions">
+                <button type="button" className="sd-key" onClick={onClose}>
+                  Done
+                </button>
               </div>
             </div>
-            <p id={noteId} className="subscribe-note">
-              The raven just flew a confirmation link to{" "}
-              <strong>{sentTo}</strong>. Tap it and you’re in.
-            </p>
-            <p className="subscribe-hint">
-              Not there? Peek in your <strong>Spam</strong> or{" "}
-              <strong>Promotions</strong> folder.
-            </p>
-            <div className="subscribe-done-actions">
-              {inbox && (
-                <a
-                  className="sd-key"
-                  href={inbox.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {inbox.label}
-                  <ArrowUpRight size={14} aria-hidden="true" />
+          ) : (
+            <form className="subscribe-form" onSubmit={onSubmit} noValidate>
+              <p id={noteId} className="subscribe-note">
+                One email with a link whenever I publish. No newsletter, nothing
+                else.
+              </p>
+              {latest && (
+                <a className="sd-latest" href={latest.url}>
+                  <img
+                    className="sd-latest-cover"
+                    src={`/images/blogs/${latest.slug}/cover.webp`}
+                    alt=""
+                    width={72}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="sd-latest-text">
+                    <span className="sd-latest-label">Latest</span>
+                    <span className="sd-latest-title">{latest.title}</span>
+                    <span className="sd-latest-meta">
+                      {latest.date} · {latest.readingTime}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    size={14}
+                    className="sd-latest-arrow"
+                    aria-hidden="true"
+                  />
                 </a>
               )}
-              <button
-                type="button"
-                className="sd-key sd-key-quiet"
-                onClick={onClose}
+              <label className="sr-only" htmlFor={`${ids}-email`}>
+                Email address
+              </label>
+              <div
+                className="subscribe-field"
+                data-invalid={status === "invalid" || undefined}
               >
-                Done
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form className="subscribe-form" onSubmit={onSubmit} noValidate>
-            <div className="sd-head">
-              <span
-                className="sd-raven"
-                data-done={done || undefined}
-                aria-hidden="true"
-              >
-                <img
-                  src="/images/raven/raven.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                />
-              </span>
-              <div>
-                <p className="subscribe-eyebrow">naren7’s raven</p>
-                <h2 id={titleId}>Never miss a new blog</h2>
-              </div>
-            </div>
-            <p id={noteId} className="subscribe-note">
-              Every time I publish, a raven lands in your inbox with a link
-              straight to it. That’s it. No newsletters, nothing else.
-            </p>
-
-            <ul className="subscribe-perks">
-              {perks.map(({ icon: Icon, label }) => (
-                <li key={label}>
-                  <Icon size={13} aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
-
-            {latest && (
-              <a className="subscribe-latest" href={latest.url}>
-                <span className="subscribe-latest-label">Latest drop</span>
-                <span className="subscribe-latest-title">{latest.title}</span>
-                <span className="subscribe-latest-meta">
-                  {latest.date} · {latest.readingTime}
-                </span>
-                <ArrowUpRight
-                  size={14}
-                  className="subscribe-latest-arrow"
+                <Mail
+                  size={15}
+                  className="subscribe-field-icon"
                   aria-hidden="true"
                 />
-              </a>
-            )}
-
-            <label className="sr-only" htmlFor={`${ids}-email`}>
-              Email address
-            </label>
-            <div
-              className="subscribe-field"
-              data-invalid={status === "invalid" || undefined}
-            >
-              <Mail
-                size={15}
-                className="subscribe-field-icon"
-                aria-hidden="true"
-              />
+                <input
+                  id={`${ids}-email`}
+                  type="email"
+                  name="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  required
+                  ref={input}
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    if (errorMessage) setStatus("idle");
+                  }}
+                  aria-invalid={status === "invalid" || undefined}
+                  aria-describedby={errorMessage ? messageId : undefined}
+                  disabled={status === "submitting"}
+                />
+                <button
+                  type="submit"
+                  className="sd-key subscribe-submit"
+                  disabled={status === "submitting"}
+                >
+                  {status === "submitting" && (
+                    <Loader2
+                      size={14}
+                      className="subscribe-spinner"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {status === "submitting" ? "Sending…" : "Notify me"}
+                </button>
+              </div>
+              {/* Honeypot: hidden from people, often filled in by bots. */}
               <input
-                id={`${ids}-email`}
-                type="email"
-                name="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                required
-                ref={input}
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  if (errorMessage) setStatus("idle");
-                }}
-                aria-invalid={status === "invalid" || undefined}
-                aria-describedby={errorMessage ? messageId : undefined}
-                disabled={status === "submitting"}
+                className="subscribe-honeypot"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
               />
-              <button
-                type="submit"
-                className="sd-key subscribe-submit"
-                disabled={status === "submitting"}
+              <p
+                id={messageId}
+                className="subscribe-message"
+                role="alert"
+                aria-live="polite"
               >
-                {status === "submitting" ? (
-                  <Loader2
-                    size={14}
-                    className="subscribe-spinner"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Bell
-                    className="bell-icon-body"
-                    size={14}
-                    strokeWidth={1.9}
-                    aria-hidden="true"
-                  />
-                )}
-                {status === "submitting" ? "Sending…" : "Notify me"}
-              </button>
-            </div>
-            {/* Honeypot: hidden from people, often filled in by bots. */}
-            <input
-              className="subscribe-honeypot"
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={website}
-              onChange={(event) => setWebsite(event.target.value)}
-            />
-            <p
-              id={messageId}
-              className="subscribe-message"
-              role="alert"
-              aria-live="polite"
-            >
-              {errorMessage}
-            </p>
-            <p className="subscribe-fineprint">
-              Your email is only used for this and never shared.
-            </p>
-          </form>
-        )}
+                {errorMessage}
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </dialog>
   );

@@ -80,14 +80,14 @@ if (typeof window !== "undefined") {
   }
 }
 
-export type Out = { ctx: BaseAudioContext; out: AudioNode };
+type Out = { ctx: BaseAudioContext; out: AudioNode };
 
 /**
  * The output chain every sound goes through: a touch of gain, a low-pass that
  * takes the sting off any hard edges, and a compressor so a stack of sounds
- * can never clip. Exported so a sound can be rendered offline and measured.
+ * can never clip.
  */
-export function chain(ctx: BaseAudioContext): Out {
+function chain(ctx: BaseAudioContext): Out {
   const gain = ctx.createGain();
   gain.gain.value = 1.2;
   const soften = ctx.createBiquadFilter();
@@ -188,7 +188,7 @@ export function playSound(name: SoundName, pitch = 1) {
 }
 
 /** Writes a sound's notes onto an output chain. */
-export function score(b: Out, name: SoundName, pitch = 1) {
+function score(b: Out, name: SoundName, pitch = 1) {
   switch (name) {
     // A fine mechanical tick, like a menu item being passed over.
     case "tick":

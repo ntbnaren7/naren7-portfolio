@@ -85,12 +85,10 @@
     background-position: 0 120%;
   }
 }
-.full-divider,
-.local-divider {
+.full-divider {
   position: relative;
 }
-.full-divider::after,
-.local-divider::after {
+.full-divider::after {
   content: "";
   position: absolute;
   bottom: -2px;
@@ -102,16 +100,10 @@
   left: calc(50% - 50vw);
   background: var(--full-divider-rule);
 }
-.local-divider::after {
-  left: -18px;
-  right: -18px;
-  background: var(--local-divider-rule);
-}
 /* Desktop drops the dotted page-wide rules; phones restyle them as
    hairlines in mobile.css. */
 @media (min-width: 768px) {
   .full-divider::after,
-  .profile-header::before,
   .portfolio-section::before,
   .project-card::before {
     display: none;
@@ -171,58 +163,6 @@
   align-items: center;
   justify-content: center;
 }
-.profile-header {
-  height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.profile-header::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  width: 100vw;
-  left: calc(50% - 50vw);
-  height: 5px;
-  background: var(--full-divider-rule);
-  pointer-events: none;
-}
-.profile-identity {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.avatar-frame {
-  border: 1.5px solid var(--border);
-  padding: 3px;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-.avatar-frame img {
-  width: 80px;
-  height: 80px;
-  border-radius: 5px;
-  object-fit: cover;
-  filter: grayscale(1);
-}
-.profile-name {
-  padding-top: 32px;
-}
-.profile-name h1 {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 24px;
-  margin-bottom: 2px;
-  text-shadow:
-    -1.5px 0 rgb(0 200 255 / 60%),
-    1.5px 0 rgb(255 80 0 / 60%);
-}
-.profile-name p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 21px;
-}
 .profile-controls {
   display: flex;
   align-self: flex-start;
@@ -258,39 +198,6 @@
   width: 16px;
   height: 16px;
 }
-.introduction {
-  position: relative;
-  z-index: 1;
-  padding-top: 16px;
-  color: var(--body-text);
-  font-size: 15px;
-  line-height: 1.625;
-}
-.introduction ul {
-  list-style: none;
-  padding-left: 16px;
-  margin-top: 16px;
-}
-.introduction li {
-  position: relative;
-  padding-left: 11px;
-}
-.introduction li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-}
-.introduction strong {
-  font-weight: 600;
-  color: var(--foreground);
-}
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-}
 .socials {
   margin-top: 24px;
 }
@@ -304,11 +211,6 @@
 .socials h2 span {
   color: var(--body-text);
   font-weight: 500;
-}
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 .quote {
   margin-top: 8px;
@@ -371,12 +273,6 @@
   .portfolio-column::after {
     display: none;
   }
-  .profile-identity {
-    gap: 16px;
-  }
-  .profile-name h1 {
-    font-size: 22px;
-  }
   .profile-controls {
     gap: 12px;
   }
@@ -384,7 +280,7 @@
 
 /* ---------- Desk, screen and seams (desktop) ---------- */
 /* The column is a solid panel in the page colour, black in dark and white
-   in light, set on a desk whose finish the design lab picks. The panel has
+   in light, set on a desk around it. The panel has
    no hard edge: it melts into the desk over about 200px each side, on an
    eased curve so there is no visible band. Sections are parted by engraved seams that
    fade out towards the sides. */

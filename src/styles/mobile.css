@@ -1,37 +1,8 @@
-/* Phone layout (below 768px): a text-first design with its own type, a
-   floating top bar, hatched side rails and hairline dividers. Desktop and
-   laptops never match these rules, and the fonts below are only downloaded
-   when a phone rule uses them. */
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
+/* Phone layout (below 768px): the desktop design set in one narrow column,
+   with the bottom dock and smaller type. Every rule that changes the layout
+   sits inside the phone query, so nothing here reaches a laptop or desktop. */
 
 /* Phone-only pieces stay out of the desktop layout. */
-.mobile-nav,
-.mobile-socials,
-.mobile-bio,
-.mobile-resume,
-.section-callout,
-.label-short,
 .me-lede-short {
   display: none;
 }
@@ -54,9 +25,7 @@
   }
 
   /* The dock replaces the old top bar and the menu bar. */
-  .mobile-nav,
-  .menu-bar,
-  .section-callout {
+  .menu-bar {
     display: none !important;
   }
   .portfolio-column {
@@ -156,7 +125,6 @@
     flex: 0 0 100%;
     justify-content: center;
   }
-  .me-contact,
   .me-actions {
     flex-wrap: wrap;
   }
@@ -164,13 +132,6 @@
   /* ---------- Section titles ---------- */
   .section-heading h2 {
     font-size: 17px;
-  }
-
-  /* ---------- Projects: one card per row ---------- */
-  .pj-mac-grid,
-  .pj-grid,
-  .projects-showcase .pj-list {
-    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   /* ---------- Hackathons: the desktop bento, scaled down ---------- */
@@ -317,15 +278,6 @@
     line-height: 1.22;
   }
 
-  /* ---------- Hackathon details: one readable column ---------- */
-  .hackathon-dialog {
-    width: calc(100% - 20px);
-    height: calc(100dvh - 20px);
-  }
-  .hackathon-showcase-overview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   /* ---------- About me actions ---------- */
   .me-actions {
     gap: 8px;
@@ -358,8 +310,6 @@
     --seam-light: #fff;
   }
   .full-divider::after,
-  .local-divider::after,
-  .profile-header::before,
   .project-card::before {
     display: none;
   }
@@ -508,72 +458,74 @@
   }
 }
 
-/* Hackathons archive on phones: one full-size card per event. */
-@media (max-width: 767px) {
-  :root .hackathons-archive .hk-bento,
-  :root .hackathons-archive .hk-bento.hk-bento-three {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    gap: 12px;
-  }
-  :root .hackathons-archive .hk-bento-three {
-    margin-top: 12px;
-  }
-  :root .hackathons-archive .hk-tile,
-  :root .hackathons-archive .hk-tile-big {
-    grid-column: auto;
-    grid-row: auto;
-    gap: 10px;
-    min-height: 0;
-    padding: 16px;
-    border-radius: 10px;
-  }
-  :root .hackathons-archive .hk-tile strong,
-  :root .hackathons-archive .hk-tile-big strong {
-    display: block;
-    overflow: visible;
-    font-size: 17px;
-    line-height: 1.25;
-    -webkit-line-clamp: unset;
-  }
-  :root .hackathons-archive .hk-tile-note,
-  :root .hackathons-archive .hk-tile-kicker,
-  :root .hackathons-archive .hk-tile-venue,
-  :root .hackathons-archive .hk-tile-big .hk-tile-note {
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  :root .hackathons-archive .hk-tile-venue {
-    white-space: normal;
-  }
-  :root .hackathons-archive .hk-tile-mark,
-  :root .hackathons-archive .hk-tile-big .hk-tile-mark {
-    width: auto;
-    height: 28px;
-  }
-  :root .hackathons-archive .hk-tile-mark .hk-mark-img,
-  :root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
-  :root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
-  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
-  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
-    max-width: 120px;
-    max-height: 28px;
-  }
-  :root .hackathons-archive .hk-tile-marks,
-  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
-    gap: 10px;
-  }
-  :root .hackathons-archive .hk-cross,
-  :root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
-    font-size: 15px;
-  }
-  :root .hackathons-archive .hk-tile-chip,
-  :root .hackathons-archive .hk-tile-chip[data-kind] {
-    padding: 3px 8px;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    border-radius: 4px;
-  }
+/* Hackathons archive (all screen sizes): one full-size card per event. */
+:root .hackathons-archive .hk-bento,
+:root .hackathons-archive .hk-bento.hk-bento-three {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+:root .hackathons-archive .hk-bento-three {
+  margin-top: 12px;
+}
+:root .hackathons-archive .hk-tile,
+:root .hackathons-archive .hk-tile-big {
+  grid-column: auto;
+  grid-row: auto;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px;
+  border-radius: 10px;
+}
+:root .hackathons-archive .hk-tile strong,
+:root .hackathons-archive .hk-tile-big strong {
+  display: block;
+  overflow: visible;
+  font-size: 17px;
+  line-height: 1.25;
+  -webkit-line-clamp: unset;
+}
+:root .hackathons-archive .hk-tile-note,
+:root .hackathons-archive .hk-tile-kicker,
+:root .hackathons-archive .hk-tile-venue,
+:root .hackathons-archive .hk-tile-big .hk-tile-note {
+  font-size: 13px;
+  line-height: 1.4;
+}
+:root .hackathons-archive .hk-tile-venue {
+  white-space: normal;
+}
+:root .hackathons-archive .hk-tile-mark,
+:root .hackathons-archive .hk-tile-big .hk-tile-mark {
+  width: auto;
+  height: 28px;
+}
+:root .hackathons-archive .hk-tile-mark .hk-mark-img,
+:root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
+:root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
+:root
+  .hackathons-archive
+  .hk-tile:not(.hk-tile-big)
+  .hk-tile-marks
+  .hk-mark-img {
+  max-width: 120px;
+  max-height: 28px;
+}
+:root .hackathons-archive .hk-tile-marks,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+  gap: 10px;
+}
+:root .hackathons-archive .hk-cross,
+:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
+  font-size: 15px;
+}
+:root .hackathons-archive .hk-tile-chip,
+:root .hackathons-archive .hk-tile-chip[data-kind] {
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
 }
 
 /* Hackathons archive: enough room under the last card for the dock to rest. */
@@ -583,18 +535,16 @@
   }
 }
 
-/* Hackathons archive: the back button stays in view while scrolling. */
-@media (max-width: 767px) {
-  :root .blog-column:has(.hackathons-archive) .sp-crumb {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    padding-top: calc(14px + env(safe-area-inset-top, 0px));
-    pointer-events: none;
-  }
-  :root .blog-column:has(.hackathons-archive) .sp-crumb a {
-    pointer-events: auto;
-  }
+/* Hackathons archive: the back button stays in view while scrolling (all sizes). */
+:root .blog-column:has(.hackathons-archive) .sp-crumb {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  pointer-events: none;
+}
+:root .blog-column:has(.hackathons-archive) .sp-crumb a {
+  pointer-events: auto;
 }
 
 /* Blog titles: smaller on phones only. */

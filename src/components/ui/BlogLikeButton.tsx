@@ -1,6 +1,6 @@
 import { Heart } from "lucide-react";
 
-export function BlogLikeCount({ count }: { count?: number }) {
+function BlogLikeCount({ count }: { count?: number }) {
   return count && count > 0 ? (
     <span className="blog-like-count" key={count} aria-hidden="true">
       {count}

@@ -2,6 +2,53 @@
 <html lang="en" data-theme="dark" data-nav="dock">
   <head>
     <meta charset="UTF-8" />
+    <!-- The pages are static and known, so the browser renders them in the
+         background ahead of the click and opens them already drawn. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "urls": ["/projects/", "/hackathons/", "/highlights/", "/blogs/", "/?return=hackathons"],
+            "eagerness": "eager"
+          },
+          { "where": { "href_matches": "/blogs/*" }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- Page transitions and the content reveal (see global.css). -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+
+        // Content rises in as it comes into view (src/lib/reveal.ts). Hide it
+        // from the first paint; if that script never starts, show it anyway.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          html.classList.add("reveal-ready");
+          setTimeout(function () {
+            if (!("revealStarted" in html.dataset)) {
+              html.classList.remove("reveal-ready");
+            }
+          }, 4000);
+        }
+
+        // A page change that would start before React has rendered this page
+        // is skipped, so the old page stays up instead of an empty one fading
+        // in.
+        var rendered = false;
+        new MutationObserver(function (_, observer) {
+          var root = document.getElementById("root");
+          if (root && root.firstElementChild) {
+            rendered = true;
+            observer.disconnect();
+          }
+        }).observe(document, { childList: true, subtree: true });
+        addEventListener("pagereveal", function (event) {
+          if (event.viewTransition && !rendered) {
+            event.viewTransition.skipTransition();
+          }
+        });
+      })();
+    </script>
     <script>
       try {
         if (localStorage.getItem("portfolio-theme") === "light") {
@@ -18,7 +65,7 @@
     <meta property="og:url" content="https://naren7.me/hackathons/" />
     <meta property="og:title" content="Hackathons | naren7" />
     <meta property="og:description" content="Hackathons and projects built by Naren." />
-    <meta property="og:image" content="https://naren7.me/images/og/hackathons-card.jpg" />
+    <meta property="og:image" content="https://naren7.me/images/og/hackathons-card-v2.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -28,7 +75,7 @@
     <meta name="twitter:creator" content="@ntbnaren7" />
     <meta name="twitter:title" content="Hackathons | naren7" />
     <meta name="twitter:description" content="Hackathons and projects built by Naren." />
-    <meta name="twitter:image" content="https://naren7.me/images/og/hackathons-card.jpg" />
+    <meta name="twitter:image" content="https://naren7.me/images/og/hackathons-card-v2.jpg" />
     <meta name="twitter:image:alt" content="Hackathons by naren7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=circle" />
   </head>

@@ -21,7 +21,7 @@ export default {
       return page({
         title: "Unsubscribe",
         heading: "Unsubscribe from new blog emails?",
-        message: "You won't get any more emails from naren7's raven.",
+        message: "You won't get any more new blog emails from me.",
         form: buttonForm("Unsubscribe", { token }),
       });
     }

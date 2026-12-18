@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "../../data/portfolio";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
 import "../../styles/quote-designs.css";
 
 // The quote in two parts, so a design can set the key phrase apart.
@@ -65,21 +64,8 @@ function Reveal() {
   );
 }
 
-/** The closing quote. Phones keep their own. */
+/** The closing quote. */
 export function QuoteSection() {
-  const desktop = useMediaQuery("(min-width: 0px)");
-  if (!desktop) {
-    return (
-      <div className="quote full-divider">
-        <blockquote>"{profile.quote}"</blockquote>
-        <p>
-          <span />
-          {profile.quoteAuthor}
-          <span />
-        </p>
-      </div>
-    );
-  }
   return (
     <div className="qd full-divider">
       <Reveal />

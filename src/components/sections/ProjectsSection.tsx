@@ -1,9 +1,6 @@
-import { projects, sectionIntros } from "../../data/portfolio";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { projects } from "../../data/portfolio";
 import { ProjectsDesktop } from "./ProjectsDesktop";
 import { Icon } from "../ui/Icon";
-import { SectionHeading } from "../ui/SectionHeading";
-import { ViewAllLink } from "../ui/ViewAllLink";
 
 const technologyLabels: Record<string, string> = {
   next: "Next.js",
@@ -19,15 +16,11 @@ const technologyLabels: Record<string, string> = {
 };
 
 export function ProjectsSection({ archive = false }: { archive?: boolean }) {
-  // The desktop home page shows the projects as Mac windows; the archive page
-  // and phones keep the cards.
-  const desktop = useMediaQuery("(min-width: 0px)");
-  if (!archive && desktop) return <ProjectsDesktop />;
+  // The home page shows the projects as Mac windows; the archive page keeps
+  // the cards.
+  if (!archive) return <ProjectsDesktop />;
   return (
     <section id="projects" className="portfolio-section projects-section">
-      {!archive && (
-        <SectionHeading intro={sectionIntros.projects}>Projects</SectionHeading>
-      )}
       <div className="projects-grid">
         {projects.map((project) => (
           <article className="project-card" key={project.name}>
@@ -96,13 +89,6 @@ export function ProjectsSection({ archive = false }: { archive?: boolean }) {
           </article>
         ))}
       </div>
-      {!archive && (
-        <ViewAllLink
-          href="/projects/"
-          external={false}
-          arrow="arrow-up-right"
-        />
-      )}
     </section>
   );
 }

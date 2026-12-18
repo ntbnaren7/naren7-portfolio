@@ -18,14 +18,15 @@ const roundBudgetMs = 200_000;
 const sendGapMs = 600; // Stays under Resend's default 2 requests per second.
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// The post's 1200x630 social image, or the site-wide one if it has none.
+// The post's 1200x630 social image, the email's header; without one the
+// email falls back to the mercury banner.
 async function coverImage(origin, slug) {
   const url = `${origin}/images/blogs/${slug}/og.jpg`;
   const response = await fetch(url, {
     method: "HEAD",
     signal: AbortSignal.timeout(5000),
   }).catch(() => null);
-  return response?.ok ? url : `${origin}/images/og/home.jpg`;
+  return response?.ok ? url : null;
 }
 
 function authorized(request) {

@@ -17,6 +17,7 @@ import { blogEditorial } from "./data/blog-editorial";
 import { blogs, profile } from "./data/portfolio";
 import { useBlogLikes } from "./hooks/useBlogLikes";
 import { blogReturnUrl, scrollIntoBlog } from "./lib/blog-scroll";
+import { startReveal } from "./lib/reveal";
 
 const bodies = import.meta.glob<string>("./data/blogs/*.html", {
   eager: true,
@@ -248,3 +249,4 @@ flushSync(() => {
   );
 });
 if (post) scrollIntoBlog();
+startReveal();

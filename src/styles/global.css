@@ -1,8 +1,6 @@
 @import "./layout.css";
 @import "./sections.css";
 @import "./dialogs.css";
-@import "./buttons.css";
-@import "./booking-button.css";
 @import "./entry.css";
 @import "./shine-button.css";
 
@@ -212,45 +210,8 @@
   line-height: 16.5px;
   color: var(--muted);
 }
-.small-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--soft-border);
-  border-radius: 4px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 4%), transparent), var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 17px;
-  transition:
-    color 0.2s,
-    background 0.2s,
-    transform 0.2s;
-}
-.small-button:hover {
-  background: var(--surface-hover);
-  color: var(--foreground);
-}
-.small-button:active,
 .framed-button:active {
   transform: scale(0.98);
-}
-.primary-button {
-  background: linear-gradient(#fff, #f8f8f8 65%, #dedede);
-  color: #0a0a0a;
-  box-shadow:
-    inset 0 1px 1px #fff,
-    0 1px 2px #ffffff26;
-  border-color: #ffffff40;
-}
-.primary-button:hover {
-  background: #fff;
-  color: #0a0a0a;
 }
 .framed-button {
   position: relative;
@@ -435,26 +396,24 @@
 }
 
 /* ---------- Page transitions ---------- */
-/* Moving between pages is a plain crossfade: the old page fades out as the
-   new one fades in, with no movement. The dock is its own layer, so it stays put
-   while the page behind it changes. Browsers without view transitions get
-   the same easing on arrival. */
+/* Moving between pages, the old page fades out quickly and the new one's
+   content rises in (the reveal below), as on Mohan's site. The dock is its
+   own layer, so it stays put while the page behind it changes. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-  /* The old page stays put underneath and the new one fades in over it. The
-     default blend adds the two snapshots together, which flashes bright, so
-     it is switched to normal. */
+  /* The default blend adds the two snapshots together, which flashes bright,
+     so it is switched to normal. */
   :root:not(.theme-switching)::view-transition-group(root) {
     background: var(--desk, var(--background));
   }
   :root:not(.theme-switching)::view-transition-old(root) {
-    animation: none;
+    animation: page-out 200ms ease-out both;
     mix-blend-mode: normal;
   }
   :root:not(.theme-switching)::view-transition-new(root) {
-    animation: page-in 450ms ease-in-out both;
+    animation: none;
     mix-blend-mode: normal;
   }
   .dock-nav {
@@ -463,10 +422,15 @@
   ::view-transition-group(dock) {
     animation-duration: 0s;
   }
-  @supports not (view-transition-name: none) {
-    .portfolio-shell {
-      animation: page-in 500ms ease-in-out both;
-    }
+  /* The dock's old and new snapshots are blended "plus-lighter" by default,
+     which adds them together and flashes bright while they cross-fade. The
+     dock is the same on every page, so just show the new one, fully opaque. */
+  ::view-transition-old(dock) {
+    display: none;
+  }
+  ::view-transition-new(dock) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 }
 @keyframes page-out {
@@ -474,8 +438,28 @@
     opacity: 0;
   }
 }
-@keyframes page-in {
+
+/* ---------- Reveal ----------
+   Each block fades in while rising 18px, over 0.7s, the first time it comes
+   into view (src/lib/reveal.ts lists which blocks). `reveal-ready` is set in
+   each page's head, so the blocks are hidden from the very first paint. The
+   motion only fills backwards, so nothing keeps a transform afterwards. */
+:root.reveal-ready
+  :is(
+    #top > :is(.me, .portfolio-section, footer),
+    .blog-column .section-heading,
+    .blog-column :is(.hk-tile, .project-card, .highlight-card, .bd-toc > li),
+    .blog-column :is(.blog-post-header, .blog-post-body, .blog-post-footer)
+  ):not([data-revealed]) {
+  opacity: 0;
+}
+:root.reveal-ready [data-revealed] {
+  animation: reveal-rise 700ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--reveal-delay, 0ms) backwards;
+}
+@keyframes reveal-rise {
   from {
     opacity: 0;
+    transform: translate3d(0, 18px, 0);
   }
 }

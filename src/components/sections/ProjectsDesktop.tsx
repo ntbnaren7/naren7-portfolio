@@ -7,9 +7,20 @@ import { playSound } from "../../lib/sounds";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { GitHubCard } from "./GitHubCard";
-import { ProjectStatus } from "./ProjectWindow";
 import "../../styles/experience-timeline.css";
 import "../../styles/projects-showcase.css";
+
+/** A project's status as a quiet pill: a coloured dot and a word. */
+function ProjectStatus({ status }: { status: string }) {
+  return (
+    <span
+      className={`pj-status pj-status-${status.toLowerCase().replaceAll(" ", "-")}`}
+    >
+      <i aria-hidden="true" />
+      {status}
+    </span>
+  );
+}
 
 /**
  * The projects as Mac windows in a two-column grid
