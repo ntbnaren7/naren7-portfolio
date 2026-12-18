@@ -96,16 +96,16 @@ export async function sendEmail({
 // ---------------------------------------------------------------------------
 // Emails, drawn like the Get notified window and the link-preview cards: a
 // black card with a hairline edge, the silver mercury banner across the top,
-// the naren7 byline, a serif title, quiet grey text and the blue key. Table
+// the naren7 byline, a bold title, quiet grey text and the blue key. Table
 // layout and inline styles, since email clients ignore most CSS; images are
-// absolute URLs on the live site. Clients that can't load the serif fall back
-// to Georgia.
+// absolute URLs on the live site. Gmail and most clients don't load web fonts,
+// so text uses system fonts only. The welcome title, which never changes, is
+// an image so it can keep the site's Instrument Serif.
 
 const font =
   "-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif";
 const display =
   "-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif";
-const serif = "'Instrument Serif','New York',Georgia,'Times New Roman',serif";
 const color = {
   page: "#000000",
   card: "#0a0a0b",
@@ -157,9 +157,8 @@ ${name}
 <meta name="supported-color-schemes" content="dark">
 <title>${escapeHtml(siteName)}</title>
 <style>
-@font-face{font-family:"Instrument Serif";src:url(${site}/fonts/instrument-serif.woff2) format("woff2")}
 a{color:inherit}
-@media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.title{font-size:40px!important}}
+@media (max-width:600px){.px{padding-left:24px!important;padding-right:24px!important}.title{font-size:26px!important}}
 </style>
 </head>
 <body style="margin:0;padding:0;background:${color.page};">
@@ -195,7 +194,7 @@ ${content}
 }
 
 function emailTitle(inner) {
-  return `<h1 class="title" style="margin:0 0 14px;font-family:${serif};font-size:46px;line-height:1;font-weight:400;letter-spacing:-0.01em;color:#ffffff;">${inner}</h1>`;
+  return `<h1 class="title" style="margin:0 0 12px;font-family:${display};font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.025em;color:#ffffff;">${inner}</h1>`;
 }
 
 // The blue key from the site, as a bulletproof button.
@@ -235,7 +234,7 @@ export function welcomeEmail({ unsubscribeUrl, siteUrl, latest }) {
   const html = emailLayout({
     siteUrl,
     preheader: "Next time I publish a new blog, it lands right here.",
-    content: `${emailTitle("You're in.")}
+    content: `<h1 style="margin:0 0 14px;line-height:0;"><img src="${escapeHtml(siteUrl)}/images/email/title-youre-in.png" width="141" height="52" alt="You're in." style="display:block;width:141px;height:52px;border:0;font-family:${display};font-size:30px;font-weight:700;line-height:52px;color:#ffffff;"></h1>
 <p style="margin:0;">Thanks for subscribing. Next time I publish a new blog, it lands right here with a link to it. One email per blog, no newsletter, nothing else.</p>
 ${latest ? `${latestCell(latest, latestUrl, siteUrl)}\n${emailButton(latestUrl, "Read the latest blog")}` : emailButton(siteUrl, "Visit naren7.me")}`,
     footer: unsubscribeFooter(unsubscribeUrl),
