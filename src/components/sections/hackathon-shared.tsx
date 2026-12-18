@@ -52,7 +52,7 @@ function HostMark({
   return <span className="hk-mark-mono">{letters}</span>;
 }
 
-/** The short word for a result, shared by the designs. */
+/** The short word for a result, shared by the tiles and the details window. */
 export const kindLabel = {
   win: "Winner",
   "runner-up": "Runner-up",

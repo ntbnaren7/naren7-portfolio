@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import "../../styles/github-designs.css";
+import "../../styles/github-calendar.css";
 import snapshot from "../../data/github-activity.json";
 import { timeoutSignal } from "../../lib/timeout-signal";
 

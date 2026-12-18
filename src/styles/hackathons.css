@@ -44,7 +44,7 @@
   flex: none;
 }
 
-/* ---------- Design 9: bento ---------- */
+/* ---------- The bento grid ---------- */
 .hk-bento {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -276,7 +276,7 @@ button.hk-tile:focus-visible {
   max-width: 88px;
 }
 
-/* Design 5: the college events as a row of three tiles under the grid. */
+/* The college events as a row of three tiles under the grid. */
 .hk-bento.hk-bento-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 110px;

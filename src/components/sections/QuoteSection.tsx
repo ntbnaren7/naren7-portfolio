@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "../../data/portfolio";
-import "../../styles/quote-designs.css";
+import "../../styles/quote.css";
 
 // The quote in two parts, so a design can set the key phrase apart.
 const lead =

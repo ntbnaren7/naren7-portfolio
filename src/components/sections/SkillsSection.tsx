@@ -1,5 +1,5 @@
 import { SectionHeading } from "../ui/SectionHeading";
-import { SkillsMarquee } from "./SkillsDesigns";
+import { SkillsMarquee } from "./SkillsMarquee";
 
 export function SkillsSection() {
   return (

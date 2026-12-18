@@ -48,7 +48,7 @@ export type SkillGroup = { id: string; name: string; items: Skill[] };
 const byName = new Map(skills.map((skill) => [skill[0], skill]));
 const pick = (names: string[]) => names.map((name) => byName.get(name)!);
 
-/** The same skills, sorted into five families for the desktop designs. */
+/** The same skills, sorted into the five rows of the skills marquee. */
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",

@@ -1,10 +1,10 @@
 import { ArrowUpRight, Flame, Heart } from "lucide-react";
 import { blogs as blogsData } from "../../data/portfolio";
 import type { blogs } from "../../data/portfolio";
-import "../../styles/blog-designs.css";
+import "../../styles/blog-list.css";
 
 type Post = (typeof blogs)[number];
-export type DesignProps = {
+export type BlogContentsProps = {
   posts: Post[];
   likes: Record<string, { count: number } | undefined>;
 };
@@ -33,7 +33,13 @@ function shortDate(date: string) {
   return match ? `${match[2]} ${match[1]}, '${match[3]}` : date;
 }
 
-function Meta({ post, likes }: { post: Post; likes: DesignProps["likes"] }) {
+function Meta({
+  post,
+  likes,
+}: {
+  post: Post;
+  likes: BlogContentsProps["likes"];
+}) {
   const count = likes[post.slug]?.count ?? 0;
   return (
     <span className="bd-meta">
@@ -54,7 +60,7 @@ function Meta({ post, likes }: { post: Post; likes: DesignProps["likes"] }) {
   );
 }
 
-/** The title line every design shares: big title, dotted leader, arrow. */
+/** A post's title line: big title, dotted leader, arrow. */
 function TitleLine({ post }: { post: Post }) {
   return (
     <span className="bd-toc-line">
@@ -67,7 +73,7 @@ function TitleLine({ post }: { post: Post }) {
 }
 
 /** The posts as a book's table of contents: big titles with dotted leaders. */
-export function BlogContents({ posts, likes }: DesignProps) {
+export function BlogContents({ posts, likes }: BlogContentsProps) {
   return (
     <ol className="bd-toc">
       {posts.map((post) => (

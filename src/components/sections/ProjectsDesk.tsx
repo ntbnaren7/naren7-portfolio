@@ -30,7 +30,7 @@ function ProjectStatus({ status }: { status: string }) {
  * status on one line, the description, then the stack on the left with the Visit
  * key on the right. They are fixed in place.
  */
-export function ProjectsDesktop() {
+export function ProjectsDesk() {
   return (
     <section
       id="projects"

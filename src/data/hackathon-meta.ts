@@ -1,4 +1,4 @@
-// What the Hackathons designs say about each event beyond its name: who ran it
+// What the hackathons section says about each event beyond its name: who ran it
 // (a host in hackathon-hosts.ts, for its logo), the city, the year where it is
 // known, and one line on the result. Keyed by the event's name in
 // hackathons.ts. Results are worded from the data there, never invented.

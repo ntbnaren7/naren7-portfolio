@@ -6,7 +6,7 @@ import { MenuClock } from "../MenuClock";
 import { SocialIcon } from "../ui/SocialIcon";
 import { PixelCity } from "./PixelCity";
 // For --silver, the heading's brushed fill (pages without the quote need it).
-import "../../styles/quote-designs.css";
+import "../../styles/quote.css";
 import "../../styles/site-footer.css";
 
 const pages = [

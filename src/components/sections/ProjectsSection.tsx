@@ -1,5 +1,5 @@
 import { projects } from "../../data/portfolio";
-import { ProjectsDesktop } from "./ProjectsDesktop";
+import { ProjectsDesk } from "./ProjectsDesk";
 import { Icon } from "../ui/Icon";
 
 const technologyLabels: Record<string, string> = {
@@ -18,7 +18,7 @@ const technologyLabels: Record<string, string> = {
 export function ProjectsSection({ archive = false }: { archive?: boolean }) {
   // The home page shows the projects as Mac windows; the archive page keeps
   // the cards.
-  if (!archive) return <ProjectsDesktop />;
+  if (!archive) return <ProjectsDesk />;
   return (
     <section id="projects" className="portfolio-section projects-section">
       <div className="projects-grid">

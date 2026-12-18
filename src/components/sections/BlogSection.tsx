@@ -5,7 +5,7 @@ import { useBlogLikes } from "../../hooks/useBlogLikes";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
-import { BlogContents } from "./BlogDesigns";
+import { BlogContents } from "./BlogContents";
 
 export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();

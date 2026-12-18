@@ -114,7 +114,7 @@
 /* ---------- Phones (below 768px) ---------- */
 @media (max-width: 767px) {
   /* Phones end the page at the last line; the hackathons archive keeps
-     room for the dock (hackathon-designs.css). */
+     room for the dock (hackathons.css). */
   .blog-column {
     padding-bottom: 0;
   }

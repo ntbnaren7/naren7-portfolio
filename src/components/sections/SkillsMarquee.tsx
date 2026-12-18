@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { brandColours } from "../../data/brand-colours";
 import { skillGroups, type Skill } from "../../data/skills";
 import { Icon } from "../ui/Icon";
-import "../../styles/skills-designs.css";
+import "../../styles/skills-marquee.css";
 
 // Each logo's own colour. Marks that are plain black or white (Next.js,
 // OpenAI, shadcn/ui, Express) have none, and stay neutral.
