@@ -103,7 +103,7 @@ function BlogPage() {
       current="blogs"
       footer={post ? "Thanks for reading." : undefined}
       accent={editorial?.accent}
-      layout={post ? "reader" : editorial?.layout}
+      layout={post ? "reader" : undefined}
     >
       {post ? (
         <Reader

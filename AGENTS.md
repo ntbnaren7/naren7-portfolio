@@ -4,7 +4,7 @@
 
 Portfolio7 is a desktop-first React and TypeScript portfolio built with Vite. `src/main.tsx` mounts `src/App.tsx`, which composes the page and manages theme and dialog state. Page sections live in `src/components/sections/`, shared controls in `src/components/ui/`, and hooks in `src/hooks/`.
 
-Edit portfolio content in `src/data/`, including `portfolio.ts`, `socials.ts`, and the static GitHub activity snapshots. Keep section IDs in sync with the navigation entries in `portfolio.ts`. Shared styles and theme tokens live in `src/styles/`. Put published fonts and icons in `public/`. Images (`public/images/`) and the resume (`public/resume/`) also live there locally, but they are gitignored and never committed: they are served from the Vercel Blob store `naren7-assets` (see below). Use `assets-to-use/` for local staging.
+Edit portfolio content in `src/data/`, including `portfolio.ts`, `socials.ts`, and the static GitHub activity snapshots. Keep section IDs in sync with the navigation entries in `portfolio.ts`. Shared styles and theme tokens live in `src/styles/`. Put published fonts and icons in `public/`. Images (`public/images/`) and the resume (`public/resume/`) also live there locally, but they are gitignored and never committed: they are served from the Vercel Blob store `naren7-assets` (see below).
 
 ## Development Commands
 
@@ -24,7 +24,7 @@ Images and the resume are not in git. Locally they sit in `public/images/` and `
 
 ## Coding Style
 
-Use two-space indentation, double quotes, and semicolons in TypeScript. Follow existing names such as `ProjectsSection.tsx` for page components, `useActiveSection.ts` for hooks, and `social-hover-card.css` for stylesheets. Use existing CSS theme tokens and shared UI components when extending a section. Tailwind and shadcn theme mappings live in `src/styles/shadcn.css`.
+Use two-space indentation, double quotes, and semicolons in TypeScript. Follow existing names such as `ProjectsSection.tsx` for page components, `useActiveSection.ts` for hooks, and `social-icons.css` for stylesheets. Use existing CSS theme tokens and shared UI components when extending a section. Tailwind and shadcn theme mappings live in `src/styles/shadcn.css`.
 
 ## Testing
 

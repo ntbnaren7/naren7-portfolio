@@ -1,16 +1,8 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Calendar,
-  ChevronDown,
-  CircleDot,
-  FileText,
   Mail,
-  MapPin,
   Moon,
-  Network,
-  Pin,
-  Search,
   Sun,
   type LucideIcon,
 } from "lucide-react";
@@ -76,16 +68,8 @@ const techIcons: Record<string, IconType> = {
 const uiIcons: Record<string, LucideIcon> = {
   "arrow-right": ArrowRight,
   "arrow-up-right": ArrowUpRight,
-  calendar: Calendar,
-  "chevron-down": ChevronDown,
-  "circle-dot": CircleDot,
-  "file-text": FileText,
   mail: Mail,
-  "map-pin": MapPin,
   moon: Moon,
-  network: Network,
-  pin: Pin,
-  search: Search,
   sun: Sun,
 };
 

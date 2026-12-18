@@ -1,9 +1,9 @@
 // Shared pieces of the blog subscription functions. Files under api/_lib are
 // not deployed as functions of their own.
-import { createHash, randomBytes } from "node:crypto";
+import { createHash } from "node:crypto";
 import postgres from "postgres";
 
-export const siteName = "naren7";
+const siteName = "naren7";
 export const sender = "Naren <blog@naren7.me>";
 // Confirmation links from the old double opt-in flow stay valid this long.
 export const confirmWindowDays = 7;
@@ -24,7 +24,6 @@ export function database() {
   return sql;
 }
 
-export const newToken = () => randomBytes(32).toString("base64url");
 export const hashToken = (token) =>
   createHash("sha256").update(token).digest("hex");
 
@@ -40,7 +39,7 @@ export function normalizeEmail(value) {
   return email.length <= 254 && emailPattern.test(email) ? email : null;
 }
 
-export function escapeHtml(value) {
+function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -123,9 +122,9 @@ const color = {
 // its own colour after Gmail inverts it (blend). The blend rules only match
 // inside Gmail (`u + .body`), and images stay outside blend wrappers, which
 // would invert them.
-const keep = (c) => `background-color:${c};background-image:linear-gradient(${c},${c});`;
-const blend = (inner) =>
-  `<div class="gs"><div class="gd">${inner}</div></div>`;
+const keep = (c) =>
+  `background-color:${c};background-image:linear-gradient(${c},${c});`;
+const blend = (inner) => `<div class="gs"><div class="gd">${inner}</div></div>`;
 const blendInline = (inner) =>
   `<span class="gs" style="display:inline-block;"><span class="gd" style="display:inline-block;">${inner}</span></span>`;
 
@@ -140,13 +139,7 @@ const links = {
 // as on the home hero, and the name beside the avatar under the banner. The
 // whole header (banner, avatar and name) is one image: clients like Gmail drop
 // negative margins, and slicing it left a visible seam.
-function emailLayout({
-  siteUrl,
-  preheader,
-  cover,
-  content,
-  footer,
-}) {
+function emailLayout({ siteUrl, preheader, cover, content, footer }) {
   const site = escapeHtml(siteUrl);
   const header = cover
     ? `<a href="${escapeHtml(cover.href)}" style="text-decoration:none;"><img src="${escapeHtml(cover.src)}" width="560" alt="${escapeHtml(cover.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:17px 17px 0 0;background:#000;"></a>`
@@ -283,9 +276,7 @@ export function newPostEmail({
   const html = emailLayout({
     siteUrl,
     preheader: post.description,
-    cover: imageUrl
-      ? { src: imageUrl, href: postUrl, alt: post.title }
-      : null,
+    cover: imageUrl ? { src: imageUrl, href: postUrl, alt: post.title } : null,
     content: `${blend(`<p style="margin:0 0 10px;font-family:${font};font-size:13px;font-weight:500;color:${color.grey};">New blog &middot; ${meta}</p>
 ${emailTitle(`<a href="${escapeHtml(postUrl)}" style="color:#ffffff;text-decoration:none;">${escapeHtml(post.title)}</a>`)}
 <p style="margin:0;font-size:16px;color:${color.body};">${escapeHtml(post.description)}</p>`)}

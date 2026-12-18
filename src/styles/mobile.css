@@ -537,7 +537,9 @@
 
 /* Hackathons and highlights archives: the back button stays in view while
    scrolling (all sizes). */
-:root .blog-column:has(:is(.hackathons-archive, .highlights-archive)) .sp-crumb {
+:root
+  .blog-column:has(:is(.hackathons-archive, .highlights-archive))
+  .sp-crumb {
   position: sticky;
   top: 0;
   z-index: 30;

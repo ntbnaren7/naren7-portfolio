@@ -7,7 +7,6 @@ type BlogResource = {
 
 type BlogEditorial = {
   accent: "cool" | "warm";
-  layout?: "essay";
   cover: string;
   coverAlt: string;
   resources: BlogResource[];
@@ -18,7 +17,6 @@ type BlogEditorial = {
 export const blogEditorial: Record<string, BlogEditorial> = {
   "you-have-no-idea-how-cracked-people-are": {
     accent: "warm",
-    layout: "essay",
     cover: "/images/blogs/you-have-no-idea-how-cracked-people-are/cover.webp",
     coverAlt:
       "A student in a dim corridor looks into a warmly lit room where young builders are gathered.",
