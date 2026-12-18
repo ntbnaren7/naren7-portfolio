@@ -229,7 +229,7 @@ const unsubscribeFooter = (unsubscribeUrl) =>
 
 /** Sent right after someone subscribes in the Get notified window. */
 export function welcomeEmail({ unsubscribeUrl, siteUrl, latest }) {
-  const subject = "You're in. New blogs from naren7, straight to your inbox";
+  const subject = "You'll hear from me next blog";
   const latestUrl = latest ? new URL(latest.url, siteUrl).href : null;
   const html = emailLayout({
     siteUrl,
