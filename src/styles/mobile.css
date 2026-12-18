@@ -582,19 +582,18 @@
   }
 }
 
-/* Hackathons archive: the back button stays in view while scrolling. */
-@media (max-width: 767px) {
-  :root .blog-column:has(.hackathons-archive) .sp-crumb {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    padding-top: calc(14px + env(safe-area-inset-top, 0px));
-    pointer-events: none;
-  }
-  :root .blog-column:has(.hackathons-archive) .sp-crumb a {
-    pointer-events: auto;
-  }
+/* Hackathons archive: the back button stays in view while scrolling (all sizes). */
+:root .blog-column:has(.hackathons-archive) .sp-crumb {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  pointer-events: none;
 }
+:root .blog-column:has(.hackathons-archive) .sp-crumb a {
+  pointer-events: auto;
+}
+
 
 /* Blog titles: smaller on phones only. */
 @media (max-width: 767px) {
