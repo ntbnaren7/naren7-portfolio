@@ -1265,16 +1265,13 @@
     font-size: 26px;
   }
 
-  .reader-byline {
-    gap: 14px;
-  }
-
   .reader-date {
     padding-left: 14px;
   }
 
   /* No room on the line: the reads take their own row under the byline. */
   .reader-byline {
+    gap: 14px;
     flex-wrap: wrap;
     row-gap: 12px;
   }

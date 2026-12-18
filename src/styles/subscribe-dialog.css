@@ -86,7 +86,8 @@ dialog.subscribe-dialog[open]::backdrop {
     opacity: 0;
   }
 }
-dialog.subscribe-dialog :is(p, h2, ul) {
+/* No class weight, so each element's own margin wins. */
+:where(dialog.subscribe-dialog) :is(p, h2, ul) {
   margin: 0;
 }
 dialog.subscribe-dialog :where(button, input) {
@@ -180,7 +181,7 @@ dialog.subscribe-dialog::after {
   letter-spacing: -0.01em;
 }
 .subscribe-note {
-  margin-top: 12px !important;
+  margin-top: 12px;
   color: var(--card-grey);
   font-size: 14px;
   line-height: 1.5;
@@ -308,12 +309,12 @@ dialog.subscribe-dialog::after {
   pointer-events: none;
 }
 .subscribe-message {
-  margin-top: 6px !important;
+  margin-top: 6px;
   color: #ff453a;
   font-size: 12px;
 }
 .subscribe-message:empty {
-  margin-top: 0 !important;
+  margin-top: 0;
 }
 
 /* Keys: the blue key used across the site, and a quiet glass one. */

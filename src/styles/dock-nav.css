@@ -7,10 +7,13 @@
   display: none;
 }
 
-/* With the dock the page is a little narrower: 824px, halfway between the
-   production site's 768px and the top bar's 880px column. */
-:root[data-nav="dock"] {
-  --column-width: min(824px, 100% - 64px);
+/* With the dock the page is a little narrower on laptops and desktops:
+   824px, halfway between the production site's 768px and the top bar's 880px
+   column. Phones use the full width (end of global.css). */
+@media (min-width: 768px) {
+  :root[data-nav="dock"] {
+    --column-width: min(824px, 100% - 64px);
+  }
 }
 
 :root[data-nav="dock"] .menu-bar {

@@ -36,7 +36,7 @@
     transparent
   );
 }
-:root .footer-dots {
+.footer-dots {
   display: none;
 }
 /* The top bar's look, opening the page-ending hero: copyright and the time. */
@@ -241,12 +241,13 @@
 /* ---------- Phones (below 768px) ---------- */
 @media (max-width: 767px) {
   /* ---------- Footer ---------- */
-  .sf-inner h3 {
-    font-size: 26px;
+  /* The dock carries the clock on phones, so the footer's menu bar goes. */
+  :root[data-nav="dock"] .menu-bar.sf-bar {
+    display: none;
   }
 
-  .sf-inner {
-    padding-inline: 20px;
+  .sf-inner h3 {
+    font-size: 26px;
   }
 
   .footer-dots {
@@ -258,6 +259,7 @@
   }
 
   .sf-inner {
+    padding-inline: 20px;
     padding-top: 28px;
   }
 }

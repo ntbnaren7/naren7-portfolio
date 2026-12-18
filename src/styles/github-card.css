@@ -224,7 +224,7 @@
   }
 
   /* "View my GitHub" matches the "View All" button size on phones. */
-  :root .gh-foot .gh-button {
+  .gh-foot .gh-button {
     gap: 6px;
     height: 28px;
     padding: 0 12px 0 14px;
@@ -234,7 +234,7 @@
     letter-spacing: -0.01em;
   }
 
-  :root .gh-foot .gh-button svg {
+  .gh-foot .gh-button svg {
     width: 13px;
     height: 13px;
   }

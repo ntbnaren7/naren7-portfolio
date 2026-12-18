@@ -76,7 +76,9 @@
     transform 0.25s ease,
     background 0.25s ease;
 }
-:root[data-theme="light"] .hk-tile {
+/* The archive's tiles are white in the light theme; the home page's use the
+   silver of light.css. */
+:root[data-theme="light"] .hackathons-archive .hk-tile {
   background: linear-gradient(160deg, #fff, #f0f0f3);
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 8%),
@@ -266,7 +268,8 @@ button.hk-tile:focus-visible {
 .hk-tile:not(.hk-tile-big) .hk-cross {
   font-size: 13px;
 }
-/* A single logo shares its row with a tag, so it is kept to a sensible size. */
+/* A single logo shares its row with a tag, so it is kept to a sensible size.
+   Logos carry their height inline (hackathon-hosts.ts), hence !important. */
 .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img {
   height: auto !important;
   max-height: 24px;
@@ -418,8 +421,8 @@ button.hk-tile:focus-visible {
     font-size: 9.5px;
   }
 
-  :root .hk-tile-chip,
-  :root .hk-tile-chip[data-kind] {
+  .hk-tile-chip,
+  .hk-tile-chip[data-kind] {
     padding: 1px 4px;
     font-size: 6px;
     line-height: 1.3;
@@ -475,19 +478,19 @@ button.hk-tile:focus-visible {
 }
 
 /* Hackathons archive (all screen sizes): one full-size card per event. */
-:root .hackathons-archive .hk-bento,
-:root .hackathons-archive .hk-bento.hk-bento-three {
+.hackathons-archive .hk-bento,
+.hackathons-archive .hk-bento.hk-bento-three {
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: auto;
   gap: 12px;
 }
 
-:root .hackathons-archive .hk-bento-three {
+.hackathons-archive .hk-bento-three {
   margin-top: 12px;
 }
 
-:root .hackathons-archive .hk-tile,
-:root .hackathons-archive .hk-tile-big {
+.hackathons-archive .hk-tile,
+.hackathons-archive .hk-tile-big {
   grid-column: auto;
   grid-row: auto;
   gap: 10px;
@@ -496,8 +499,8 @@ button.hk-tile:focus-visible {
   border-radius: 10px;
 }
 
-:root .hackathons-archive .hk-tile strong,
-:root .hackathons-archive .hk-tile-big strong {
+.hackathons-archive .hk-tile strong,
+.hackathons-archive .hk-tile-big strong {
   display: block;
   overflow: visible;
   font-size: 17px;
@@ -505,49 +508,45 @@ button.hk-tile:focus-visible {
   -webkit-line-clamp: unset;
 }
 
-:root .hackathons-archive .hk-tile-note,
-:root .hackathons-archive .hk-tile-kicker,
-:root .hackathons-archive .hk-tile-venue,
-:root .hackathons-archive .hk-tile-big .hk-tile-note {
+.hackathons-archive .hk-tile-note,
+.hackathons-archive .hk-tile-kicker,
+.hackathons-archive .hk-tile-venue,
+.hackathons-archive .hk-tile-big .hk-tile-note {
   font-size: 13px;
   line-height: 1.4;
 }
 
-:root .hackathons-archive .hk-tile-venue {
+.hackathons-archive .hk-tile-venue {
   white-space: normal;
 }
 
-:root .hackathons-archive .hk-tile-mark,
-:root .hackathons-archive .hk-tile-big .hk-tile-mark {
+.hackathons-archive .hk-tile-mark,
+.hackathons-archive .hk-tile-big .hk-tile-mark {
   width: auto;
   height: 28px;
 }
 
-:root .hackathons-archive .hk-tile-mark .hk-mark-img,
-:root .hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
-:root .hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
-:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
-:root
-  .hackathons-archive
-  .hk-tile:not(.hk-tile-big)
-  .hk-tile-marks
-  .hk-mark-img {
+.hackathons-archive .hk-tile-mark .hk-mark-img,
+.hackathons-archive .hk-tile-big .hk-tile-mark .hk-mark-img,
+.hackathons-archive .hk-tile-big .hk-tile-marks .hk-mark-img,
+.hackathons-archive .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img,
+.hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks .hk-mark-img {
   max-width: 120px;
   max-height: 28px;
 }
 
-:root .hackathons-archive .hk-tile-marks,
-:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
+.hackathons-archive .hk-tile-marks,
+.hackathons-archive .hk-tile:not(.hk-tile-big) .hk-tile-marks {
   gap: 10px;
 }
 
-:root .hackathons-archive .hk-cross,
-:root .hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
+.hackathons-archive .hk-cross,
+.hackathons-archive .hk-tile:not(.hk-tile-big) .hk-cross {
   font-size: 15px;
 }
 
-:root .hackathons-archive .hk-tile-chip,
-:root .hackathons-archive .hk-tile-chip[data-kind] {
+.hackathons-archive .hk-tile-chip,
+.hackathons-archive .hk-tile-chip[data-kind] {
   padding: 3px 8px;
   font-size: 10px;
   letter-spacing: 0.04em;
@@ -556,7 +555,7 @@ button.hk-tile:focus-visible {
 
 @media (max-width: 767px) {
   /* Hackathons archive: enough room under the last card for the dock to rest. */
-  :root .portfolio-column.blog-column:has(.hackathons-archive) {
+  .portfolio-column.blog-column:has(.hackathons-archive) {
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -12,6 +12,8 @@ import { useBlogReads } from "./hooks/useBlogReads";
 import { useBlogLikes } from "./hooks/useBlogLikes";
 import { blogReturnUrl, scrollIntoBlog } from "./lib/blog-scroll";
 import { startReveal } from "./lib/reveal";
+// The light theme's overrides load after every section's styles.
+import "./styles/light.css";
 
 const bodies = import.meta.glob<string>("./data/blogs/*.html", {
   eager: true,

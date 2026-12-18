@@ -35,6 +35,11 @@
   font-family: var(--font-text);
   letter-spacing: -0.01em;
 }
+@media (min-width: 768px) {
+  .me {
+    padding-bottom: 24px;
+  }
+}
 /* Low specificity, so each element's own margin wins. */
 :where(.me) h1,
 :where(.me) p {
@@ -620,20 +625,12 @@ a.me-key {
 }
 
 /* ---------- Phones (below 768px) ---------- */
-/* Phone layout (below 768px): the desktop design set in one narrow column,
-   with the bottom dock and smaller type. Every rule that changes the layout
-   sits inside the phone query, so nothing here reaches a laptop or desktop. */
-/* Phone-only pieces stay out of the desktop layout. */
+/* The short intro is a phone-only twin of the long one. */
 .me-lede-short {
   display: none;
 }
 
 @media (max-width: 767px) {
-  /* ---------- About me ---------- */
-  .me {
-    padding-top: 0;
-  }
-
   /* The banner runs edge to edge; the picture sits on its lower edge in the
        middle, with the zap and sound buttons either side, then the status,
        name and one-line intro centred beneath it. */
@@ -708,10 +705,6 @@ a.me-key {
     text-align: left;
   }
 
-  .me-actions {
-    justify-content: center;
-  }
-
   /* The social icons take a row of their own; Book a call and Resume share
        the row below, side by side. */
   .me-actions .me-socials {
@@ -719,16 +712,16 @@ a.me-key {
     justify-content: center;
   }
 
-  .me-actions {
-    flex-wrap: wrap;
-  }
-
   /* ---------- About me actions ---------- */
   .me-actions {
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
+  /* ---------- About me ---------- */
   .me {
+    padding-top: 0;
     padding-bottom: 28px;
   }
 }

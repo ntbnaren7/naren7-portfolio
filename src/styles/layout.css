@@ -367,9 +367,6 @@
   :root footer > :is(.quote, .qd) {
     position: relative;
   }
-  .me {
-    padding-bottom: 24px;
-  }
   /* No dotted field under the footer either. */
   .footer-dots::before {
     display: none;

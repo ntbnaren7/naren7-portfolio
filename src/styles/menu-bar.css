@@ -112,6 +112,6 @@
 @media (max-width: 767px) {
   /* The dock replaces the old top bar and the menu bar. */
   .menu-bar {
-    display: none !important;
+    display: none;
   }
 }

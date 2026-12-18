@@ -1,3 +1,7 @@
+import "../styles/shadcn.css";
+import "../styles/global.css";
+import "../styles/blog.css";
+import "../styles/subpage.css";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { ArrowLeft } from "lucide-react";
@@ -7,11 +11,6 @@ import { Icon } from "./ui/Icon";
 import { LiveClock } from "./ui/LiveClock";
 import { SiteFooter } from "./sections/SiteFooter";
 import { transitionTheme } from "../lib/theme-transition";
-import "../styles/shadcn.css";
-import "../styles/global.css";
-import "../styles/blog.css";
-import "../styles/subpage.css";
-import "../styles/light.css";
 
 const ResumeDialog = lazy(() =>
   import("./ResumeDialog").then(({ ResumeDialog }) => ({

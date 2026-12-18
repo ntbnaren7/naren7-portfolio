@@ -476,10 +476,6 @@
     --desk: var(--background);
   }
 
-  :root[data-nav="dock"] {
-    --column-width: 100%;
-  }
-
   body {
     font-size: 15px;
   }

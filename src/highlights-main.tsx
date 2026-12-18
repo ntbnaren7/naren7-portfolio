@@ -4,6 +4,8 @@ import { startReveal } from "./lib/reveal";
 import { PortfolioSubpage } from "./components/PortfolioSubpage";
 import { VercelTelemetry } from "./components/VercelTelemetry";
 import { HighlightsSection } from "./components/sections/HighlightsSection";
+// The light theme's overrides load after every section's styles.
+import "./styles/light.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
