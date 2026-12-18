@@ -30,7 +30,7 @@ export function App() {
   const desktop = useMediaQuery("(min-width: 0px)");
   const [intro, setIntro] = useState(
     () =>
-      !document.documentElement.classList.contains("blog-return") &&
+      !document.documentElement.classList.contains("home-return") &&
       shouldPlayIntro(),
   );
   const endIntro = useCallback(() => setIntro(false), []);

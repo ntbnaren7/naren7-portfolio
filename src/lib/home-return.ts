@@ -1,0 +1,74 @@
+// Coming back to the home page from another page puts you exactly where you
+// left it. The home page saves its scroll position as you leave, and the back
+// links on the other pages open `/?return=<section>`, which restores it (or,
+// if you never were on the home page this visit, jumps to that section).
+
+const storeKey = "portfolio-home-scroll";
+
+export const homeReturnUrl = (section: string) => `/?return=${section}`;
+
+/** Call once on the home page: remembers where you were when you leave. */
+export function rememberHomeScroll() {
+  addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem(storeKey, String(Math.round(scrollY)));
+    } catch {
+      /* Then the section is the fallback. */
+    }
+  });
+}
+
+function savedScroll() {
+  try {
+    const value = sessionStorage.getItem(storeKey);
+    return value === null ? undefined : Number(value);
+  } catch {
+    return undefined;
+  }
+}
+
+/** The section named by `?return=`, if this load is a return to home. */
+export function returnSection() {
+  return new URLSearchParams(location.search).get("return");
+}
+
+/** True when this load came from the browser's back or forward button. */
+export function isHistoryLoad() {
+  const navigation = performance.getEntriesByType("navigation")[0] as
+    PerformanceNavigationTiming | undefined;
+  return navigation?.type === "back_forward";
+}
+
+/**
+ * Puts the page back where you left it. Call right after the first render,
+ * while the page is laid out but not yet painted.
+ */
+export function restoreHomeScroll(section: string | null) {
+  history.scrollRestoration = "manual";
+  if (section) {
+    try {
+      history.replaceState(history.state, "", "/");
+    } catch {
+      /* The address just keeps its ?return. */
+    }
+  }
+
+  const target = () => {
+    const saved = savedScroll();
+    if (saved !== undefined) return saved;
+    const element = section && document.getElementById(section);
+    if (!element) return 0;
+    const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+    return element.getBoundingClientRect().top + scrollY - margin;
+  };
+
+  const top = target();
+  scrollTo({ top, behavior: "instant" });
+  // Web fonts can nudge the layout once they arrive; settle again unless the
+  // visitor has already scrolled.
+  void document.fonts.ready.then(() => {
+    if (Math.abs(scrollY - top) < 2) {
+      scrollTo({ top: target(), behavior: "instant" });
+    }
+  });
+}

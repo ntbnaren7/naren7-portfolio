@@ -6,7 +6,7 @@ import { HackathonsSection } from "./components/sections/HackathonsSection";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <PortfolioSubpage label={<h1>Hackathons</h1>} backHref="/#hackathons">
+    <PortfolioSubpage label={<h1>Hackathons</h1>} backHref="/?return=hackathons">
       <HackathonsSection archive />
     </PortfolioSubpage>
     <VercelTelemetry />

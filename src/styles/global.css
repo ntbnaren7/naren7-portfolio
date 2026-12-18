@@ -435,27 +435,37 @@
 }
 
 /* ---------- Page transitions ---------- */
-/* Moving between pages is a plain crossfade: the old page fades out as the
-   new one fades in, with no movement. The dock is its own layer, so it stays put
-   while the page behind it changes. Browsers without view transitions get
-   the same easing on arrival. */
+/* Moving between pages: the old page fades out as it lifts away, and the new
+   one fades in as it lifts into place. Going back to the portfolio runs the
+   same motion downwards. The dock is its own layer, so it stays put while the
+   page behind it changes. Browsers without view transitions get the same
+   arrival on the new page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-  /* The old page stays put underneath and the new one fades in over it. The
-     default blend adds the two snapshots together, which flashes bright, so
-     it is switched to normal. */
+  /* The default blend adds the two snapshots together, which flashes bright,
+     so it is switched to normal. */
   :root:not(.theme-switching)::view-transition-group(root) {
     background: var(--desk, var(--background));
   }
   :root:not(.theme-switching)::view-transition-old(root) {
-    animation: none;
+    animation: page-lift-out 240ms ease-in both;
     mix-blend-mode: normal;
   }
   :root:not(.theme-switching)::view-transition-new(root) {
-    animation: page-in 450ms ease-in-out both;
+    animation: page-lift-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
     mix-blend-mode: normal;
+  }
+  :root:not(.theme-switching):active-view-transition-type(
+      back
+    )::view-transition-old(root) {
+    animation-name: page-drop-out;
+  }
+  :root:not(.theme-switching):active-view-transition-type(
+      back
+    )::view-transition-new(root) {
+    animation-name: page-drop-in;
   }
   .dock-nav {
     view-transition-name: dock;
@@ -475,17 +485,31 @@
   }
   @supports not (view-transition-name: none) {
     .portfolio-shell {
-      animation: page-in 500ms ease-in-out both;
+      animation: page-lift-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
   }
 }
-@keyframes page-out {
+@keyframes page-lift-out {
   to {
     opacity: 0;
+    transform: translateY(-8px);
   }
 }
-@keyframes page-in {
+@keyframes page-lift-in {
   from {
     opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes page-drop-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes page-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }

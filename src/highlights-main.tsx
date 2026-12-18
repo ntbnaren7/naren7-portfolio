@@ -8,7 +8,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <PortfolioSubpage
       label={<h1>Highlights</h1>}
-      backHref="/#highlights"
+      backHref="/?return=highlights"
       backLabel="Back to highlights"
     >
       <HighlightsSection archive />

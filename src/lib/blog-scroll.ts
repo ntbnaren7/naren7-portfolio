@@ -1,4 +1,6 @@
-export const blogReturnUrl = "/?return=blogs";
+import { homeReturnUrl } from "./home-return";
+
+export const blogReturnUrl = homeReturnUrl("blogs");
 
 export function scrollIntoBlog() {
   const previous = new URL(document.referrer || location.href);
@@ -21,25 +23,6 @@ export function scrollIntoBlog() {
     behavior: "instant",
   });
   animateScroll(() => 0);
-}
-
-export function scrollBackToBlogs() {
-  const section = document.getElementById("blogs");
-  if (!section) return;
-
-  const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-  const target = () =>
-    section.getBoundingClientRect().top + window.scrollY - margin;
-
-  // Update the URL without triggering the browser's immediate fragment jump.
-  history.replaceState(history.state, "", "/#blogs");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    void document.fonts.ready.then(() => {
-      window.scrollTo({ top: target(), behavior: "instant" });
-    });
-    return;
-  }
-  animateScroll(target);
 }
 
 function animateScroll(target: () => number) {

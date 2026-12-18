@@ -37,10 +37,24 @@
         // If the transition starts before the page has rendered, skip it: the
         // old page then stays up until this one paints, instead of fading in
         // an empty (white) page.
+        // Going back to the portfolio (its back links, or the browser's back
+        // button) runs the page motion the other way.
+        var returning = /[?&]return=/.test(location.search);
         addEventListener("pagereveal", function (event) {
-          if (event.viewTransition && !document.getElementById("app-ready")) {
-            event.viewTransition.skipTransition();
+          var transition = event.viewTransition;
+          if (!transition) return;
+          if (!document.getElementById("app-ready")) {
+            transition.skipTransition();
+            return;
           }
+          var activation = window.navigation && navigation.activation;
+          var back =
+            returning ||
+            (activation &&
+              activation.navigationType === "traverse" &&
+              activation.from &&
+              activation.entry.index < activation.from.index);
+          if (back && transition.types) transition.types.add("back");
         });
       })();
     </script>
