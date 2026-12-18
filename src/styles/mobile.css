@@ -535,21 +535,25 @@
   }
 }
 
-/* Hackathons archive: the back button stays in view while scrolling (all sizes). */
-:root .blog-column:has(.hackathons-archive) .sp-crumb {
+/* Hackathons and highlights archives: the back button stays in view while
+   scrolling (all sizes). */
+:root .blog-column:has(:is(.hackathons-archive, .highlights-archive)) .sp-crumb {
   position: sticky;
   top: 0;
   z-index: 30;
   padding-top: calc(14px + env(safe-area-inset-top, 0px));
   pointer-events: none;
 }
-:root .blog-column:has(.hackathons-archive) .sp-crumb a {
+:root
+  .blog-column:has(:is(.hackathons-archive, .highlights-archive))
+  .sp-crumb
+  a {
   pointer-events: auto;
 }
 
 /* Blog titles: smaller on phones only. */
 @media (max-width: 767px) {
-  .bd-toc-line strong {
+  :root .bd-toc-line strong {
     font-size: 18px;
     line-height: 1.3;
     letter-spacing: -0.025em;
@@ -558,12 +562,12 @@
 
 /* "Popular" tag: smaller on phones only. */
 @media (max-width: 767px) {
-  .bd-popular {
+  :root .bd-popular {
     gap: 3px;
     padding: 2px 8px 2px 6px;
     font-size: 9px;
   }
-  .bd-popular > svg {
+  :root .bd-popular > svg {
     width: 9px;
     height: 9px;
   }
@@ -571,33 +575,38 @@
 
 /* Blog titles stay on one line on phones. */
 @media (max-width: 767px) {
-  .bd-toc-line {
+  /* Each row is held to the column, so a long title or the Popular tag
+     can't push it past the screen's edge. */
+  :root .bd-toc a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .bd-toc-line {
     gap: 8px;
   }
-  .bd-toc-line strong {
+  :root .bd-toc-line strong {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .bd-toc-line i {
+  :root .bd-toc-line i {
     display: none;
   }
-  .bd-toc-line .bd-popular,
-  .bd-toc-line .lucide {
+  :root .bd-toc-line .bd-popular,
+  :root .bd-toc-line .lucide {
     flex: none;
   }
-  .bd-toc-line strong {
+  :root .bd-toc-line strong {
     flex: 0 1 auto;
   }
-  .bd-toc-line {
+  :root .bd-toc-line {
     align-items: center;
   }
 }
 
 /* Blog titles: small enough to fit on one line on phones. */
 @media (max-width: 767px) {
-  .bd-toc-line strong {
+  :root .bd-toc-line strong {
     font-size: 14px;
     letter-spacing: -0.02em;
   }
@@ -611,11 +620,11 @@
   :root .bd-toc-line > .bd-popular {
     display: none !important;
   }
-  .bd-toc .bd-meta {
+  :root .bd-toc .bd-meta {
     display: flex;
     width: 100%;
   }
-  .bd-toc .bd-popular-slot {
+  :root .bd-toc .bd-popular-slot {
     display: flex;
     flex: 1 1 auto;
     justify-content: flex-end;
@@ -652,5 +661,25 @@
   }
   .bd-date-short {
     display: inline;
+  }
+}
+
+/* The highlights archive on phones: one card per row across the column,
+   instead of the desktop's 12-column wall squeezed into a phone's width. */
+@media (max-width: 767px) {
+  :root .highlights-archive.hl-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0 24px;
+  }
+  :root .highlights-archive.hl-grid .highlight-card:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+  :root .highlights-archive .highlight-image {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  :root .highlights-archive .highlight-caption {
+    min-height: 0;
   }
 }

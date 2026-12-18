@@ -1,0 +1,1342 @@
+/* The blog reader (Reader.tsx): everything flush left across the full
+ * column the home page uses, ornaments between sections. Two typefaces only:
+ * Instrument Serif for the title, subtitle, section headings and pull quotes;
+ * SF Pro for the reading text and everything small. The cover and the embed
+ * cards sit in the thin silver bezel used around the avatars. The post bodies
+ * are never changed, only how they are set. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+.blog-shell {
+  --sf:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    system-ui, sans-serif;
+  --serif: "Instrument Serif", "New York", Georgia, serif;
+}
+
+/* The silver bezel: a conic sweep of silvers with light caught across it.
+   On white the silver needs more contrast to read as an edge. */
+.reader {
+  --bezel: conic-gradient(
+    from 220deg,
+    #f5f5f8,
+    #8e8e98,
+    #fafafc,
+    #6a6a74,
+    #e9e9ee,
+    #f5f5f8
+  );
+  --bezel-light: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 70%),
+    transparent 30%,
+    rgb(255 255 255 / 30%) 100%
+  );
+  --key: #2b7ce2;
+  --hair: color-mix(in srgb, var(--foreground) 14%, transparent);
+  position: relative;
+  padding-bottom: 32px;
+  font-family: var(--sf);
+}
+
+:root[data-theme="light"] .reader {
+  --bezel: conic-gradient(
+    from 220deg,
+    #d1d1d6,
+    #8e8e93,
+    #e5e5ea,
+    #6e6e73,
+    #c7c7cc,
+    #d1d1d6
+  );
+  --bezel-light: linear-gradient(transparent, transparent);
+  --key: #1f6ad8;
+}
+
+/* The page's own header (back arrow and name) in SF Pro too. */
+.blog-shell[data-layout="reader"] .sp-crumb-label {
+  font-family: var(--sf);
+}
+
+.blog-shell[data-layout="reader"] .blog-dot-banner {
+  height: clamp(56px, 9vh, 96px);
+}
+
+/* ---- Header: topics, title, subtitle, byline, cover --------------------- */
+
+.reader .blog-post-header,
+.reader .blog-post-body {
+  padding-block: 0;
+}
+
+/* The tags sit as far below the back link as the title sits below them. */
+.reader .reader-head {
+  padding-top: 32px;
+}
+
+/* Tags as Apple-style pills: a soft fill, a hairline inner edge and a lit
+   top, the text in SF at its normal spacing. */
+.reader .reader-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 28px;
+}
+
+.reader-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 9%),
+    rgb(255 255 255 / 5%)
+  );
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .reader-tag {
+  background: linear-gradient(180deg, #fff, #f5f5f7);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 12%),
+    0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.reader .reader-title {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 66px;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+}
+
+.reader .reader-dek {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+/* Naren and the read time, a thin divider and the date, the likes on the
+   right edge. */
+.reader-byline {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.reader-byline-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reader-date {
+  padding-left: 20px;
+  border-left: 1px solid var(--hair);
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* How many people have read the post, on the right edge of the byline
+   (shown once the count arrives, rising in like the like count). The like
+   itself waits for the end of the post. */
+.reader .reader-readers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: blog-like-count-in 240ms ease-out both;
+}
+
+.reader-readers svg {
+  color: var(--subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-readers {
+    animation: none;
+  }
+}
+
+/* The framed square avatar with the silver bezel, as on the home hero. */
+.reader-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 10px;
+  object-fit: cover;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%),
+      transparent 30%,
+      rgb(255 255 255 / 30%) 100%
+    ),
+    conic-gradient(
+      from 220deg,
+      #f5f5f8,
+      #8e8e98,
+      #fafafc,
+      #6a6a74,
+      #e9e9ee,
+      #f5f5f8
+    );
+}
+
+.reader-byline-text {
+  display: grid;
+  gap: 2px;
+}
+
+.reader-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.reader-seal {
+  width: 16px;
+  height: 16px;
+}
+
+.reader-when {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.reader-cover {
+  margin: 44px 0 0;
+}
+
+/* The cover in the thin silver bezel. One element draws both (the bezel is
+   the image's border box), so the curve is antialiased once and the edge
+   stays clean. */
+.reader-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--bezel-light) border-box,
+    var(--bezel) border-box;
+  filter: grayscale(1);
+  transition: filter 430ms ease;
+}
+
+.reader-cover img:hover {
+  filter: grayscale(0);
+}
+
+/* ---- The text ------------------------------------------------------------ */
+
+.reader-main {
+  margin-top: 52px;
+}
+
+/* "On this page", folded away until asked for. */
+.reader-outline {
+  margin-bottom: 36px;
+  /* Room for the sticky back arrow above and the dock below when the opened
+     list is scrolled into view. */
+  scroll-margin: 80px 0 120px;
+}
+
+.reader-outline > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reader-outline > button:hover {
+  background: color-mix(in srgb, var(--foreground) 13%, transparent);
+}
+
+.reader-outline > button svg {
+  color: var(--muted);
+  transition: transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reader-outline > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.reader-outline-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 320ms ease;
+}
+
+.reader-outline > button[aria-expanded="true"] + .reader-outline-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.reader-outline-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reader-outline ol {
+  display: grid;
+  gap: 2px;
+  max-width: 560px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-outline a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px 0;
+  color: var(--body-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.reader-outline a:hover,
+.reader-outline li[data-active] a {
+  color: var(--foreground);
+}
+
+.reader-toc-num {
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-outline li[data-active] .reader-toc-num {
+  color: var(--key);
+}
+
+/* The post body. */
+.reader .reader-body {
+  color: var(--body-text);
+  font-size: 18px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.reader .reader-body > * + * {
+  margin-top: 1.1em;
+}
+
+/* Section headings: an ornament, the number, then the title. */
+.reader .reader-body h2 {
+  margin-top: 2.4em;
+  padding-top: 0;
+  scroll-margin-top: 32px;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  /* Fill the line, as the title does; "balance" halved long headings into
+     two short lines. "pretty" only stops a lone last word. */
+  text-wrap: pretty;
+}
+
+.reader .reader-body h2::before {
+  content: "· · ·";
+  display: block;
+  margin-bottom: 30px;
+  color: var(--subtle);
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 0.4em;
+}
+
+.reader .reader-body h2:first-child::before {
+  content: none;
+}
+
+.reader .reader-num {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader .reader-body h3 {
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+/* Pull quotes: large, in Instrument Serif italic, a thin line beside them. */
+.reader .reader-body blockquote:has(strong) {
+  margin-block: 1.6em;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-inline-start: 2px solid var(--hair);
+  background: none;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 32px;
+  font-style: italic;
+  line-height: 1.22;
+}
+
+.reader .reader-body blockquote:has(strong) strong {
+  font-weight: 400;
+}
+
+.reader .reader-body blockquote {
+  border-inline-start-color: var(--hair);
+}
+
+/* A phrase underlined by hand in the site's blue (the resume key's blue): a
+   slightly uneven stroke that dips and rises, drawn under the words. */
+.reader .reader-scribble {
+  padding-bottom: 0.08em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2355a0f2'/%3E%3Cstop offset='1' stop-color='%232b7ce2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 9.5C28 7.2 52 6.4 84 7.6S146 9.8 172 7.1C182 6.1 191 5.8 197 6.6' fill='none' stroke='url(%23b)' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M10 11.4C46 9.6 92 9.9 138 10.4' fill='none' stroke='url(%23b)' stroke-width='1.4' stroke-linecap='round' opacity='.55' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    left 100% / 100% 0.34em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.reader .reader-body .essay-dialogue {
+  padding-inline-start: 0;
+  border: 0;
+}
+
+/* Lines of speech quoted in the running text. */
+.reader .reader-said {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.reader .reader-body .essay-citation {
+  color: var(--key);
+}
+
+/* A name in the text that links out, as T-Hub and WSAudiology do in the
+   experience timeline: plain text with a small raised arrow, blue on hover. */
+.reader .reader-body .essay-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.reader .reader-body .essay-link svg {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: -1px;
+  vertical-align: 0.55em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.reader .reader-body .essay-link:is(:hover, :focus-visible) {
+  color: #2997ff;
+}
+
+:root[data-theme="light"]
+  .reader
+  .reader-body
+  .essay-link:is(:hover, :focus-visible) {
+  color: #0066cc;
+}
+
+.reader .reader-body .essay-link:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+
+/* ---- Embeds -------------------------------------------------------------
+   Threads, Reddit posts and excerpts sit in one kind of cell: a dark panel in
+   the thin silver bezel (the bezel is the border box, the fill the padding
+   box), SF Pro throughout. */
+.reader .reader-body :is(.essay-reddit, .essay-excerpt) {
+  --card-fill: linear-gradient(180deg, #121213, #0b0b0c);
+  margin: 2.2em 0;
+  padding: 20px 22px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background:
+    var(--card-fill) padding-box,
+    var(--bezel-light) border-box,
+    var(--bezel) border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 18px 40px -24px rgb(0 0 0 / 80%);
+  font-family: var(--sf);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+:root[data-theme="light"]
+  .reader
+  .reader-body
+  :is(.essay-reddit, .essay-excerpt) {
+  --card-fill: linear-gradient(180deg, #fff, #fafafa);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 18px 40px -28px rgb(0 0 0 / 22%);
+}
+
+/* The social embeds (Reddit posts and threads) drop the bezel for a plain
+   hairline edge; only the photo excerpt keeps it, as the cover does. */
+.reader .reader-body :is(.essay-reddit, .essay-excerpt--thread) {
+  border: 1px solid var(--hair);
+  background: var(--card-fill);
+}
+
+/* Small grey label at the top or foot of a cell. */
+.reader .reader-body .essay-excerpt figcaption {
+  padding: 0;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* A thread: framed avatars joined by a hairline, Naren with the seal. */
+.reader .reader-body .essay-excerpt--thread figcaption {
+  margin-bottom: 18px;
+}
+
+/* The avatar's top lines up with the top of the name and text beside it. */
+.reader .reader-body .essay-thread-post {
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.reader .reader-body .essay-thread-post + .essay-thread-post {
+  margin-top: 18px;
+}
+
+.reader .reader-body .essay-thread-post:not(:last-child)::before {
+  inset: 40px auto -14px 16.5px;
+  width: 1px;
+  background: linear-gradient(var(--hair), transparent);
+}
+
+.reader .reader-body .essay-thread-post img {
+  width: 34px;
+  height: 34px;
+  padding: 1.5px;
+  border-radius: 9px;
+  object-fit: cover;
+  background:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 70%),
+      transparent 30%,
+      rgb(255 255 255 / 30%) 100%
+    ),
+    conic-gradient(
+      from 220deg,
+      #f5f5f8,
+      #8e8e98,
+      #fafafc,
+      #6a6a74,
+      #e9e9ee,
+      #f5f5f8
+    );
+}
+
+.reader .reader-body .essay-thread-author {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+.reader .reader-body .essay-thread-author::after {
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%237cb4ff'/><stop offset='.5' stop-color='%233b82f6'/><stop offset='.52' stop-color='%231f6af0'/><stop offset='1' stop-color='%233f8cff'/></linearGradient></defs><polygon points='12.00,1.40 14.36,3.21 17.30,2.82 18.43,5.57 21.18,6.70 20.79,9.64 22.60,12.00 20.79,14.36 21.18,17.30 18.43,18.43 17.30,21.18 14.36,20.79 12.00,22.60 9.64,20.79 6.70,21.18 5.57,18.43 2.82,17.30 3.21,14.36 1.40,12.00 3.21,9.64 2.82,6.70 5.57,5.57 6.70,2.82 9.64,3.21' fill='url(%23g)' stroke='url(%23g)' stroke-width='1.6' stroke-linejoin='round'/><path d='M7.6 12.3l3 3 5.8-6.2' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    center / contain no-repeat;
+  content: "";
+}
+
+.reader .reader-body .essay-thread-post p {
+  margin: 0;
+  color: var(--body-text);
+}
+
+/* A Reddit post: the subreddit tile and name, the title, a faded preview and
+   a full-width "Read more" row under a hairline. */
+.reader .reader-body .essay-reddit-meta {
+  display: grid;
+  grid-template-columns: 34px auto;
+  justify-content: start;
+  column-gap: 12px;
+  row-gap: 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* Reddit's logo in place of the "r/" tile (the text stays for screen
+   readers' sake but is hidden; the element is aria-hidden anyway). */
+.reader .reader-body .essay-reddit-avatar {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff4500' d='M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Z'/><g fill='%23fff' stroke='%23ff4500' stroke-width='.9'><circle cx='5.3' cy='11.4' r='2.3'/><circle cx='18.7' cy='11.4' r='2.3'/><ellipse cx='12' cy='14.2' rx='7.4' ry='5.1'/></g><path d='M12.2 9.2V7.6c0-1.3.9-2.3 2.3-2.4' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'/><circle cx='16.3' cy='5.2' r='1.8' fill='%23fff'/><g fill='%23ff4500'><ellipse cx='9' cy='13.4' rx='1.25' ry='1.45'/><ellipse cx='15' cy='13.4' rx='1.25' ry='1.45'/></g><path d='M9.4 16.4c1.6 1.1 3.6 1.1 5.2 0' fill='none' stroke='%23ff4500' stroke-width='.95' stroke-linecap='round'/></svg>")
+    center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+}
+
+.reader .reader-body .essay-reddit-meta strong {
+  align-self: end;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.reader .reader-body .essay-reddit-meta > span:last-child {
+  align-self: start;
+}
+
+.reader .reader-body .essay-reddit h3 {
+  margin: 16px 0 0;
+  color: var(--foreground);
+  font-family: var(--sf);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.reader .reader-body .essay-reddit-preview {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sf);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.reader .reader-body .essay-reddit-preview :is(p, strong) {
+  margin: 0;
+  font-weight: 400;
+}
+
+.reader .reader-body .essay-reddit-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px -22px -20px;
+  padding: 13px 22px 14px;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-radius: 0 0 11px 11px;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.reader .reader-body .essay-reddit-link span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--muted);
+  font-size: 12px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    translate 180ms ease;
+}
+
+.reader .reader-body .essay-reddit-link:hover {
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.reader .reader-body .essay-reddit-link:hover span {
+  background: var(--key);
+  color: #fff;
+  translate: 2px -2px;
+}
+
+.reader .reader-body .essay-reddit-link:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: -2px;
+}
+
+/* A photo with a line from the essay under it. */
+.reader .reader-body .essay-excerpt--photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.reader .reader-body .essay-excerpt--photo img {
+  border-radius: 0;
+}
+
+.reader .reader-body .essay-excerpt blockquote:has(strong) {
+  margin: 0;
+  padding: 18px 22px 0;
+  color: var(--foreground);
+  font-family: var(--sf);
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.reader .reader-body .essay-excerpt blockquote:has(strong) strong {
+  font-weight: 600;
+}
+
+.reader .reader-body .essay-excerpt--photo figcaption {
+  padding: 8px 22px 18px;
+}
+
+/* Inline art: the picture in a soft frame, the caption under it. */
+.reader .reader-body .blog-inline-art {
+  margin: 2.2em 0;
+}
+
+.reader .reader-body .blog-inline-art img {
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+}
+
+.reader .reader-body .blog-inline-art figcaption {
+  margin-top: 12px;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- After the text ------------------------------------------------------ */
+
+/* Further reading: a list of quiet cells. */
+.reader-resources {
+  margin-top: 56px;
+}
+
+.reader-resources h2 {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.reader-resources ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-resources a {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 14px 44px 14px 16px;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: background 180ms ease;
+}
+
+.reader-resources a:hover {
+  background: var(--surface-hover);
+}
+
+.reader-resources a svg {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--muted);
+}
+
+.reader-resource-source {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reader-resource-title {
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.reader-resource-text {
+  color: var(--body-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The end of the post: "Loved what you just read?" beside the heart, in a
+   plain cell with a hairline edge. The heart is the same live like button as in
+   the byline, here set in a larger pill with its count. */
+.reader .reader-foot {
+  --card-fill: linear-gradient(180deg, #121213, #0b0b0c);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding: 22px 24px;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--card-fill);
+}
+
+:root[data-theme="light"] .reader .reader-foot {
+  --card-fill: linear-gradient(180deg, #fff, #fafafa);
+}
+
+.reader-foot-ask {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.reader-foot-like {
+  flex-wrap: nowrap;
+}
+
+/* The heart on its own; the live count beside it sits in a small pill that
+   grows with the number of digits. */
+.reader .reader-foot .blog-like-button {
+  gap: 10px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reader .reader-foot .blog-like-button svg {
+  width: 22px;
+  height: 22px;
+  transition: scale 180ms ease;
+}
+
+.reader .reader-foot .blog-like-button:enabled:hover {
+  background: none;
+}
+
+.reader .reader-foot .blog-like-button:enabled:hover svg {
+  scale: 1.08;
+}
+
+.reader .reader-foot .blog-like-button:enabled:active svg {
+  scale: 0.92;
+}
+
+.reader .reader-foot .blog-like-count {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 9%),
+    rgb(255 255 255 / 5%)
+  );
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  color: var(--foreground);
+  line-height: 28px;
+  text-align: center;
+}
+
+:root[data-theme="light"] .reader .reader-foot .blog-like-count {
+  background: linear-gradient(180deg, #fff, #f5f5f7);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 12%),
+    0 1px 2px rgb(0 0 0 / 5%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader .reader-foot .blog-like-button svg {
+    transition: none;
+  }
+}
+
+/* After the post: similar blogs, then the others. Each post is a card in
+   the silver bezel: its cover, the date and read time, the serif title and
+   the subtitle. Covers wake into colour on hover, as the post cover does. */
+.reader-shelf {
+  margin-top: 56px;
+}
+
+.reader-shelf + .reader-shelf {
+  margin-top: 44px;
+}
+
+.reader-shelf h2 {
+  margin: 0 0 16px;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.reader-shelf ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-shelf a {
+  --card-fill: linear-gradient(180deg, #121213, #0b0b0c);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background:
+    var(--card-fill) padding-box,
+    var(--bezel-light) border-box,
+    var(--bezel) border-box;
+  color: inherit;
+  text-decoration: none;
+  transition: translate 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="light"] .reader-shelf a {
+  --card-fill: linear-gradient(180deg, #fff, #fafafa);
+}
+
+.reader-shelf a:hover {
+  translate: 0 -2px;
+}
+
+.reader-shelf a:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: 3px;
+}
+
+.reader-shelf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 430ms ease;
+}
+
+.reader-shelf a:is(:hover, :focus-visible) img {
+  filter: grayscale(0);
+}
+
+/* A lone card takes the full width, its cover beside the text. */
+.reader-shelf li:only-child {
+  grid-column: 1 / -1;
+}
+
+.reader-shelf li:only-child a {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  align-items: center;
+}
+
+.reader-shelf li:only-child img {
+  height: 100%;
+}
+
+.reader-shelf-text {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.reader-shelf-meta {
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.reader-shelf-title {
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.reader-shelf-dek {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* After the other blogs: madly., the build space. A bezelled cell with the
+   wordmark (on a plate in the madly. yellow, so its black edge reads on dark), the
+   three words as tilted stickers, what it is, and a Discord button. */
+.reader-madly {
+  margin-top: 56px;
+}
+
+.reader-madly h2 {
+  margin: 0 0 16px;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.reader-madly-card {
+  --card-fill: linear-gradient(180deg, #121213, #0b0b0c);
+  padding: 26px 26px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background:
+    var(--card-fill) padding-box,
+    var(--bezel-light) border-box,
+    var(--bezel) border-box;
+}
+
+:root[data-theme="light"] .reader-madly-card {
+  --card-fill: linear-gradient(180deg, #fff, #fafafa);
+}
+
+.madly-logo {
+  display: block;
+  width: 168px;
+  height: auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #febf03;
+  box-sizing: content-box;
+}
+
+.reader-madly-trio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+}
+
+.reader-madly-trio span {
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.reader-madly-trio span:nth-child(1) {
+  background: #febf03;
+  color: #000;
+  rotate: -2deg;
+}
+
+.reader-madly-trio span:nth-child(2) {
+  background: #e00000;
+  color: #fff;
+  rotate: 1.5deg;
+}
+
+.reader-madly-trio span:nth-child(3) {
+  background: #fff;
+  color: #000;
+  rotate: -1deg;
+}
+
+:root[data-theme="light"] .reader-madly-trio span:nth-child(3) {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
+}
+
+.reader-madly-tagline {
+  margin: 18px 0 0;
+  color: var(--foreground);
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.reader-madly-text {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.reader-madly-origin {
+  margin: 12px 0 0;
+  color: var(--body-text);
+  font-size: 14px;
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.reader-madly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+/* The note on the left, the Discord button on the right edge. */
+.reader-madly-join {
+  order: 1;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6b77f5, #5865f2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 8px 20px -10px rgb(88 101 242 / 70%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    filter 180ms ease,
+    scale 180ms ease;
+}
+
+.reader-madly-join svg {
+  width: 18px;
+  height: 18px;
+}
+
+.reader-madly-join:hover {
+  filter: brightness(1.08);
+}
+
+.reader-madly-join:active {
+  scale: 0.97;
+}
+
+.reader-madly-join:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: 3px;
+}
+
+.reader-madly-note {
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-madly-join,
+  .reader-shelf a,
+  .reader-shelf img,
+  .reader-cover img,
+  .reader-outline > button svg,
+  .reader-outline-panel {
+    transition: none;
+  }
+}
+
+/* ---- Phones -------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .reader-shelf ul {
+    grid-template-columns: 1fr;
+  }
+
+  /* More air around the section titles between the stacked cards. */
+  .reader-shelf + .reader-shelf,
+  .reader-madly {
+    margin-top: 64px;
+  }
+
+  .reader-shelf h2,
+  .reader-madly h2 {
+    margin-bottom: 20px;
+  }
+
+  .reader-shelf li:only-child a {
+    display: flex;
+  }
+
+  .reader-shelf li:only-child img {
+    height: auto;
+  }
+
+  .reader .reader-foot {
+    padding: 18px;
+  }
+
+  .reader-madly-card {
+    padding: 20px 18px;
+  }
+
+  .reader-madly-tagline {
+    font-size: 23px;
+  }
+
+  /* Phones keep the tagline and drop the longer description. */
+  .reader-madly-text {
+    display: none;
+  }
+
+  .reader-foot-ask {
+    font-size: 26px;
+  }
+
+  .reader-byline {
+    gap: 14px;
+  }
+
+  .reader-date {
+    padding-left: 14px;
+  }
+
+  /* No room on the line: the reads take their own row under the byline. */
+  .reader-byline {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .reader .reader-readers {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .reader .reader-body :is(.essay-reddit, .essay-excerpt) {
+    padding: 16px;
+  }
+
+  .reader .reader-body .essay-reddit-link {
+    margin: 14px -16px -16px;
+    padding-inline: 16px;
+  }
+
+  .reader .reader-body .essay-excerpt--photo {
+    padding: 0;
+  }
+
+  .reader .reader-body .essay-excerpt blockquote:has(strong) {
+    padding: 14px 16px 0;
+  }
+
+  .reader .reader-body .essay-excerpt--photo figcaption {
+    padding: 6px 16px 14px;
+  }
+
+  /* Smaller tag pills on phones. */
+  .reader .reader-kicker {
+    gap: 5px;
+  }
+
+  .reader-tag {
+    height: 23px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  /* Sized so every current title fits in two lines on 375px-430px phones. */
+  .reader .reader-title {
+    font-size: 36px;
+    line-height: 1.05;
+  }
+
+  .reader .reader-dek {
+    font-size: 21px;
+  }
+
+  .reader .reader-body {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .reader .reader-body h2 {
+    font-size: 32px;
+  }
+
+  /* Small enough that the pull quotes keep to three lines on a 375px phone. */
+  .reader .reader-body blockquote:has(strong) {
+    font-size: 20px;
+  }
+}
