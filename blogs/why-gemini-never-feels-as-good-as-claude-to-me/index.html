@@ -21,6 +21,14 @@
           }
         }).observe(document, { childList: true, subtree: true });
         setTimeout(ready, 3000);
+        // If the transition starts before the page has rendered, skip it: the
+        // old page then stays up until this one paints, instead of fading in
+        // an empty (white) page.
+        addEventListener("pagereveal", function (event) {
+          if (event.viewTransition && !document.getElementById("app-ready")) {
+            event.viewTransition.skipTransition();
+          }
+        });
       })();
     </script>
     <script>
