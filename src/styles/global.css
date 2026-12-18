@@ -463,6 +463,16 @@
   ::view-transition-group(dock) {
     animation-duration: 0s;
   }
+  /* The dock's old and new snapshots are blended "plus-lighter" by default,
+     which adds them together and flashes bright while they cross-fade. The
+     dock is the same on every page, so just show the new one, fully opaque. */
+  ::view-transition-old(dock) {
+    display: none;
+  }
+  ::view-transition-new(dock) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
   @supports not (view-transition-name: none) {
     .portfolio-shell {
       animation: page-in 500ms ease-in-out both;
