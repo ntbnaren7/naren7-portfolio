@@ -2,19 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CommandMenu } from "./components/CommandMenu";
 import { DockNav } from "./components/DockNav";
-import { MenuBar } from "./components/MenuBar";
-import { MobileNav } from "./components/MobileNav";
 import { BlogSection } from "./components/sections/BlogSection";
-import { ExperienceSection } from "./components/sections/ExperienceSection";
 import { ExperienceTimeline } from "./components/sections/ExperienceTimeline";
 import { HighlightsSection } from "./components/sections/HighlightsSection";
 import { GitHubActivitySection } from "./components/sections/GitHubActivitySection";
 import { HackathonsSection } from "./components/sections/HackathonsSection";
-// import { OpenSourceSection } from "./components/sections/OpenSourceSection";
-import { ProfileHeader } from "./components/sections/ProfileHeader";
 import { AboutSection } from "./components/about/AboutSection";
 import { HelloIntro, shouldPlayIntro } from "./components/intro/HelloIntro";
-import { useMediaQuery } from "./hooks/useMediaQuery";
 import { InsightsSection } from "./components/sections/InsightsSection";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
 import { QuoteSection } from "./components/sections/QuoteSection";
@@ -26,8 +20,6 @@ import { transitionTheme } from "./lib/theme-transition";
 export function App() {
   const [commandsOpen, setCommandsOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  // Desktop is getting the new About me; phones keep their own header for now.
-  const desktop = useMediaQuery("(min-width: 0px)");
   const [intro, setIntro] = useState(
     () =>
       !document.documentElement.classList.contains("home-return") &&
@@ -84,34 +76,21 @@ export function App() {
       <a className="skip-link" href="#experience">
         Skip to experience
       </a>
-      <MobileNav light={light} onToggleTheme={toggleTheme} />
-      {desktop && (
-        <DockNav
-          light={light}
-          onToggleTheme={toggleTheme}
-          onOpenCommands={() => setCommandsOpen(true)}
-          onOpenResume={() => setResumeOpen(true)}
-        />
-      )}
+      <DockNav
+        light={light}
+        onToggleTheme={toggleTheme}
+        onOpenCommands={() => setCommandsOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
       <main id="top" className="portfolio-column">
-        <MenuBar
-          light={light}
-          onToggleTheme={toggleTheme}
-          onOpenCommands={() => setCommandsOpen(true)}
+        <AboutSection
+          onOpenResume={() => setResumeOpen(true)}
+          onSayHello={() => setIntro(true)}
         />
-        {desktop ? (
-          <AboutSection
-            onOpenResume={() => setResumeOpen(true)}
-            onSayHello={() => setIntro(true)}
-          />
-        ) : (
-          <ProfileHeader onOpenResume={() => setResumeOpen(true)} />
-        )}
-        {desktop ? <ExperienceTimeline /> : <ExperienceSection />}
+        <ExperienceTimeline />
         <ProjectsSection />
         <HackathonsSection />
         <GitHubActivitySection />
-        {/* <OpenSourceSection /> */}
         <SkillsSection />
         <BlogSection />
         <HighlightsSection />

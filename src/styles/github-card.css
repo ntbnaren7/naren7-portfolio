@@ -112,23 +112,6 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
 }
-.gh-repo-meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.gh-repo-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.gh-repo-meta i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
 .gh-skeleton::before {
   content: "";
   width: 45%;
@@ -178,7 +161,6 @@
 }
 .gh-mac .gh-bar a,
 .gh-mac .gh-repos p,
-.gh-mac .gh-repo-meta,
 .gh-mac .gh-note {
   color: var(--win-title);
 }

@@ -130,11 +130,23 @@
   height: auto;
   margin: 30px auto 0;
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 22%,
+      #000 62%,
+      rgb(0 0 0 / 22%) 92%
+    ),
     linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent, #000 22%, #000 62%, rgb(0 0 0 / 22%) 92%),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 22%,
+      #000 62%,
+      rgb(0 0 0 / 22%) 92%
+    ),
     linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   mask-composite: intersect;
 }

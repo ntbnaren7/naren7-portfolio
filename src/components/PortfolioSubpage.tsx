@@ -3,7 +3,6 @@ import { flushSync } from "react-dom";
 import { ArrowLeft } from "lucide-react";
 import { CommandMenu } from "./CommandMenu";
 import { DockNav } from "./DockNav";
-import { MobileNav } from "./MobileNav";
 import { Icon } from "./ui/Icon";
 import { LiveClock } from "./ui/LiveClock";
 import { transitionTheme } from "../lib/theme-transition";
@@ -115,7 +114,6 @@ export function PortfolioSubpage({
       data-accent={accent}
       data-layout={layout}
     >
-      <MobileNav light={light} onToggleTheme={toggleTheme} />
       <main className="portfolio-column blog-column">
         <div className="sp-crumb">
           <a href={backHref} aria-label={backLabel} title={backLabel}>

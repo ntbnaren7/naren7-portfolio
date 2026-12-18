@@ -1,25 +1,8 @@
 import { hackathonHosts } from "../../data/hackathon-hosts";
 import { hackathonMeta } from "../../data/hackathon-meta";
 import { hackathons } from "../../data/hackathons";
-import { skills } from "../../data/skills";
 
 export type Hackathon = (typeof hackathons)[number];
-
-/** Icon names for the stack chips in the details windows. */
-export const showcaseTechIcons: Partial<Record<string, string>> = {
-  ...Object.fromEntries(skills),
-  "Gemini Live API": "gemini",
-  Gemini: "gemini",
-  SQLite: "sqlite",
-  Pandas: "pandas",
-  NumPy: "numpy",
-  TensorFlow: "tensorflow",
-  ESP32: "espressif",
-  YOLOv8s: "ultralytics",
-  "ONNX Runtime": "onnx",
-  OpenCV: "opencv",
-  Dart: "dart",
-};
 
 /** The extra facts for an event (host, city, result), if there are any. */
 export const metaFor = (event: Hackathon) => hackathonMeta[event.name];
@@ -32,7 +15,7 @@ export const hostFor = (event: Hackathon) =>
  * The mark for an event: the host's own logo in one grey tone, or, where the
  * event has no logo, a monogram of its name.
  */
-export function HostMark({
+function HostMark({
   event,
   height = 26,
   clamp = true,

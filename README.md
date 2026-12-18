@@ -46,7 +46,7 @@ one thing though: the personal stuff is mine. my photos, resume, banners and the
   - website: [ashutoshx7.me](https://www.ashutoshx7.me/)
   - github: [@Ashutoshx7](https://github.com/Ashutoshx7)
   - x: [@Ashutosh_7x7](https://x.com/Ashutosh_7x7)
-- the buttons are from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI), also built by Ashutosh: the glowing resume button, the liquid-metal download button, and the shine on "get notified"
+- the shine on "get notified" is from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI), also built by Ashutosh
 - fonts are [Geist](https://vercel.com/font) and [Instrument Serif / Sans](https://fonts.google.com/specimen/Instrument+Serif), all open-licensed
 
 that's all. if you build something cool off this, i'd love to see it ✌️

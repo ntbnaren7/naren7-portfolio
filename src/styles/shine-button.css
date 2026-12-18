@@ -95,16 +95,12 @@
 }
 
 /* The bell gives a small ring when the button is hovered or focused. */
-.bell-icon-body,
-.bell-icon-clapper {
+.bell-icon-body {
   transform-box: view-box;
   transform-origin: 12px 3px;
 }
 .shine-button:is(:hover, :focus-visible) .bell-icon-body {
   animation: bell-ring 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-.shine-button:is(:hover, :focus-visible) .bell-icon-clapper {
-  animation: bell-clapper 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 @keyframes bell-ring {
   0%,
@@ -127,24 +123,6 @@
     transform: rotate(2deg);
   }
 }
-@keyframes bell-clapper {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  15% {
-    transform: translateX(-1.6px);
-  }
-  30% {
-    transform: translateX(1.4px);
-  }
-  45% {
-    transform: translateX(-0.9px);
-  }
-  60% {
-    transform: translateX(0.5px);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .shine-button,
@@ -154,8 +132,7 @@
   }
   .shine-button-label,
   .shine-button-border,
-  .shine-button .bell-icon-body,
-  .shine-button .bell-icon-clapper {
+  .shine-button .bell-icon-body {
     animation: none;
   }
   .shine-button-label {

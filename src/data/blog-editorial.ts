@@ -24,7 +24,8 @@ export const blogEditorial: Record<string, BlogEditorial> = {
   },
   "why-gemini-never-feels-as-good-as-claude-to-me": {
     accent: "cool",
-    cover: "/images/blogs/why-gemini-never-feels-as-good-as-claude-to-me/cover.webp",
+    cover:
+      "/images/blogs/why-gemini-never-feels-as-good-as-claude-to-me/cover.webp",
     coverAlt:
       "Two glowing paths through a circuit board, one looping around a fault light and the other tracing back through several chips.",
     resources: [
@@ -53,7 +54,8 @@ export const blogEditorial: Record<string, BlogEditorial> = {
   },
   "is-entrepreneurship-gen-z-main-character-moment": {
     accent: "warm",
-    cover: "/images/blogs/is-entrepreneurship-gen-z-main-character-moment/cover.webp",
+    cover:
+      "/images/blogs/is-entrepreneurship-gen-z-main-character-moment/cover.webp",
     coverAlt:
       "A young maker checks a prototype at a home workbench beside a laptop and packages ready to ship.",
     resources: [

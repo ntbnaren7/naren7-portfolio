@@ -1,6 +1,5 @@
-/* The Hackathons designs under review (design lab, `data-hackathons`). They
-   share the Experience section's surfaces; this file holds what is new: the
-   host marks, and each design in turn. */
+/* Hackathons: the host marks and the bento. They share the Experience
+   section's surfaces; this file holds what is new. */
 
 /* A host's mark: its logo in one grey tone, or a monogram where it has none. */
 .hk-mark {
@@ -40,27 +39,6 @@
 }
 .hk-dialog .xp-win-head p {
   margin: 2px 0 0;
-}
-.xp-win-foot .hk-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: auto;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 9px;
-  background: rgb(255 255 255 / 7%);
-  box-shadow: inset 0 0 0 1px var(--about-hairline);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-}
-:root[data-theme="light"] .xp-win-foot .hk-link {
-  background: rgb(0 0 0 / 5%);
-}
-.xp-win-foot .hk-link:hover {
-  background: rgb(255 255 255 / 12%);
 }
 .xp-win-foot .pj-visit svg {
   flex: none;

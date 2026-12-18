@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import "../../styles/github-designs.css";
 import snapshot from "../../data/github-activity.json";
-import { sectionIntros } from "../../data/portfolio";
-import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { timeoutSignal } from "../../lib/timeout-signal";
 
 type Calendar = Omit<typeof snapshot, "username">;
@@ -63,7 +61,6 @@ function dayDescription(day: ContributionDay) {
 }
 
 export function GitHubActivitySection() {
-  const desktop = useMediaQuery("(min-width: 0px)");
   const calendarRef = useRef<HTMLDivElement>(null);
   const [cached] = useState(readCachedCalendar);
   const [liveCalendar, setLiveCalendar] = useState<Calendar | null>(
@@ -154,9 +151,7 @@ export function GitHubActivitySection() {
       aria-labelledby="activity-title"
     >
       <div className="section-heading full-divider">
-        <h2 id="activity-title">
-          {desktop ? "how I\u2019ve shipped / activity." : "GitHub Activity"}
-        </h2>
+        <h2 id="activity-title">how I’ve shipped / activity.</h2>
         <span className="activity-total" role="status">
           {liveCalendar ? (
             <>
@@ -171,7 +166,6 @@ export function GitHubActivitySection() {
           )}
         </span>
       </div>
-      <p className="section-callout">{sectionIntros.activity}</p>
       <div className="activity-calendar">
         <div className="calendar-scroll" ref={calendarRef}>
           <div className="calendar-months">

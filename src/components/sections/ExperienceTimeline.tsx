@@ -128,7 +128,7 @@ const arrowPools = [
  * bloom around it, and a dark arrow that turns to point down when the details
  * are open.
  */
-export function DetailsArrow() {
+function DetailsArrow() {
   return (
     <button
       type="button"

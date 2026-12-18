@@ -43,8 +43,7 @@
 
 /* ---------- Banner ---------- */
 /* A slim 4:1 strip with tight corners, holding one of the retro poster
-   images (3:1, cropped to the strip around its subject; the design lab
-   picks which for now). The profile picture sits over its lower left. */
+   images (3:1, cropped to the strip around its subject). The profile picture sits over its lower left. */
 .me-banner {
   position: relative;
   aspect-ratio: 4 / 1;

@@ -37,8 +37,8 @@ const sections: { id: string; label: string; Icon: () => ReactNode }[] = [
 
 /**
  * The bottom dock: the few sections that matter most, the resume, search and
- * the theme toggle, as a floating row of icons with the six-colour outline. Shown in place of the menu bar when the
- * design lab sets `data-nav="dock"` (see dock-nav.css).
+ * the theme toggle, as a floating row of icons with the six-colour outline
+ * (see dock-nav.css).
  */
 export function DockNav({
   light,

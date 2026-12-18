@@ -79,20 +79,6 @@ dialog::backdrop {
   color: var(--subtle);
   font-size: 11px;
 }
-.dialog-close {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: block;
-  width: 28px;
-  height: 28px;
-  margin: -8px -8px 8px auto;
-  border-radius: 50%;
-  background: var(--selected);
-  color: var(--foreground);
-  font-size: 22px;
-  line-height: 1;
-}
 
 :root[data-theme="light"] .command-menu::backdrop {
   background: rgb(0 0 0 / 40%);
@@ -155,85 +141,6 @@ dialog::backdrop {
     transition: none;
   }
 }
-/* Banner: the site's knight art, fading into the dialog, with the avatar. */
-.subscribe-banner {
-  position: relative;
-  height: 112px;
-  background:
-    linear-gradient(to bottom, transparent 35%, var(--surface)),
-    url("/images/hero/knight-banner-dark.webp") center 62% / cover;
-}
-:root[data-theme="light"] .subscribe-banner {
-  background:
-    linear-gradient(to bottom, transparent 35%, var(--surface)),
-    url("/images/hero/knight-banner-light.webp") center 62% / cover;
-}
-/* The messenger raven perches on the banner's edge. Pixel art: keep it
-   crisp and move it in whole-pixel steps. */
-.subscribe-raven {
-  position: absolute;
-  bottom: -34px;
-  left: 12px;
-  width: 96px;
-  height: 96px;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 45%));
-  animation: raven-bob 2.4s steps(1) infinite;
-}
-.subscribe-raven img {
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-}
-.subscribe-raven[data-done] {
-  animation: raven-hop 700ms steps(6) both;
-}
-@keyframes raven-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
-}
-@keyframes raven-hop {
-  0% {
-    transform: translate(0, 0);
-  }
-  40% {
-    transform: translate(6px, -14px) rotate(-4deg);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-:root[data-theme="light"] .subscribe-raven {
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 18%));
-}
-.subscribe-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 15%);
-  border-radius: 50%;
-  background: rgb(0 0 0 / 45%);
-  color: #f4f4f5;
-  backdrop-filter: blur(8px);
-  transition:
-    background 0.2s,
-    transform 0.2s;
-}
-.subscribe-close:hover,
-.subscribe-close:focus-visible {
-  background: rgb(0 0 0 / 70%);
-  transform: rotate(90deg);
-}
 .subscribe-body {
   padding: 50px 24px 20px;
 }
@@ -245,28 +152,6 @@ dialog::backdrop {
   font-family: var(--font-mono, "Geist Mono", ui-monospace, monospace);
   font-size: 11px;
   letter-spacing: 0.02em;
-}
-.subscribe-live-dot {
-  position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22c55e;
-}
-.subscribe-live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: inherit;
-  animation: subscribe-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes subscribe-ping {
-  75%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
 }
 .subscribe-body h2 {
   margin-top: 8px;
@@ -454,15 +339,8 @@ dialog::backdrop {
   text-decoration: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .subscribe-spinner,
-  .subscribe-live-dot::after,
-  .subscribe-raven,
-  .subscribe-raven[data-done] {
+  .subscribe-spinner {
     animation: none;
-  }
-  .subscribe-close:hover,
-  .subscribe-close:focus-visible {
-    transform: none;
   }
 }
 :root[data-theme="light"] .subscribe-dialog {

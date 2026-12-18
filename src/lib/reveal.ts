@@ -4,8 +4,9 @@
 // 0.1s apart. The hidden state and the motion live in global.css; the head of
 // every page adds `reveal-ready` to <html> so nothing shows before it starts.
 
-/** What rises in: the home page's sections, and the items on the other pages. */
-export const revealTargets = [
+/** What rises in: the home page's sections, and the items on the other pages.
+ * global.css hides the same list until each one is revealed; keep them in step. */
+const revealTargets = [
   "#top > :is(.me, .portfolio-section, footer)",
   ".blog-column .section-heading",
   ".blog-column :is(.hk-tile, .project-card, .highlight-card, .bd-toc > li)",
@@ -68,7 +69,10 @@ export function startReveal() {
           reveal(element, Math.min(index * stepMs, maxDelayMs));
         });
       },
-      { threshold: 0.1 },
+      // A block reveals once it is a little way into the screen. This is
+      // measured from the bottom edge rather than as a share of the block, so
+      // a block taller than the screen (a long post) still reveals.
+      { rootMargin: "0px 0px -10% 0px" },
     );
     const watch = (scope: ParentNode) => {
       scope.querySelectorAll(revealTargets).forEach((element) => {
@@ -76,10 +80,19 @@ export function startReveal() {
       });
     };
     watch(document);
-    // Content that renders later (loaded posts, live data) joins in too.
-    new MutationObserver(() => watch(document)).observe(
-      document.getElementById("root") ?? document.body,
-      { childList: true, subtree: true },
-    );
+    // Content that renders later (loaded posts, live data) joins in too,
+    // checked at most once a frame.
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        watch(document);
+      });
+    }).observe(document.getElementById("root") ?? document.body, {
+      childList: true,
+      subtree: true,
+    });
   });
 }
