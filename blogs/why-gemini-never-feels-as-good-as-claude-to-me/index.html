@@ -2,60 +2,7 @@
 <html lang="en" data-theme="dark" data-nav="dock">
   <head>
     <meta charset="UTF-8" />
-    <!-- The pages are static and known, so the browser renders them in the
-         background ahead of the click and opens them already drawn. -->
-    <script type="speculationrules">
-      {
-        "prerender": [
-          {
-            "urls": ["/projects/", "/hackathons/", "/highlights/", "/blogs/", "/?return=blogs"],
-            "eagerness": "eager"
-          },
-          { "where": { "href_matches": "/blogs/*" }, "eagerness": "moderate" }
-        ]
-      }
-    </script>
-    <!-- Page transitions and the content reveal (see global.css). -->
-    <script>
-      (function () {
-        var html = document.documentElement;
-
-        // Content rises in as it comes into view (src/lib/reveal.ts). Hide it
-        // from the first paint; if that script never starts, show it anyway.
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          html.classList.add("reveal-ready");
-          setTimeout(function () {
-            if (!("revealStarted" in html.dataset)) {
-              html.classList.remove("reveal-ready");
-            }
-          }, 4000);
-        }
-
-        // A page change that would start before React has rendered this page
-        // is skipped, so the old page stays up instead of an empty one fading
-        // in.
-        var rendered = false;
-        new MutationObserver(function (_, observer) {
-          var root = document.getElementById("root");
-          if (root && root.firstElementChild) {
-            rendered = true;
-            observer.disconnect();
-          }
-        }).observe(document, { childList: true, subtree: true });
-        addEventListener("pagereveal", function (event) {
-          if (event.viewTransition && !rendered) {
-            event.viewTransition.skipTransition();
-          }
-        });
-      })();
-    </script>
-    <script>
-      try {
-        if (localStorage.getItem("portfolio-theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-        }
-      } catch {}
-    </script>
+    <!-- page-head -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="This isn&#x27;t a benchmark. It&#x27;s just what I&#x27;ve experienced while actually building things." />
     <title>Why Gemini Never Feels as Good as Claude to Me | naren7</title>

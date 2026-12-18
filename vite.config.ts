@@ -1,21 +1,17 @@
 import { fileURLToPath, URL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
+import { pageEntries, pageHead } from "./page-head";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), pageHead()],
   build: {
     rollupOptions: {
-      input: [
-        "index.html",
-        "hackathons/index.html",
-        "projects/index.html",
-        "highlights/index.html",
-        "blogs/index.html",
-        "blogs/you-have-no-idea-how-cracked-people-are/index.html",
-        "blogs/why-gemini-never-feels-as-good-as-claude-to-me/index.html",
-        "blogs/is-entrepreneurship-gen-z-main-character-moment/index.html",
-      ].map((page) => fileURLToPath(new URL(page, import.meta.url))),
+      // Every HTML shell, found on disk: a new blog post's
+      // blogs/<slug>/index.html is built without listing it here.
+      input: pageEntries(root).map((page) => root + page),
     },
   },
   resolve: {
