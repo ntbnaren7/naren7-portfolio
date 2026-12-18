@@ -101,7 +101,7 @@
   box-shadow:
     inset 0 0 0 1px var(--about-hairline),
     0 4px 12px rgb(0 0 0 / 25%);
-  color: #0a84ff;
+  color: #fff;
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0;
@@ -126,7 +126,7 @@
   }
 }
 
-/* The handle on hover is set in the blue of the Resume key. */
+/* The handle on hover is white in dark mode, and the blue of the Resume key in light mode. */
 :root[data-theme="light"] .me-socials a::after {
   color: #0071e3;
 }
