@@ -24,7 +24,7 @@ Images and the resume are not in git. Locally they sit in `public/images/` and `
 
 ## Coding Style
 
-Use two-space indentation, double quotes, and semicolons in TypeScript. Follow existing names such as `ProjectsSection.tsx` for page components, `useActiveSection.ts` for hooks, and `social-icons.css` for stylesheets. Use existing CSS theme tokens and shared UI components when extending a section. Tailwind and shadcn theme mappings live in `src/styles/shadcn.css`.
+Use two-space indentation, double quotes, and semicolons in TypeScript. Follow existing names such as `ProjectsSection.tsx` for page components, `useActiveSection.ts` for hooks, and `social-icons.css` for stylesheets. Phone rules go in the `@media (max-width: 767px)` block at the end of the stylesheet that owns the element. Use existing CSS theme tokens and shared UI components when extending a section. Tailwind and shadcn theme mappings live in `src/styles/shadcn.css`.
 
 ## Testing
 
