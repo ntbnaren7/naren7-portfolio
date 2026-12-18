@@ -37,9 +37,17 @@
         // If the transition starts before the page has rendered, skip it: the
         // old page then stays up until this one paints, instead of fading in
         // an empty (white) page.
-        // Going back to the portfolio (its back links, or the browser's back
-        // button) runs the page motion the other way.
-        var returning = /[?&]return=/.test(location.search);
+        // Content rises in as it comes into view (src/lib/reveal.ts). Hide it
+        // from the first paint; if the script never starts, show it anyway.
+        var root = document.documentElement;
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("reveal-ready");
+          setTimeout(function () {
+            if (!("revealStarted" in root.dataset)) {
+              root.classList.remove("reveal-ready");
+            }
+          }, 4000);
+        }
         addEventListener("pagereveal", function (event) {
           var transition = event.viewTransition;
           if (!transition) return;
@@ -47,14 +55,6 @@
             transition.skipTransition();
             return;
           }
-          var activation = window.navigation && navigation.activation;
-          var back =
-            returning ||
-            (activation &&
-              activation.navigationType === "traverse" &&
-              activation.from &&
-              activation.entry.index < activation.from.index);
-          if (back && transition.types) transition.types.add("back");
         });
       })();
     </script>

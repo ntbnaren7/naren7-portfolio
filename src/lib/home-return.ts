@@ -62,13 +62,18 @@ export function restoreHomeScroll(section: string | null) {
     return element.getBoundingClientRect().top + scrollY - margin;
   };
 
-  const top = target();
-  scrollTo({ top, behavior: "instant" });
-  // Web fonts can nudge the layout once they arrive; settle again unless the
-  // visitor has already scrolled.
-  void document.fonts.ready.then(() => {
-    if (Math.abs(scrollY - top) < 2) {
-      scrollTo({ top: target(), behavior: "instant" });
-    }
-  });
+  // Settle again when web fonts nudge the layout and when a page rendered
+  // ahead of time is actually shown, unless the visitor has moved already.
+  let moved = false;
+  const stop = () => (moved = true);
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    addEventListener(type, stop, { once: true, passive: true });
+  }
+  const settle = () => {
+    if (!moved) scrollTo({ top: target(), behavior: "instant" });
+  };
+  settle();
+  void document.fonts.ready.then(settle);
+  document.addEventListener("prerenderingchange", settle, { once: true });
+  addEventListener("pageshow", settle, { once: true });
 }

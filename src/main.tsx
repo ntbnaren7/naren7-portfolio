@@ -9,6 +9,7 @@ import {
   restoreHomeScroll,
   returnSection,
 } from "./lib/home-return";
+import { startReveal } from "./lib/reveal";
 import "./styles/shadcn.css";
 import "./styles/global.css";
 import "./styles/light.css";
@@ -35,3 +36,4 @@ if (section || isHistoryLoad()) {
 } else {
   render();
 }
+startReveal();

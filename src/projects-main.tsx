@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { startReveal } from "./lib/reveal";
 import { PortfolioSubpage } from "./components/PortfolioSubpage";
 import { VercelTelemetry } from "./components/VercelTelemetry";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
@@ -12,3 +13,4 @@ createRoot(document.getElementById("root")!).render(
     <VercelTelemetry />
   </StrictMode>,
 );
+startReveal();
