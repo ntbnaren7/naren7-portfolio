@@ -69,10 +69,6 @@
   font-family: var(--sf);
 }
 
-.blog-shell[data-layout="reader"] .blog-dot-banner {
-  height: clamp(56px, 9vh, 96px);
-}
-
 /* ---- Header: topics, title, subtitle, byline, cover --------------------- */
 
 .reader .blog-post-header,

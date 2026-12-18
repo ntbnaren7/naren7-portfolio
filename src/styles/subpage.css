@@ -4,10 +4,6 @@
 .sp-crumb {
   display: none;
 }
-.blog-dot-banner,
-.blog-page-header {
-  display: none;
-}
 /* Room for the floating dock under the last line of the page. */
 .blog-column {
   padding-bottom: 110px;

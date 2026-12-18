@@ -163,41 +163,6 @@
   align-items: center;
   justify-content: center;
 }
-.profile-controls {
-  display: flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 12px;
-  padding-top: 12px;
-}
-.command-trigger.framed-button {
-  min-width: 46px;
-  min-height: 24px;
-  padding: 3px 7px;
-  border-color: var(--border);
-  border-radius: 8px;
-  font-family: "Geist Mono", monospace;
-  font-size: 11px;
-  line-height: 14px;
-}
-.command-trigger.framed-button::before {
-  inset: -3px;
-  border-color: var(--soft-border);
-  border-radius: 12px;
-}
-.theme-toggle {
-  display: flex;
-  padding: 0;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.theme-toggle:hover {
-  color: var(--foreground);
-}
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-}
 .socials {
   margin-top: 24px;
 }
@@ -272,9 +237,6 @@
   .portfolio-column::before,
   .portfolio-column::after {
     display: none;
-  }
-  .profile-controls {
-    gap: 12px;
   }
 }
 

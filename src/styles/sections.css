@@ -594,10 +594,4 @@
   .project-copy > p {
     min-height: 0;
   }
-  .profile-controls {
-    gap: 8px;
-  }
-  .command-trigger {
-    padding-inline: 8px;
-  }
 }
