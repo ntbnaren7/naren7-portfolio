@@ -27,25 +27,6 @@
      to the buttons' (button radius + the 8px padding). */
   --btn-radius: 13px;
   --dock-radius: 21px;
-}
-:root[data-theme="light"] .dock-nav {
-  --dock-surface: #f1f1f3;
-  --dock-outline: rgb(0 0 0 / 10%);
-  --dock-edge: rgb(0 0 0 / 8%);
-  --dock-top-light: rgb(255 255 255 / 80%);
-  --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
-  --btn-top: #ffffff;
-  --btn-bottom: #e9e9ed;
-  --btn-light: rgb(255 255 255 / 90%);
-  --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
-  --btn-hover-top: #ffffff;
-  --btn-hover-bottom: #f1f1f4;
-  --icon: #3a3a3f;
-  --icon-hover: #111113;
-  --dock-star-fill: #f7f7f9;
-}
-
-.dock-nav {
   position: fixed;
   z-index: 40;
   left: 50%;
@@ -69,6 +50,22 @@
     sans-serif;
   transform: translateX(-50%);
 }
+:root[data-theme="light"] .dock-nav {
+  --dock-surface: #f1f1f3;
+  --dock-outline: rgb(0 0 0 / 10%);
+  --dock-edge: rgb(0 0 0 / 8%);
+  --dock-top-light: rgb(255 255 255 / 80%);
+  --dock-shadow: 0 18px 38px -16px rgb(0 0 0 / 30%);
+  --btn-top: #ffffff;
+  --btn-bottom: #e9e9ed;
+  --btn-light: rgb(255 255 255 / 90%);
+  --btn-shadow: 0 5px 10px -5px rgb(0 0 0 / 28%);
+  --btn-hover-top: #ffffff;
+  --btn-hover-bottom: #f1f1f4;
+  --icon: #3a3a3f;
+  --icon-hover: #111113;
+  --dock-star-fill: #f7f7f9;
+}
 
 /* One single horizontal line of the retro Apple rainbow along the dock's
    foot only: brightest in the middle and dimming evenly towards both ends
@@ -84,9 +81,6 @@
   -webkit-mask-image: var(--crt-peak);
   mask-image: var(--crt-peak);
   pointer-events: none;
-}
-.dock-nav::before,
-.dock-nav::after {
   transition: opacity 0.5s ease;
 }
 .dock-nav::before {

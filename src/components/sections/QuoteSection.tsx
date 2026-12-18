@@ -67,7 +67,7 @@ function Reveal() {
 /** The closing quote. */
 export function QuoteSection() {
   return (
-    <div className="qd full-divider">
+    <div className="qd">
       <Reveal />
     </div>
   );

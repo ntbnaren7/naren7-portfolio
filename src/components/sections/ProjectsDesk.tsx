@@ -100,7 +100,7 @@ export function ProjectsDesk() {
             </article>
           );
         })}
-        <GitHubCard mac />
+        <GitHubCard />
       </div>
     </section>
   );

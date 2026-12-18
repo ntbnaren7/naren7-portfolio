@@ -1,6 +1,5 @@
 import "../styles/shadcn.css";
 import "../styles/global.css";
-import "../styles/blog.css";
 import "../styles/subpage.css";
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";

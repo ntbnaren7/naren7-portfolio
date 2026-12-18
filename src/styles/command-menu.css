@@ -5,7 +5,9 @@
 dialog.command-menu {
   --dock-stroke: 1.9;
   --dock-star-fill: #0d0d0f;
+  position: fixed;
   top: 16vh;
+  bottom: auto;
   width: min(600px, calc(100vw - 32px));
   max-height: 68vh;
   overflow: hidden;
@@ -63,6 +65,11 @@ dialog.command-menu .command-search {
 }
 dialog.command-menu .command-search input {
   flex: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
   color: var(--ink, var(--foreground));
   font-size: 17px;
   letter-spacing: -0.012em;

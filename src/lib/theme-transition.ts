@@ -7,9 +7,9 @@ type ViewTransitionDocument = Document & {
 /**
  * Applies a theme change as a plain, smooth crossfade: the page is
  * snapshotted, the theme switches underneath with every CSS transition off,
- * and the new snapshot fades in over the old one (see entry.css). Browsers
- * without View Transitions, and visitors who prefer reduced motion, get an
- * instant switch.
+ * and the new snapshot fades in over the old one (see
+ * styles/theme-transition.css). Browsers without View Transitions, and
+ * visitors who prefer reduced motion, get an instant switch.
  */
 export function transitionTheme(update: () => void) {
   const root = document.documentElement;

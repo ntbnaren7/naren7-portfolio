@@ -1,21 +1,5 @@
 /* Insights: two figures over a smooth two-line chart (desktop only). */
-.insights-section {
-  display: none;
-  margin-top: 24px;
-}
-.insights-section {
-  display: block;
-}
-.insights-section::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  top: -2px;
-  height: 5px;
-  background: var(--full-divider-rule);
-  pointer-events: none;
-}
+
 .insights-section > .section-heading {
   padding-top: 12px;
 }

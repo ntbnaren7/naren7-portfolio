@@ -1,0 +1,73 @@
+/* Get notified: the blog section's second key, beside View All, in the
+   notification-badge red. It springs a little on hover and press, and the
+   bell gives a small ring. */
+.blog-actions {
+  gap: 16px;
+}
+.notify-button,
+.notify-button:hover {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 2px
+    ),
+    linear-gradient(180deg, #ff6a5e 0%, #f03a2e 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 34%),
+    inset 0 -1px 0 rgb(120 10 0 / 28%),
+    0 2px 6px rgb(235 50 40 / 30%);
+  text-shadow: 0 -0.5px 0 rgb(120 10 0 / 40%);
+}
+.notify-button {
+  isolation: isolate;
+  overflow: hidden;
+}
+.notify-button:hover {
+  transform: scale(1.01);
+}
+@media (prefers-reduced-motion: reduce) {
+  .notify-button:hover {
+    transform: none;
+  }
+}
+.notify-button:active {
+  transform: scale(0.98);
+  transition-duration: 120ms;
+}
+.notify-button-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notify-bell {
+  transform-box: view-box;
+  transform-origin: 12px 3px;
+}
+.notify-button:is(:hover, :focus-visible) .notify-bell {
+  animation: bell-ring 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}

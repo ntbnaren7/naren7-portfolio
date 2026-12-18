@@ -1,6 +1,6 @@
-/* The profile's actions. Book a call is a quiet glass key, the same glass as
-   the social discs, and carries the only animation in the row; Resume is
-   the one filled key, a sheet of Apple-blue paper. */
+/* The profile's actions. Book a call is a key whose lid swings open on
+   hover, the only animation in the row; Resume is the one filled key, a
+   sheet of Apple-blue paper. */
 
 .me-button,
 .me-resume {
@@ -10,7 +10,6 @@
   align-items: center;
   gap: 8px;
   height: 38px;
-  padding: 0 16px 0 12px;
   border: 0;
   border-radius: 10px;
   font: inherit;
@@ -31,35 +30,15 @@
   filter: brightness(0.95);
 }
 
-/* ---------- Glass key ---------- */
+/* ---------- Book a call: text colour ---------- */
 .me-button {
   color: #f5f5f7;
-  background: linear-gradient(
-    to bottom,
-    rgb(255 255 255 / 12%),
-    rgb(255 255 255 / 5%)
-  );
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
-  backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow:
-    inset 0 1px 0.5px rgb(255 255 255 / 26%),
-    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
-    inset 0 -1px 0.5px rgb(255 255 255 / 6%),
-    0 1px 2px rgb(0 0 0 / 40%),
-    0 10px 20px -12px rgb(0 0 0 / 90%);
 }
 .me-button:hover {
   background-color: rgb(255 255 255 / 6%);
 }
 :root[data-theme="light"] .me-button {
   color: #1d1d1f;
-  background: linear-gradient(to bottom, #fff, #f5f5f7);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 0 0 0.5px rgb(0 0 0 / 14%),
-    inset 0 -1px 0 rgb(0 0 0 / 4%),
-    0 1px 2px rgb(0 0 0 / 7%),
-    0 10px 20px -12px rgb(0 0 0 / 30%);
 }
 :root[data-theme="light"] .me-button:hover {
   background: linear-gradient(to bottom, #fff, #efeff2);
@@ -106,12 +85,6 @@
 
 /* Press: the key sinks 1px, loses its lift and dims a little, and comes
    back up on release. */
-.me-book {
-  transition:
-    transform 0.09s ease-out,
-    box-shadow 0.09s ease-out,
-    filter 0.09s ease-out;
-}
 .me-book:active {
   transform: translateY(1px);
   filter: brightness(0.93);
@@ -133,19 +106,15 @@
    open on a slow, slightly overshooting curve and lies forward; under it is
    a dark well with where the key leads, and the lid's own underside says
    what to do there. */
-.me-book-lid {
-  display: contents;
-}
-.me-book-inside,
-.me-book-back {
-  display: none;
-}
+
 .me-book {
+  transition:
+    transform 0.09s ease-out,
+    box-shadow 0.09s ease-out,
+    filter 0.09s ease-out;
   padding: 0;
   perspective: 320px;
   background: #060607;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   box-shadow:
     inset 0 1px 3px rgb(0 0 0 / 90%),
     inset 0 3px 10px rgb(0 0 0 / 60%),
@@ -155,9 +124,9 @@
   background-color: #0b0b0d;
 }
 .me-book-lid {
+  display: inline-flex;
   position: relative;
   z-index: 1;
-  display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 38px;

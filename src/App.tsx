@@ -46,10 +46,7 @@ export function App() {
         onOpenResume={openResume}
       />
       <main id="top" className="portfolio-column">
-        <AboutSection
-          onOpenResume={openResume}
-          onSayHello={() => setIntro(true)}
-        />
+        <AboutSection onOpenResume={openResume} />
         <ExperienceTimeline />
         <ProjectsSection />
         <HackathonsSection />

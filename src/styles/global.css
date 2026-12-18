@@ -1,8 +1,5 @@
 @import "./layout.css";
-@import "./sections.css";
-@import "./dialogs.css";
-@import "./entry.css";
-@import "./shine-button.css";
+@import "./theme-transition.css";
 
 @font-face {
   font-family: Geist;
@@ -66,8 +63,6 @@
   --divider: rgb(255 255 255 / 15%);
   --selected: #1e1e20;
   --column-padding: 16px;
-  /* The dividers now run under the edges, so their end dots are hidden. */
-  --rail-dot: transparent;
   /* The reflection that slides down the column edges. */
   --edge-glint: rgb(255 255 255 / 95%);
   --dotted-rule: repeating-linear-gradient(
@@ -75,30 +70,6 @@
     var(--divider) 0 1px,
     transparent 1px 6px
   );
-  --full-divider-rule:
-    radial-gradient(
-      circle at calc((100% - var(--column-width)) / 2 + 0.5px) 50%,
-      var(--rail-dot) 1.5px,
-      transparent 1.5px
-    ),
-    radial-gradient(
-      circle at calc((100% + var(--column-width)) / 2 - 0.5px) 50%,
-      var(--rail-dot) 1.5px,
-      transparent 1.5px
-    ),
-    var(--dotted-rule) center / 100% 1px no-repeat;
-  --local-divider-rule:
-    radial-gradient(
-      circle at 2.5px 50%,
-      var(--rail-dot) 1.5px,
-      transparent 1.5px
-    ),
-    radial-gradient(
-      circle at calc(100% - 2.5px) 50%,
-      var(--rail-dot) 1.5px,
-      transparent 1.5px
-    ),
-    var(--dotted-rule) center / 100% 1px no-repeat;
   font-family:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", Geist, "Helvetica Neue",
     system-ui, sans-serif;
@@ -121,7 +92,6 @@
   --border: rgb(0 0 0 / 20%);
   --soft-border: rgb(0 0 0 / 5%);
   --divider: rgb(0 0 0 / 30%);
-  --rail-dot: transparent;
   /* In light, the edge reflection is a faint cool sky. */
   --edge-glint: rgb(96 140 220 / 70%);
   --selected: #e4e4e7;
@@ -161,16 +131,14 @@
     -webkit-tap-highlight-color: transparent;
   }
   button {
-    cursor: pointer;
+    border: 0;
+    background: none;
     color: inherit;
+    cursor: pointer;
   }
   a {
     color: inherit;
     text-decoration: none;
-  }
-  button {
-    border: 0;
-    background: none;
   }
   img {
     max-width: 100%;
@@ -189,6 +157,15 @@
     color: #fff;
   }
 }
+/* Dialogs draw their own frame: no browser padding, the page's text colour. */
+dialog {
+  padding: 0;
+  color: var(--foreground);
+}
+/* The page doesn't scroll behind an open dialog. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
 .icon {
   display: inline-block;
   flex-shrink: 0;
@@ -198,55 +175,6 @@
 /* Lucide icons are outlines, not solid marks. */
 .icon.lucide {
   fill: none;
-}
-.tag {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 16.5px;
-  color: var(--muted);
-}
-.framed-button:active {
-  transform: scale(0.98);
-}
-.framed-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border: 1px solid var(--soft-border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    transform 0.2s;
-}
-.framed-button::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border: 1px solid var(--soft-border);
-  border-radius: 11px;
-  pointer-events: none;
-}
-.framed-button:hover {
-  background: var(--surface-hover);
-  color: var(--foreground);
-}
-.empty-state {
-  padding: 32px 16px;
-  text-align: center;
-  color: var(--muted);
 }
 .skip-link {
   position: fixed;
@@ -274,11 +202,22 @@
 }
 
 /* ---------- View All ----------
-   The button under each section, in the site's Apple blue: the same key as
-   the details windows' Visit and Code buttons, with fine scan lines, a lit top
+   The key under each section, in the site's Apple blue: the same key as the
+   details windows' Visit and Code buttons, with fine scan lines, a lit top
    edge and an arrow that leans forward on hover. */
-.view-all-row .framed-button,
-.blog-actions .framed-button {
+.view-all-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: -16px;
+  padding: 16px;
+}
+.framed-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 28px;
   padding: 0 12px 0 14px;
   border: 0;
@@ -299,100 +238,22 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   text-shadow: 0 -0.5px 0 rgb(0 40 120 / 35%);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
-.view-all-row .framed-button::before,
-.blog-actions .framed-button::before {
-  display: none;
-}
-.view-all-row .framed-button:hover,
-.blog-actions .framed-button:hover {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(255 255 255 / 6%) 0 1px,
-      transparent 1px 2px
-    ),
-    linear-gradient(180deg, #55a0f2 0%, #2b7ce2 100%);
-  color: #fff;
+.framed-button:hover {
   filter: brightness(1.06);
 }
-.view-all-row .framed-button svg,
-.blog-actions .framed-button svg {
+.framed-button:active {
+  transform: scale(0.98);
+}
+.framed-button svg {
   transition: transform 0.2s ease;
 }
-.view-all-row .framed-button:hover svg,
-.blog-actions .framed-button:hover svg {
+.framed-button:hover svg {
   transform: translateX(2px);
-}
-/* Get notified: the same key in the notification-badge red. */
-.blog-actions .framed-button.shine-button,
-.blog-actions .framed-button.shine-button:hover {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(255 255 255 / 6%) 0 1px,
-      transparent 1px 2px
-    ),
-    linear-gradient(180deg, #ff6a5e 0%, #f03a2e 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 34%),
-    inset 0 -1px 0 rgb(120 10 0 / 28%),
-    0 2px 6px rgb(235 50 40 / 30%);
-  text-shadow: 0 -0.5px 0 rgb(120 10 0 / 40%);
-}
-.blog-actions .shine-button-border {
-  display: none;
-}
-/* The text stays solid; a soft sheen glides across the key behind it. */
-.blog-actions .framed-button.shine-button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.blog-actions .shine-button .shine-button-label {
-  position: relative;
-  z-index: 1;
-  -webkit-mask-image: none;
-  mask-image: none;
-  animation: none;
-}
-.blog-actions .framed-button.shine-button::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0 auto 0 0;
-  width: 46%;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    rgb(255 255 255 / 34%) 50%,
-    transparent 100%
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  animation: notify-sheen 3.2s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes notify-sheen {
-  0%,
-  35% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  80%,
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blog-actions .framed-button.shine-button::before {
-    animation: none;
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .view-all-row .framed-button svg,
-  .blog-actions .framed-button svg {
-    transition: none;
-  }
 }
 
 /* ---------- Page transitions ---------- */
@@ -473,7 +334,6 @@
   :root {
     --column-width: 100%;
     --column-padding: 20px;
-    --desk: var(--background);
   }
 
   body {
@@ -504,11 +364,6 @@
   :root[data-theme="light"] {
     --seam-dark: rgb(0 0 0 / 10%);
     --seam-light: #fff;
-  }
-
-  .full-divider::after,
-  .project-card::before {
-    display: none;
   }
 
   :root :is(.me, .portfolio-section) + .portfolio-section,

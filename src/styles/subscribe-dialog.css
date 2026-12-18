@@ -309,7 +309,6 @@ dialog.subscribe-dialog::after {
   pointer-events: none;
 }
 .subscribe-message {
-  margin-top: 6px;
   color: #ff453a;
   font-size: 12px;
 }

@@ -1,9 +1,12 @@
 /* Hackathons: the host marks and the bento. They share the Experience
    section's surfaces; this file holds what is new. */
 
+.hackathons-section {
+  margin-top: 12px;
+}
+
 /* A host's mark: its logo in one grey tone, or a monogram where it has none. */
 .hk-mark {
-  display: grid;
   flex: none;
   place-items: center;
   overflow: hidden;
@@ -11,7 +14,6 @@
 .hk-mark-img {
   display: block;
   width: auto;
-  max-width: 100%;
   filter: brightness(0) invert(1);
   opacity: 0.85;
 }
@@ -36,6 +38,9 @@
   width: auto;
   height: auto;
   overflow: visible;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 .hk-dialog .xp-win-head p {
   margin: 2px 0 0;
@@ -129,23 +134,18 @@ button.hk-tile:focus-visible {
   justify-content: space-between;
 }
 .hk-tile-mark {
-  width: 96px;
   height: 26px;
   place-items: center start;
 }
-.hk-tile-mark .hk-mark-img {
-  max-width: 96px;
-}
+
 .hk-tile-mark .hk-mark-mono {
   font-size: 17px;
 }
 .hk-tile-chip {
   margin-left: auto;
-  padding: 3px 8px;
-  border-radius: 4px;
   background: rgb(255 255 255 / 9%);
-  font-size: 10.5px;
-  font-weight: 650;
+  flex: none;
+  white-space: nowrap;
 }
 :root[data-theme="light"] .hk-tile-chip:not([data-kind]) {
   background: rgb(0 0 0 / 6%);
@@ -157,12 +157,9 @@ button.hk-tile:focus-visible {
   padding: 20px;
 }
 .hk-tile-big .hk-tile-mark {
-  width: 100px;
   height: 36px;
 }
-.hk-tile-big .hk-tile-mark .hk-mark-img {
-  max-width: 100px;
-}
+
 .hk-tile-big strong {
   font-size: 21px;
   letter-spacing: -0.02em;
@@ -172,14 +169,6 @@ button.hk-tile:focus-visible {
   font-size: 13px;
 }
 /* The silver tags shimmer: a soft band of light crosses them now and then. */
-.hk-tile-chip[data-kind="win"],
-.hk-tile-chip[data-kind="runner-up"],
-.hk-tile-chip[data-kind="top"],
-.hk-tile-chip[data-kind="finalist"] {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-}
 .hk-tile-chip[data-kind="win"]::after,
 .hk-tile-chip[data-kind="runner-up"]::after,
 .hk-tile-chip[data-kind="top"]::after,
@@ -225,15 +214,9 @@ button.hk-tile:focus-visible {
   font-size: 11.5px;
   font-weight: 640;
   letter-spacing: 0.02em;
-}
-.hk-tile-venue {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hk-tile-chip {
-  flex: none;
   white-space: nowrap;
 }
 
@@ -254,11 +237,7 @@ button.hk-tile:focus-visible {
   font-weight: 400;
   line-height: 1;
 }
-.hk-mark-lg {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
+
 .hk-mark-lg .hk-mark-img {
   max-width: 220px;
 }
@@ -322,6 +301,9 @@ button.hk-tile:focus-visible {
 .hk-tile-chip[data-kind="runner-up"],
 .hk-tile-chip[data-kind="top"],
 .hk-tile-chip[data-kind="finalist"] {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
   padding: 2px 7px;
   border-radius: 4px;
   background:
@@ -481,12 +463,10 @@ button.hk-tile:focus-visible {
   }
 
   .hk-tile-mark {
-    width: 52px;
     height: 15px;
   }
 
   .hk-tile-mark .hk-mark-img {
-    max-width: 52px;
     max-height: 15px;
   }
 
@@ -494,18 +474,9 @@ button.hk-tile:focus-visible {
     font-size: 11px;
   }
 
-  .hk-tile:not(.hk-tile-big) .hk-solo .hk-mark-img {
-    max-height: 14px;
-    max-width: 50px;
-  }
-
   .hk-tile-big .hk-tile-mark {
     width: 64px;
     height: 22px;
-  }
-
-  .hk-tile-big .hk-tile-mark .hk-mark-img {
-    max-width: 64px;
   }
 
   .hk-tile-big .hk-tile-marks .hk-mark-img {

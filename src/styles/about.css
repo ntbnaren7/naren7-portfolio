@@ -19,6 +19,8 @@
   --select-caret: #64a8ff;
   --peek-bg: rgb(30 30 32 / 78%);
   --glow: rgb(72 132 255 / 60%);
+  /* Thickness of the profile picture's silver frame. */
+  --frame: 3px;
 }
 :root[data-theme="light"] {
   --about-grey: #6e6e73;
@@ -31,14 +33,9 @@
 }
 
 .me {
-  padding: 40px 0 64px;
+  padding: 0 0 24px;
   font-family: var(--font-text);
   letter-spacing: -0.01em;
-}
-@media (min-width: 768px) {
-  .me {
-    padding-bottom: 24px;
-  }
 }
 /* Low specificity, so each element's own margin wins. */
 :where(.me) h1,
@@ -52,7 +49,6 @@
 .me-banner {
   position: relative;
   aspect-ratio: 4 / 1;
-  border-radius: 14px;
   overflow: hidden;
   isolation: isolate;
   background: #000;
@@ -60,9 +56,6 @@
 /* On desktop the banner runs full width: no inset, square corners, from the
    menu bar's edge to the column's two sides. */
 @media (min-width: 768px) {
-  .me {
-    padding-top: 0;
-  }
   .me-top {
     margin-inline: calc(-1 * var(--column-padding));
   }
@@ -88,11 +81,8 @@
 /* The profile picture sits over the banner's lower edge in a polished
    silver frame: a chrome ring whose bands of light run round it, with a
    faint iridescent tint like the clear plastic of old disc cases, a dark
-   groove where it meets the picture, and a star glint on its corner. */
-/* Thickness of the silver frame. */
-:root {
-  --frame: 3px;
-}
+   groove where it meets the picture, and a star glint on its corner (the
+   frame's thickness is --frame, above). */
 .me-avatar {
   position: relative;
   width: 112px;
@@ -202,7 +192,6 @@
 }
 .me-bio {
   max-width: none;
-  margin-top: 8px;
   font-size: 17px;
   line-height: 1.5;
   color: var(--about-grey);
@@ -291,14 +280,12 @@
 }
 .me-key-hot {
   border-bottom-color: transparent;
+  /* Room for the corner handles, so they never land on the words beside it. */
+  margin-inline: 6px;
 }
 .me-key-hot::before,
 .me-key-hot::after {
   opacity: 1;
-}
-/* Room for the corner handles, so they never land on the words beside it. */
-.me-key-hot {
-  margin-inline: 6px;
 }
 /* At the start of a line it lines up with the text above, not indented. */
 .me-key-hot:first-child {
@@ -347,49 +334,8 @@ a.me-key {
   }
 }
 
-/* ---------- Sticker ---------- */
-/* A die-cut vinyl sticker slapped over the banner's corner: a stretched
-   starburst in a bright, glossy, slightly grainy spectrum with a white
-   edge. Click it to see the
-   hello again. */
 .me-top {
   position: relative;
-}
-.me-sticker {
-  position: absolute;
-  z-index: 2;
-  right: 150px;
-  bottom: -30px;
-  padding: 0;
-  border: 0;
-  background: none;
-  transform: rotate(-8deg);
-  cursor: pointer;
-}
-.me-sticker-art {
-  display: block;
-  width: 132px;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 25%))
-    drop-shadow(0 8px 14px rgb(0 0 0 / 30%));
-}
-.me-sticker-grain {
-  mix-blend-mode: overlay;
-  opacity: 0.55;
-}
-.me-sticker-word {
-  fill: #111;
-  font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
-  font-size: 26px;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.me-sticker:focus-visible {
-  outline: 2px solid var(--glow);
-  outline-offset: 4px;
-  border-radius: 12px;
 }
 
 /* ---------- Buttons ---------- */
@@ -619,11 +565,6 @@ a.me-key {
   }
 }
 
-/* The hello sticker is off. */
-.me-sticker {
-  display: none;
-}
-
 /* ---------- Phones (below 768px) ---------- */
 /* The short intro is a phone-only twin of the long one. */
 .me-lede-short {
@@ -721,7 +662,6 @@ a.me-key {
 
   /* ---------- About me ---------- */
   .me {
-    padding-top: 0;
     padding-bottom: 28px;
   }
 }

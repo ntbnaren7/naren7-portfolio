@@ -242,6 +242,13 @@
   color: var(--ink);
   font-family: var(--font-text);
   overflow: visible;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.26s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
 }
 :root[data-theme="light"] .xp-dialog {
   background: #fff;
@@ -253,6 +260,11 @@
   background: rgb(0 0 0 / 55%);
   -webkit-backdrop-filter: blur(8px) saturate(1.2);
   backdrop-filter: blur(8px) saturate(1.2);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.34s allow-discrete,
+    display 0.34s allow-discrete;
 }
 :root[data-theme="light"] .xp-dialog::backdrop {
   background: rgb(255 255 255 / 45%);
@@ -261,25 +273,9 @@
    backdrop fades, and on close it sinks and fades the same way back. The
    transitions run on `display` and the top layer too, so closing animates
    before the window goes. */
-.xp-dialog {
-  opacity: 0;
-  transform: translateY(14px) scale(0.97);
-  transition:
-    opacity 0.26s cubic-bezier(0.32, 0.72, 0, 1),
-    transform 0.34s cubic-bezier(0.32, 0.72, 0, 1),
-    overlay 0.34s allow-discrete,
-    display 0.34s allow-discrete;
-}
 .xp-dialog[open] {
   opacity: 1;
   transform: none;
-}
-.xp-dialog::backdrop {
-  opacity: 0;
-  transition:
-    opacity 0.3s ease,
-    overlay 0.34s allow-discrete,
-    display 0.34s allow-discrete;
 }
 .xp-dialog[open]::backdrop {
   opacity: 1;
@@ -294,9 +290,6 @@
   }
 }
 /* Moving between roles: the new one fades in and settles. */
-.xp-win {
-  animation: xp-swap 0.28s cubic-bezier(0.32, 0.72, 0, 1);
-}
 @keyframes xp-swap {
   from {
     opacity: 0;
@@ -305,6 +298,7 @@
 }
 
 .xp-win {
+  animation: xp-swap 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   position: relative;
   padding: 30px 32px 22px;
 }

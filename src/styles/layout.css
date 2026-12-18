@@ -86,30 +86,6 @@
     background-position: 0 120%;
   }
 }
-.full-divider {
-  position: relative;
-}
-.full-divider::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  height: 5px;
-  pointer-events: none;
-}
-.full-divider::after {
-  width: 100vw;
-  left: calc(50% - 50vw);
-  background: var(--full-divider-rule);
-}
-/* Desktop drops the dotted page-wide rules; phones hide them too and draw
-   their own seams (end of global.css). */
-@media (min-width: 768px) {
-  .full-divider::after,
-  .portfolio-section::before,
-  .project-card::before {
-    display: none;
-  }
-}
 .section-heading {
   display: flex;
   align-items: center;
@@ -129,59 +105,13 @@
   position: relative;
   scroll-margin-top: 96px;
 }
-.experience-section,
-.skills-section,
-.blog-section,
-.highlights-section,
-.activity-section {
-  margin-top: 24px;
-}
-.experience-section::before,
-.hackathons-section::before,
-.skills-section::before,
-.blog-section::before,
-.highlights-section::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  top: -2px;
-  height: 5px;
-  background: var(--full-divider-rule);
-  pointer-events: none;
-}
+
 .skills-section > .section-heading,
 .blog-section > .section-heading,
 .highlights-section > .section-heading,
 .hackathons-section > .section-heading,
 .projects-section > .section-heading {
   padding-top: 12px;
-}
-.view-all-row {
-  padding: 16px;
-  margin-inline: -16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.socials {
-  margin-top: 24px;
-}
-.socials h2 {
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--subtle);
-  font-weight: 400;
-  margin-bottom: 8px;
-}
-.socials h2 span {
-  color: var(--body-text);
-  font-weight: 500;
-}
-@media (max-width: 767px) {
-  :root {
-    --rail-dot: transparent;
-  }
 }
 
 /* ---------- Desk, screen and seams (desktop) ---------- */
@@ -194,6 +124,7 @@
   :root:not([data-theme="light"]) {
     --surface: #111113;
     --surface-hover: #18181b;
+    /* The desk's base tone, shown behind a page while it changes. */
     --desk: #020203;
     --seam-dark: #000;
     --seam-light: rgb(255 255 255 / 7%);
@@ -226,10 +157,7 @@
       transparent calc(var(--panel-out) + 200px)
     );
   }
-  body {
-    background: var(--panel-fade), var(--desk);
-    background-attachment: fixed;
-  }
+
   .portfolio-column {
     min-height: 100vh;
   }

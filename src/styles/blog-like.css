@@ -1,0 +1,50 @@
+/* The heart at the end of a post (BlogLikeButton): red, with the count
+   rising in whenever it changes. The reader sets its size and frame. */
+.blog-likes {
+  display: inline-flex;
+  align-items: center;
+  color: #ef4444;
+  line-height: 1;
+}
+.blog-likes > svg {
+  transform: translateY(-0.5px);
+}
+.blog-like-count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  animation: blog-like-count-in 240ms ease-out both;
+}
+@keyframes blog-like-count-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-like-count {
+    animation: none;
+  }
+}
+
+.blog-like-button {
+  min-height: 32px;
+  justify-content: center;
+  padding-inline: 6px;
+}
+
+.blog-like-button:enabled:hover {
+  background: var(--surface-hover);
+}
+
+.blog-like-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.blog-like-button:disabled {
+  cursor: default;
+}

@@ -38,7 +38,7 @@ const languageColors: Record<string, string> = {
  * public API, with a button to the profile. If the API is unreachable the list
  * is left empty rather than shown stale.
  */
-export function GitHubCard({ mac = false }: { mac?: boolean }) {
+export function GitHubCard() {
   const [repos, setRepos] = useState<Repo[] | null>(null);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export function GitHubCard({ mac = false }: { mac?: boolean }) {
   }, []);
 
   return (
-    <article className={mac ? "pj-mac gh-mac" : "gh-card"}>
+    <article className="pj-mac gh-mac">
       <div className="gh-panel">
         <div className="gh-bar">
           <span className="gh-bar-title">

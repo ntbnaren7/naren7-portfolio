@@ -1,6 +1,7 @@
 import { projects } from "../../data/portfolio";
 import { ProjectsDesk } from "./ProjectsDesk";
 import { Icon } from "../ui/Icon";
+import "../../styles/projects-archive.css";
 
 const technologyLabels: Record<string, string> = {
   next: "Next.js",

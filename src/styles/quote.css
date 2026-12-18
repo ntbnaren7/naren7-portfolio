@@ -20,6 +20,10 @@
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .qd figcaption {
   margin: 0;
@@ -64,19 +68,6 @@
     #6a6a74 60%,
     #0d0d11 100%
   );
-}
-.qd blockquote p {
-  background: var(--silver);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.qd em {
-  font-style: italic;
-  background: var(--retro);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* The quotation marks, in the same silver. */

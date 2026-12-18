@@ -6,6 +6,7 @@ import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { BlogSubscribeDialog } from "../BlogSubscribeDialog";
 import { BlogContents } from "./BlogContents";
+import "../../styles/notify-button.css";
 
 export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
   const { likes } = useBlogLikes();
@@ -19,7 +20,7 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
       <div className="bd-plain">
         <BlogContents posts={visibleBlogs} likes={likes} />
       </div>
-      <div className="view-all-row full-divider blog-actions">
+      <div className="view-all-row blog-actions">
         {showViewAll && (
           <a className="framed-button" href={profile.blogUrl}>
             View All
@@ -28,20 +29,19 @@ export function BlogSection({ showViewAll = true }: { showViewAll?: boolean }) {
         )}
         <button
           type="button"
-          className="framed-button shine-button"
+          className="framed-button notify-button"
           onClick={() => setSubscribeOpen(true)}
           aria-haspopup="dialog"
         >
-          <span className="shine-button-label">
+          <span className="notify-button-label">
             <Bell
-              className="bell-icon-body"
+              className="notify-bell"
               size={14}
               strokeWidth={1.9}
               aria-hidden="true"
             />
             Get notified
           </span>
-          <span className="shine-button-border" aria-hidden="true" />
         </button>
       </div>
       <BlogSubscribeDialog

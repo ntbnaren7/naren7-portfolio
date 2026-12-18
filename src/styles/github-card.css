@@ -1,26 +1,13 @@
-/* The GitHub cell next to the projects (desktop and tablet only). */
-.gh-card,
-.gh-mac {
-  display: none;
-  min-width: 0;
-}
-.gh-card {
-  display: block;
-}
+/* The GitHub window beside the projects: the repositories, fetched live. */
 .gh-mac {
   display: flex;
-}
-.gh-card .gh-panel {
-  min-height: 100%;
+  min-width: 0;
 }
 .gh-panel {
-  --gh-line: color-mix(in srgb, var(--foreground) 12%, transparent);
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--soft-border);
-  border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 80%, transparent);
 }
 .gh-foot {
@@ -45,9 +32,7 @@
   gap: 8px;
   font-weight: 600;
 }
-.gh-bar a {
-  color: var(--muted);
-}
+
 .gh-bar a:hover {
   color: var(--foreground);
 }
@@ -118,7 +103,6 @@
   background: var(--gh-line);
 }
 .gh-note {
-  color: var(--muted);
   font-size: 12px;
 }
 .gh-foot .gh-button {

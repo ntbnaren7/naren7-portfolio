@@ -5,6 +5,206 @@
  * cards sit in the thin silver bezel used around the avatars. The post bodies
  * are never changed, only how they are set. */
 
+/* ---- The post body's basics: the accent, the reading text, quotes,
+   lists, pictures and the embedded excerpts. The reader's rules below
+   refine them. ---- */
+
+.blog-shell[data-accent="warm"] {
+  --blog-accent: #f5ac75;
+}
+
+:root[data-theme="light"] .blog-shell {
+  --blog-accent: #3e549b;
+}
+
+:root[data-theme="light"] .blog-shell[data-accent="warm"] {
+  --blog-accent: #8f4a21;
+}
+
+.blog-post-header,
+.blog-post-body {
+  padding-block: calc(28px * var(--blog-scale));
+}
+
+.blog-post-header p,
+.blog-post-body {
+  color: var(--body-text);
+  font-size: 15px;
+  line-height: 28px;
+}
+
+.blog-inline-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+}
+
+.blog-post-body :is(h2, h3) {
+  scroll-margin-top: 24px;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
+}
+
+.blog-post-body h2:not(:first-child) {
+  background: var(--dotted-rule) top / 100% 1px no-repeat;
+}
+
+.blog-post-body blockquote {
+  border-inline-start: 1px solid var(--blog-accent);
+  padding-inline-start: 20px;
+  font-weight: 500;
+}
+
+.blog-post-body blockquote:has(strong) {
+  padding-block: 8px;
+  padding-inline-end: 12px;
+  background: color-mix(in srgb, var(--blog-accent) 8%, var(--surface));
+}
+
+.blog-post-body ul {
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+
+.blog-post-body li + li {
+  margin-top: 8px;
+}
+
+.blog-post-body em {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.blog-post-body .blog-author-note {
+  padding-top: 16px;
+  background: var(--dotted-rule) top / 100% 1px no-repeat;
+  color: var(--muted);
+}
+
+.blog-like-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blog-like-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (min-width: 560px) {
+  .blog-post-body .blog-compact-list {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .blog-compact-list li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 640px) {
+  .blog-post-header p,
+  .blog-post-body {
+    font-size: 16px;
+  }
+}
+
+:is(.blog-inline-art img, .essay-excerpt--photo img) {
+  filter: grayscale(1);
+  transition: filter 430ms ease;
+}
+
+:is(.blog-inline-art img, .essay-excerpt--photo img):is(:hover, :focus) {
+  filter: grayscale(0);
+}
+
+:is(.blog-inline-art img, .essay-excerpt--photo img):focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
+}
+
+.blog-post-body .essay-dialogue {
+  border-inline-start: 2px solid var(--border);
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.blog-post-body .essay-dialogue + .essay-dialogue {
+  margin-top: 4px;
+}
+
+.essay-citation {
+  font-size: 11px;
+  vertical-align: super;
+}
+
+.essay-citation:hover {
+  text-decoration: underline;
+}
+
+.essay-reddit,
+.essay-excerpt {
+  margin-block: 28px;
+}
+
+.essay-reddit-meta {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.essay-reddit-avatar {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.blog-post-body .essay-reddit-preview {
+  font-weight: 400;
+}
+
+.essay-reddit-preview--truncated {
+  max-height: 3lh;
+  overflow: hidden;
+  mask-image: linear-gradient(black 65%, transparent);
+}
+
+.essay-reddit-link {
+  gap: 6px;
+}
+
+.essay-reddit-link:hover {
+  background: var(--surface-hover);
+}
+
+.essay-reddit-link:focus-visible {
+  outline: 2px solid var(--blog-accent);
+  outline-offset: 2px;
+}
+
+.essay-thread-post {
+  position: relative;
+  display: grid;
+}
+
+.essay-thread-post:not(:last-child)::before {
+  position: absolute;
+  content: "";
+}
+
+.essay-excerpt--photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.blog-inline-art img, .essay-excerpt--photo img) {
+    transition: none;
+  }
+}
+
 @font-face {
   font-family: "Instrument Serif";
   src: url("/fonts/instrument-serif.woff2") format("woff2");
@@ -19,6 +219,7 @@
 }
 
 .blog-shell {
+  --blog-accent: #a9b8fb;
   --sf:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     system-ui, sans-serif;

@@ -1,12 +1,8 @@
-/* The desktop footer. */
-.sf {
-  display: none;
-}
-/* Its own hero, below the column: the column's edges and their moving glint
-   end with the quote above, so the footer sits on the same desk without them. */
+/* The footer is its own hero, below the column: the column's edges and their
+   moving glint end with the quote above, so the footer sits on the same desk
+   without them. */
 .sf {
   position: relative;
-  display: block;
   overflow-x: clip;
   padding-top: 24px;
 }
@@ -133,10 +129,7 @@
 .sf-city {
   display: block;
   /* A little wider than the column, melting into the desk at the sides. */
-  width: calc(var(--column-width) + 240px);
-  max-width: 100%;
   height: auto;
-  margin: 30px auto 0;
   -webkit-mask-image:
     linear-gradient(
       to bottom,

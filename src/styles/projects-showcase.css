@@ -6,7 +6,6 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--about-grey);
   font-size: 13px;
   font-weight: 560;
   letter-spacing: -0.005em;
@@ -15,7 +14,6 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #8e8e93;
 }
 .pj-status-live i {
   background: #30d158;
@@ -26,9 +24,7 @@
   box-shadow: 0 0 6px rgb(255 159 10 / 55%);
 }
 .pj-win-actions {
-  display: flex;
   align-items: center;
-  gap: 6px;
 }
 /* Visit: the same blue key as the rest of the site. */
 .xp-win-foot .pj-visit {
@@ -66,21 +62,17 @@
 }
 .pj-hero-stack {
   display: flex;
-  gap: 14px;
-  margin: 0;
   padding: 0;
   list-style: none;
 }
 .pj-hero-stack li {
   display: grid;
   place-items: center;
-  color: var(--brand, var(--ink));
 }
 .pj-visit-solo {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 32px;
   padding: 0 13px 0 15px;
   border-radius: 9px;
   background:
@@ -95,7 +87,6 @@
     inset 0 -1px 0 rgb(0 40 120 / 25%),
     0 1px 2px rgb(0 40 120 / 40%);
   color: #fff;
-  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -160,19 +151,20 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 6px 6px 12px;
 }
 /* The silver bezel belongs to the project's screenshot only, not the whole
    window: the chrome runs edge to edge across the window under the title bar,
    with the screenshot flush inside it. The text below sits on the plain
-   window. The GitHub window has no screenshot and no bezel. */
+   window. The GitHub window has no screenshot and no bezel. The bezel is a
+   rounded frame around the screenshot with the window showing around it, so
+   it does not touch the corners. */
 .pj-mac:not(.gh-mac) .pj-mac-body {
-  padding: 0 0 12px;
+  padding: 6px 6px 12px;
 }
 .pj-mac:not(.gh-mac) .pj-mac-shot {
-  --bezel: 2px;
+  --bezel: 3px;
   padding: var(--bezel);
-  border-radius: 0;
+  border-radius: 7px;
   background:
     linear-gradient(
       135deg,
@@ -196,9 +188,11 @@
       #fbfbfd
     );
   box-shadow:
+    0 0 0 1px rgb(0 0 0 / 70%),
     inset 0 1px 0 rgb(255 255 255 / 95%),
-    inset 0 -1px 0 rgb(0 0 0 / 45%),
-    0 1px 0 rgb(0 0 0 / 60%);
+    inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 10px 22px -12px rgb(0 0 0 / 55%);
+  position: relative;
 }
 /* On the white page the bezels are dark graphite, so the frame reads against
    the screenshot and the page. */
@@ -238,25 +232,6 @@
     inset 0 0 0 1px rgb(0 0 0 / 60%),
     inset 0 1px 3px rgb(0 0 0 / 45%);
   pointer-events: none;
-}
-.pj-mac:not(.gh-mac) .pj-mac-shot {
-  position: relative;
-}
-/* The bezel is a rounded frame around the screenshot with the window showing
-   around it, so it does not touch the corners. */
-.pj-mac:not(.gh-mac) .pj-mac-body {
-  padding: 6px 6px 12px;
-}
-.pj-mac:not(.gh-mac) .pj-mac-shot {
-  --bezel: 3px;
-  border-radius: 7px;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 70%),
-    inset 0 1px 0 rgb(255 255 255 / 95%),
-    inset 0 -1px 0 rgb(0 0 0 / 40%),
-    0 10px 22px -12px rgb(0 0 0 / 55%);
-}
-.pj-mac:not(.gh-mac) .pj-mac-shot::after {
   border-radius: 4px;
 }
 .pj-mac:not(.gh-mac) .pj-mac-shot img {
@@ -267,7 +242,6 @@
 }
 .pj-mac-shot img {
   display: block;
-  border-radius: 4px;
   background: #0b0b0c;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -279,7 +253,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 14px 6px 2px 8px;
 }
 .pj-mac-foot {
   display: flex;
@@ -319,9 +292,7 @@
 .pj-mac .pj-status {
   color: color-mix(in srgb, var(--win-ink) 55%, transparent);
 }
-.pj-mac .pj-hero-stack {
-  gap: 12px;
-}
+
 .pj-mac .pj-hero-stack li {
   color: var(--brand, var(--win-ink));
 }

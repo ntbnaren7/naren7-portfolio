@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import "../../styles/blog-like.css";
 
 function BlogLikeCount({ count }: { count?: number }) {
   return count && count > 0 ? (

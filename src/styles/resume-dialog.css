@@ -20,7 +20,6 @@ dialog.resume-dialog {
     inset 0 1px 0 rgb(255 255 255 / 5%),
     0 40px 90px -20px rgb(0 0 0 / 75%);
   color: var(--ink, var(--foreground));
-  font-family: var(--font-text);
   opacity: 0;
   transform: translateY(10px) scale(0.985);
   transition:

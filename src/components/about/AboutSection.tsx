@@ -73,159 +73,6 @@ function Seal() {
   );
 }
 
-// The hello sticker's die-cut outline: a starburst stretched wide, with
-// sharp points that alternate long and short.
-const starburst =
-  "M78 8 87.6 16.9 99.4 12.6 105.5 19.9 121.7 16 120.1 25.6 132.2 26.4 129.7 33.3 145 36.1 133 42 139.6 47.4 129.7 50.7 136.9 59 120.1 58.4 118.2 66 105.5 64.1 101.3 73.9 87.6 67.1 78 73.3 68.4 67.1 54.7 73.9 50.5 64.1 37.8 66 35.9 58.4 19.1 59 26.3 50.7 16.4 47.4 23 42 11 36.1 26.3 33.3 23.8 26.4 35.9 25.6 34.3 16 50.5 19.9 56.6 12.6 68.4 16.9Z";
-// The little red star stuck on its corner.
-const redStar =
-  "M0 -7 1.38 -3.33 4.95 -4.95 3.33 -1.38 7 0 3.33 1.38 4.95 4.95 1.38 3.33 0 7 -1.38 3.33 -4.95 4.95 -3.33 1.38 -7 0 -3.33 -1.38 -4.95 -4.95 -1.38 -3.33Z";
-
-// Pools of colour blended under a blur into one bright spectrum, like the
-// holographic stickers of old: [x, y, radius, colour].
-// The colours of the retro Apple screens: lime and yellow, orange, hot pink,
-// violet and cyan.
-const spectrumPools = [
-  [20, 56, 34, "#ff375f"],
-  [44, 20, 30, "#ff9f0a"],
-  [74, 10, 30, "#ffd60a"],
-  [104, 18, 32, "#b6e83c"],
-  [140, 40, 32, "#22d3ff"],
-  [112, 74, 34, "#d63bf0"],
-  [62, 78, 32, "#ff375f"],
-  [24, 80, 26, "#d63bf0"],
-] as const;
-
-/**
- * A die-cut vinyl sticker in the spirit of the old Apple ones: a stretched
- * starburst under a white cut edge, filled with a bright, glossy spectrum
- * with a fine grain, "hello" in an italic serif, and a tiny red star.
- */
-function HelloSticker() {
-  return (
-    <svg className="me-sticker-art" viewBox="4 0 150 82" aria-hidden="true">
-      <defs>
-        <clipPath id="me-sticker-cut">
-          <path d={starburst} />
-        </clipPath>
-        <filter
-          id="me-sticker-blend"
-          x="-20%"
-          y="-20%"
-          width="140%"
-          height="140%"
-        >
-          <feGaussianBlur stdDeviation="7" />
-        </filter>
-        <filter id="me-sticker-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="1.1"
-            numOctaves="2"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.32"
-          />
-        </filter>
-        {spectrumPools.map(([, , , colour], index) => (
-          <radialGradient key={index} id={`me-pool-${index}`}>
-            <stop offset="0" stopColor={colour} />
-            <stop offset=".5" stopColor={colour} stopOpacity=".9" />
-            <stop offset="1" stopColor={colour} stopOpacity="0" />
-          </radialGradient>
-        ))}
-        <linearGradient id="me-sticker-spectrum" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff375f" />
-          <stop offset=".25" stopColor="#ff9f0a" />
-          <stop offset=".45" stopColor="#ffd60a" />
-          <stop offset=".6" stopColor="#b6e83c" />
-          <stop offset=".82" stopColor="#22d3ff" />
-          <stop offset="1" stopColor="#d63bf0" />
-        </linearGradient>
-        <radialGradient id="me-sticker-shine" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#fff" stopOpacity=".7" />
-          <stop offset=".4" stopColor="#fff" stopOpacity=".28" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="me-sticker-gloss" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".38" />
-          <stop offset=".55" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path
-        d={starburst}
-        fill="#fff"
-        stroke="#fff"
-        strokeWidth="5"
-        strokeLinejoin="miter"
-        strokeMiterlimit="10"
-      />
-      <g clipPath="url(#me-sticker-cut)">
-        <rect
-          x="0"
-          y="0"
-          width="160"
-          height="90"
-          fill="url(#me-sticker-spectrum)"
-        />
-        <g filter="url(#me-sticker-blend)">
-          {spectrumPools.map(([x, y, r], index) => (
-            <circle
-              key={index}
-              cx={x}
-              cy={y}
-              r={r}
-              fill={`url(#me-pool-${index})`}
-            />
-          ))}
-        </g>
-        <ellipse
-          cx="76"
-          cy="40"
-          rx="36"
-          ry="17"
-          fill="url(#me-sticker-shine)"
-        />
-        <ellipse
-          cx="72"
-          cy="12"
-          rx="70"
-          ry="22"
-          fill="url(#me-sticker-gloss)"
-        />
-        <rect
-          className="me-sticker-grain"
-          x="0"
-          y="0"
-          width="160"
-          height="90"
-          filter="url(#me-sticker-grain)"
-        />
-      </g>
-      <text
-        x="78"
-        y="49"
-        textAnchor="middle"
-        className="me-sticker-word"
-        transform="rotate(-6 78 42)"
-      >
-        hello
-      </text>
-      <path
-        d={redStar}
-        transform="translate(126 12) rotate(12)"
-        fill="#ff2d3b"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinejoin="miter"
-        paintOrder="stroke"
-      />
-    </svg>
-  );
-}
-
 function Poster({ lines }: { lines: string[] }) {
   return (
     <p className="me-card-text">
@@ -255,8 +102,7 @@ const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
 
 /**
  * About me, laid out like a profile page if Apple made the social network:
- * a retro poster banner with a sticker that replays the hello, the profile
- * picture in a polished silver frame over its edge, a role that renames
+ * a retro poster banner, the profile picture in a polished silver frame over its edge, a role that renames
  * itself like a Finder file, a short bio, then the ways to reach him:
  * socials and email as round glass, Book a call, and Resume in blue.
  */
@@ -275,13 +121,7 @@ function SiteLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-export function AboutSection({
-  onOpenResume,
-  onSayHello,
-}: {
-  onOpenResume: () => void;
-  onSayHello: () => void;
-}) {
+export function AboutSection({ onOpenResume }: { onOpenResume: () => void }) {
   const now = useMinuteClock();
   // The lightning button flips the profile picture to a quiet abstract poster and
   // back. The banner is never touched. `zapping` runs the effect, and the
@@ -331,18 +171,6 @@ export function AboutSection({
             onError={hideBroken}
           />
         </div>
-        <button
-          type="button"
-          className="me-sticker"
-          onClick={() => {
-            playSound("pop");
-            onSayHello();
-          }}
-          aria-label="Say hello again"
-          title="Say hello again"
-        >
-          <HelloSticker />
-        </button>
       </div>
 
       <div className="me-body">

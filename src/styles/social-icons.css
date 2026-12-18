@@ -4,22 +4,29 @@
 .me-socials {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  margin-inline: -6px;
 }
 .me-socials a {
   position: relative;
   display: grid;
-  width: 38px;
+  width: 36px;
   height: 38px;
   place-items: center;
   isolation: isolate;
-  color: #fff;
+  color: var(--about-grey);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
+    color 0.2s ease;
 }
 .me-socials a .icon {
   position: relative;
   display: block;
+  width: 20px;
+  height: 20px;
 }
 
 /* Brand accents, used for glows and hovers. */
@@ -57,22 +64,6 @@
 /* ---------- Dock: bare glyphs that magnify like the Dock ---------- */
 /* Just the marks, in grey. The one under the pointer swells and lifts, its
    neighbours swell a little, and its name floats above in a frosted tag. */
-.me-socials {
-  gap: 2px;
-  margin-inline: -6px;
-}
-.me-socials a {
-  width: 36px;
-  color: var(--about-grey);
-  transform-origin: 50% 85%;
-  transition:
-    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
-    color 0.2s ease;
-}
-.me-socials a .icon {
-  width: 20px;
-  height: 20px;
-}
 .me-socials a:hover {
   z-index: 1;
   color: var(--accent);

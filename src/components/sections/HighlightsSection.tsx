@@ -2,7 +2,7 @@ import { highlights } from "../../data/highlights";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ViewAllLink } from "../ui/ViewAllLink";
-import "../../styles/highlights-bento.css";
+import "../../styles/highlights.css";
 
 function HighlightCard({
   highlight,

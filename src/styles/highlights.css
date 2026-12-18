@@ -1,3 +1,101 @@
+/* ---------- Highlights: the moving row of framed pictures ---------- */
+.highlights-window {
+  --highlight-edge-fade: clamp(28px, 5vw, 52px);
+  margin-top: 18px;
+  padding-block: 8px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--highlight-edge-fade),
+    #000 calc(100% - var(--highlight-edge-fade)),
+    transparent
+  );
+}
+.highlights-track {
+  display: flex;
+  width: max-content;
+  animation: highlights-scroll 25s linear infinite;
+}
+.highlights-group {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+  align-items: center;
+}
+@media (hover: hover) {
+  .highlights-window:hover .highlights-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes highlights-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.highlight-card:hover img,
+.highlight-card:focus-within img {
+  filter: grayscale(0);
+  transform: scale(1.025);
+}
+
+.highlight-caption-row {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.highlight-label {
+  display: inline-flex;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 14%);
+}
+
+.highlight-direct-link:is(:hover, :focus-visible) {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .highlights-window {
+    padding-inline: 8px;
+    mask-image: none;
+  }
+  .highlights-track {
+    width: auto;
+    animation: none;
+  }
+  .highlights-group {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .highlights-group[aria-hidden="true"] {
+    display: none;
+  }
+  .highlight-card {
+    max-width: 100%;
+  }
+  .highlight-image img {
+    transition: none;
+  }
+}
+.highlights-archive .highlight-caption {
+  height: auto;
+}
+.highlights-archive .highlight-caption p {
+  display: block;
+}
+
 /* ---------- Highlights (desktop): a wall of framed screens ---------- */
 /* Six moments laid out as a 12-column wall with alternating widths (7+5,
    5+7, 6+6) on the archive page, and a moving row on the home page. Each is a little display: the picture sits in an inset well with
@@ -5,31 +103,33 @@
    caption. Phones keep the marquee. */
 /* Cards keep one picture height; only the caption below takes its own, and
    the cards sit centred on one line with each other. */
-.highlights-group {
-  align-items: center;
-}
+
 .hl-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: stretch;
   gap: 14px;
   margin-top: 18px;
-  padding: 4px 2px 10px;
 }
 .highlights-archive.hl-grid {
   padding: 24px 4px;
 }
 .highlight-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 0;
-  border-radius: 12px;
+  position: relative;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 0;
   background: linear-gradient(
     160deg,
     rgb(255 255 255 / 8%),
     rgb(255 255 255 / 3.5%)
   );
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 12%),
     inset 0 0 0 1px var(--about-hairline),
@@ -39,12 +139,9 @@
     box-shadow 0.3s ease;
 }
 .hl-grid .highlight-card {
-  grid-column: span 6;
   width: auto !important;
 }
-.highlight-card::before {
-  display: none;
-}
+
 .hl-grid .highlight-card:nth-child(4n + 1) {
   grid-column: span 7;
 }
@@ -74,6 +171,7 @@
 
 /* The screen: an inset well with a sheen and fine scan lines. */
 .highlight-image {
+  overflow: hidden;
   position: relative;
   width: auto;
   height: 210px;
@@ -83,6 +181,7 @@
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 9%),
     inset 0 2px 8px rgb(0 0 0 / 70%);
+  isolation: isolate;
 }
 :root[data-theme="light"] .highlight-image {
   background: #e9e9ed;
@@ -91,19 +190,19 @@
     inset 0 2px 8px rgb(0 0 0 / 14%);
 }
 .highlight-image img {
+  width: 100%;
+  height: 100%;
+  transition:
+    filter 0.5s,
+    transform 0.5s;
   border-radius: 7px;
   object-fit: cover;
   object-position: center 28%;
+  filter: grayscale(1) contrast(1.06) brightness(1.04);
 }
 /* Brushed silver instead of plain grey: the picture is desaturated, a cool
    silver tint is multiplied over it, and fine horizontal brushing with a
    slanted sheen sits on top. Resting on a card brings the colour back. */
-.highlight-image {
-  isolation: isolate;
-}
-.highlight-image img {
-  filter: grayscale(1) contrast(1.06) brightness(1.04);
-}
 :root .highlight-card:hover .highlight-image img,
 :root .highlight-card:focus-within .highlight-image img {
   filter: none;
@@ -161,30 +260,20 @@
 }
 
 .highlight-caption {
+  position: relative;
   height: auto;
   min-height: 0;
   padding: 12px 14px 12px;
 }
-.highlight-caption::before {
-  display: none;
-}
-.highlight-caption-row {
-  justify-content: flex-start;
-  gap: 10px;
-}
-.highlight-label {
-  padding: 2px 9px;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 8%);
-  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 14%);
-}
+
 :root[data-theme="light"] .highlight-label {
+  color: #52525c;
   background: rgb(0 0 0 / 5%);
   box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 10%);
 }
 /* A round raised key for the link, like the dock's buttons. */
 .highlight-direct-link {
+  flex: none;
   display: grid;
   place-items: center;
   width: 24px;
@@ -209,6 +298,8 @@
     0 1px 2px rgb(0 0 0 / 10%);
 }
 .highlight-caption p {
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   white-space: pre-line;
   -webkit-line-clamp: 3;
   display: block;

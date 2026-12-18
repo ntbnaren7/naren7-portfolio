@@ -12,7 +12,7 @@ export function ViewAllLink({
   arrow?: "arrow-up-right" | "arrow-right";
 }) {
   return (
-    <div className="view-all-row full-divider">
+    <div className="view-all-row">
       <a
         className="framed-button"
         href={href}

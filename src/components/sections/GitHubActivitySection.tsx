@@ -150,7 +150,7 @@ export function GitHubActivitySection() {
       className="portfolio-section activity-section"
       aria-labelledby="activity-title"
     >
-      <div className="section-heading full-divider">
+      <div className="section-heading">
         <h2 id="activity-title">how I’ve shipped / activity.</h2>
         <span className="activity-total" role="status">
           {liveCalendar ? (
