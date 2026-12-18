@@ -42,7 +42,6 @@ one thing though: the personal stuff is mine. my photos, resume and banners aren
 
 ## shoutouts
 
-- the shine on "get notified" is from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI)
 - fonts are [Geist](https://vercel.com/font) and [Instrument Serif / Sans](https://fonts.google.com/specimen/Instrument+Serif), all open-licensed
 
 that's all. if you build something cool off this, i'd love to see it ✌️
