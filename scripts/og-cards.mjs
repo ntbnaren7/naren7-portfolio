@@ -120,11 +120,11 @@ function postCard(post) {
 const cards = [
   {
     slug: "home",
-    out: "public/images/og/home-card-v5.jpg",
+    out: "public/images/og/home-card-v6.jpg",
     html: bannerCard({
-      title: "naren7",
+      title: "Naren",
       home: true,
-      lines: ["<strong style='color:#fafafa'>Engineer / Dreamer</strong>"],
+      lines: ["Engineer / Designer / Dreamer"],
     }),
   },
   {
