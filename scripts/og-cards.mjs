@@ -61,21 +61,24 @@ body { color: #fafafa; font-family: "Instrument Sans", sans-serif; -webkit-font-
 const page = (body) =>
   `<!doctype html><html><head><meta charset="utf-8"><style>${styles}</style></head><body>${body}</body></html>`;
 
+const nameTag = `<img src="${base}/images/profiles/naren-avatar.webp" alt="">
+  <span class="name">naren7</span>`;
+const homeTag = `<img src="${base}/images/profiles/naren-avatar.webp" alt="">
+  <span class="name">naren7.me</span>`;
 const byline = `<div class="byline">
-  <img src="${base}/images/profiles/naren-avatar.webp" alt="">
-  <span class="name">naren7</span><span class="dot"></span><span class="site">naren7.me</span>
+  ${nameTag}<span class="dot"></span><span class="site">naren7.me</span>
 </div>`;
 
 // Home and archive pages: the silver mercury banner with the title over a dark fade.
-function bannerCard({ title, lines, eyebrow }) {
+function bannerCard({ title, lines, eyebrow, home = false }) {
   return page(`<div class="card">
   <img src="${base}/images/about/banners/mercury.webp" alt=""
     style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% center">
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgb(0 0 0/88%) 38%,rgb(0 0 0/35%) 68%,rgb(0 0 0/5%) 100%)"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgb(0 0 0/55%),transparent 40%)"></div>
-  <div class="rail left"></div><div class="rail right"></div>
+  ${home ? "" : `<div class="rail left"></div><div class="rail right"></div>`}
   <div style="position:absolute;z-index:2;inset:0;padding:60px 70px;display:flex;flex-direction:column;justify-content:space-between">
-    ${byline}
+    ${home ? `<div class="byline">${homeTag}</div>` : byline}
     <div style="max-width:640px">
       ${eyebrow ? `<p class="mono" style="margin-bottom:14px">${escape(eyebrow)}</p>` : ""}
       <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:${title.length > 12 ? 92 : 120}px;line-height:0.95;letter-spacing:-0.01em">${escape(title)}</h1>
@@ -117,13 +120,11 @@ function postCard(post) {
 const cards = [
   {
     slug: "home",
-    out: "public/images/og/home-card-v4.jpg",
+    out: "public/images/og/home-card-v5.jpg",
     html: bannerCard({
       title: "naren7",
-      lines: [
-        "<strong style='color:#fafafa'>Engineer / Dreamer.</strong> Just someone who loves creating things.",
-        "Building whatever comes next.",
-      ],
+      home: true,
+      lines: ["<strong style='color:#fafafa'>Engineer / Dreamer</strong>"],
     }),
   },
   {
