@@ -241,7 +241,7 @@ function score(b: Out, name: SoundName, pitch = 1) {
       // Turned down to sit with the other sounds: the notes below were
       // written at full strength, and this scales the whole thing.
       const level = b.ctx.createGain();
-      level.gain.value = 0.1;
+      level.gain.value = 0.05;
       level.connect(b.out);
       const z: Out = { ctx: b.ctx, out: level };
       // The strike.
@@ -274,7 +274,7 @@ function score(b: Out, name: SoundName, pitch = 1) {
           b,
           at,
           0.006 + Math.random() * 0.014,
-          0.9,
+          0.45,
           3000 + Math.random() * 6000,
           5000,
         );
